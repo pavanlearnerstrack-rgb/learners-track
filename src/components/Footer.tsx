@@ -9,7 +9,7 @@ const popularCourses = [
   { name: "Full Stack Web Development", href: "/courses/full-stack-web-development" },
   { name: "Data Science", href: "/courses/data-science" },
   { name: "Generative AI", href: "/courses/generative-ai" },
-  { name: "Cyber Security and Ethical Hacking", href: "/courses/cyber-security-and-ethical-hacking" },
+  { name: "Cyber Security and Ethical Hacking", href: "/courses/cyber-security" },
   { name: "AWS Cloud Architecture", href: "/courses/aws" },
   { name: "Power BI Analytics", href: "/courses/power-bi" },
 ];

@@ -8,6 +8,7 @@ import { programs, Program } from "@/lib/programs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowRightIcon, CloseIcon, CheckCircleIcon } from "@/components/Icons";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const tracks = [
   "All",
@@ -36,11 +37,14 @@ const courseImages: Record<string, string> = {
   "embedded-systems": "/img/courses/embeddedsystems.webp",
   "robotics": "/img/courses/robotics.webp",
   "vlsi": "/img/courses/vlsi.webp",
+  "cyber-security": "/img/courses/cybersecurity.webp",
   "cyber-security-and-ethical-hacking": "/img/courses/cybersecurity.webp",
   "digital-marketing": "/img/courses/digitalmarketing.webp",
+  "financial-management": "/img/courses/financialmanagement.webp",
   "finance": "/img/courses/financialmanagement.webp",
   "human-resource": "/img/courses/humanresource.webp",
   "genetic-engineering": "/img/courses/geneticengineering.webp",
+  "nanotechnology": "/img/courses/nanotechnology.webp",
   "nano-technology": "/img/courses/nanotechnology.webp",
 };
 
@@ -175,9 +179,9 @@ export default function CoursesCatalogPage() {
           {filteredPrograms.map((p) => {
             const isCompared = compareList.some((c) => c.slug === p.slug);
             return (
-              <div
+              <SpotlightCard
                 key={p.slug}
-                className="group rounded-2xl bg-[#FAFBFD] hover:bg-white border border-[#E3E7F1] hover:border-[#283B8E]/40 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Card Image */}
@@ -269,7 +273,7 @@ export default function CoursesCatalogPage() {
                     </button>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

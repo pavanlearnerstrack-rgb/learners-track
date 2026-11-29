@@ -7,6 +7,7 @@ import { programs, Program } from "@/lib/programs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CheckCircleIcon, ArrowRightIcon } from "@/components/Icons";
+import FeeBarChart from "@/components/charts/FeeBarChart";
 
 const tickMatrix = [
   { feature: "Live mentor led sessions", smart: true, advance: true },
@@ -188,6 +189,11 @@ export default function PlansPage() {
               Enroll in Advance Learning
             </Link>
           </div>
+        </div>
+
+        {/* Comparative Fee Chart */}
+        <div className="mb-14">
+          <FeeBarChart selectedSlug={currentProgram.slug} />
         </div>
 
         {/* Complete Feature Comparison Table */}

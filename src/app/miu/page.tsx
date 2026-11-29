@@ -5,6 +5,7 @@ import { miuSpecialisations } from "@/data/miu";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GraduationCapIcon, CheckCircleIcon, ArrowRightIcon } from "@/components/Icons";
+import SkillsRatioChart from "@/components/charts/SkillsRatioChart";
 
 const exitLevels = [
   { year: "Year 1", credential: "Diploma", nsqf: "NSQF Level 4 and 5", credits: "60 Credits", desc: "Foundational technical core, hands on laboratory practice, and workplace competencies." },
@@ -82,34 +83,9 @@ export default function MiuDegreePage() {
 
       {/* 60/40 Ratio Bar & Academic Counters */}
       <section className="py-14 px-4 sm:px-6 bg-[#FAFBFD] border-b border-[#E3E7F1]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
-            <div>
-              <span className="caption-4 uppercase font-bold text-[#283B8E] block mb-1">
-                Vocational Framework
-              </span>
-              <h2 className="title-2 font-bold text-[#0A1540] mb-3">
-                60% Practical skills / 40% General education
-              </h2>
-              <p className="body-4 text-[#555F80]">
-                Unlike conventional theoretical degree courses, every semester is weighted heavily toward laboratory practice, coding sprints, and industry internships.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-[#E3E7F1] shadow-sm">
-              <div className="flex items-center justify-between text-xs font-bold mb-2">
-                <span className="text-[#283B8E]">60% Skills & Labs</span>
-                <span className="text-[#9A5300]">40% General Theory</span>
-              </div>
-              <div className="h-4 w-full rounded-full bg-[#E3E7F1] overflow-hidden flex">
-                <div className="h-full bg-[#283B8E]" style={{ width: "60%" }} />
-                <div className="h-full bg-[#FFD400]" style={{ width: "40%" }} />
-              </div>
-              <p className="caption-5 text-[#555F80] mt-2">
-                180 credits completed over 6 semesters with corporate placement drives.
-              </p>
-            </div>
-          </div>
+        <div className="max-w-7xl mx-auto space-y-12">
+          {/* Skills Ratio Interactive Chart */}
+          <SkillsRatioChart />
 
           <div className="grid grid-cols-3 gap-6 text-center">
             <div className="p-5 rounded-2xl bg-white border border-[#E3E7F1]">
