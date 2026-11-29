@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #000000;
+    color: #F3F4F6;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #000000;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Named text styles */
+  .heading-1 {
+    @apply text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white;
+    text-wrap: balance;
+  }
+
+  .heading-3 {
+    @apply text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white;
+    text-wrap: balance;
+  }
+
+  .heading-4 {
+    @apply text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-white;
+    text-wrap: balance;
+  }
+
+  .heading-5 {
+    @apply text-lg sm:text-xl md:text-2xl font-semibold text-white;
+    text-wrap: balance;
+  }
+
+  .heading-6 {
+    @apply text-base sm:text-lg md:text-xl font-semibold text-white;
+    text-wrap: balance;
+  }
+
+  .title-1 {
+    @apply text-2xl font-semibold text-white;
+  }
+
+  .title-2 {
+    @apply text-xl font-semibold text-white;
+  }
+
+  .title-3 {
+    @apply text-lg font-medium text-white;
+  }
+
+  .title-4 {
+    @apply text-base font-medium text-white;
+  }
+
+  .title-5 {
+    @apply text-sm font-medium text-white;
+  }
+
+  .body-1 {
+    @apply text-xl text-neutral-300;
+    text-wrap: pretty;
+  }
+
+  .body-2 {
+    @apply text-lg text-neutral-300;
+    text-wrap: pretty;
+  }
+
+  .body-3 {
+    @apply text-base text-neutral-300;
+    text-wrap: pretty;
+  }
+
+  .body-4 {
+    @apply text-sm text-neutral-400;
+    text-wrap: pretty;
+  }
+
+  .body-5 {
+    @apply text-xs text-neutral-400;
+    text-wrap: pretty;
+  }
+
+  .body-6 {
+    @apply text-[10px] text-neutral-400;
+    text-wrap: pretty;
+  }
+
+  .button-lg {
+    @apply text-base font-medium py-2 px-3 inline-flex items-center justify-center transition-all duration-200;
+  }
+
+  .button-md {
+    @apply text-sm font-medium py-2 px-3 inline-flex items-center justify-center transition-all duration-200;
+  }
+
+  .button-sm {
+    @apply text-xs font-medium py-1.5 px-2.5 inline-flex items-center justify-center transition-all duration-200;
+  }
+
+  .button-xsm {
+    @apply text-[10px] font-medium py-1 px-2 inline-flex items-center justify-center transition-all duration-200;
+  }
+
+  .caption-1 {
+    @apply text-sm text-[#9B9B9B];
+  }
+
+  .caption-2 {
+    @apply text-xs text-[#9B9B9B];
+  }
+
+  .caption-3 {
+    @apply text-[11px] text-[#9B9B9B];
+  }
+
+  .caption-4 {
+    @apply text-[10px] text-[#9B9B9B];
+  }
+
+  .caption-5 {
+    @apply text-[9px] text-[#9B9B9B];
+  }
+
+  /* B5 text gradient (only allowed on hero heading text) */
+  .hero-text-gradient {
+    background: linear-gradient(180deg, #FFFFFF 0%, #9B9B9B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* B7 timing curve */
+  .transition-b7 {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
