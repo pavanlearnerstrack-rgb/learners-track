@@ -16,6 +16,14 @@ export function ArrowRightIcon({ className = "w-4 h-4" }: { className?: string }
   );
 }
 
+export function ArrowLeftIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" />
+    </svg>
+  );
+}
+
 export function CheckCircleIcon({ className = "w-4 h-4 text-emerald-400" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 256 256" fill="currentColor">
@@ -76,6 +84,70 @@ export function SparkleIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 256 256" fill="currentColor">
       <path d="M213.66,106.34a8,8,0,0,1,0,11.32l-37.66,37.65,37.66,37.66a8,8,0,0,1-11.32,11.32l-37.65-37.66-37.66,37.66a8,8,0,0,1-11.32-11.32l37.66-37.66-37.66-37.65a8,8,0,0,1,11.32-11.32l37.66,37.65,37.65-37.65A8,8,0,0,1,213.66,106.34ZM104,24a8,8,0,0,0-8,8V64H56a8,8,0,0,0,0,16H96v40a8,8,0,0,0,16,0V80h40a8,8,0,0,0,0-16H112V32A8,8,0,0,0,104,24Z" />
+    </svg>
+  );
+}
+
+export function ClockIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z" />
+    </svg>
+  );
+}
+
+export function BriefcaseIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v32H168v-8a8,8,0,0,0-16,0v8H104v-8a8,8,0,0,0-16,0v8H40V72ZM40,200V120H88v8a8,8,0,0,0,16,0v-8h48v8a8,8,0,0,0,16,0v-8h48v80Z" />
+    </svg>
+  );
+}
+
+export function BookOpenIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M224,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h64a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z" />
+    </svg>
+  );
+}
+
+export function MapPinIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,199.18c-28.78-23.77-72-68.51-72-111.18a72,72,0,0,1,144,0C200,146.67,156.78,191.41,128,215.18ZM128,72a32,32,0,1,0,32,32A32,32,0,0,0,128,72Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,128,120Z" />
+    </svg>
+  );
+}
+
+export function PhoneIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,83.8,40.45L112,102.74,90.24,128.6a8,8,0,0,0-.91,8.68c9.08,18.52,27.6,37,46.12,46.11a8.08,8.08,0,0,0,8.69-.9L170,160.77l62.29,27.91A40.18,40.18,0,0,1,176,208Z" />
+    </svg>
+  );
+}
+
+export function MailIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M224,48H32a16,16,0,0,0-16,16V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM32,192V78l76.71,61.37a16.07,16.07,0,0,0,18.58,0L204,78v114Z" />
+    </svg>
+  );
+}
+
+export function BuildingIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M232,208H216V40a16,16,0,0,0-16-16H56A16,16,0,0,0,40,40V208H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16ZM56,40H200V208H168V160a8,8,0,0,0-8-8H96a8,8,0,0,0-8,8v48H56ZM152,208H104V168h48ZM88,80a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H96A8,8,0,0,1,88,80Zm56-8h16a8,8,0,0,1,0,16H144a8,8,0,0,1,0-16ZM88,120a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H96A8,8,0,0,1,88,120Zm56-8h16a8,8,0,0,1,0,16H144a8,8,0,0,1,0-16Z" />
+    </svg>
+  );
+}
+
+export function LockIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" fill="currentColor">
+      <path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-80-64a20,20,0,0,1-8,16.27V184a8,8,0,0,0,16,0V160.27A20,20,0,0,1,128,144Z" />
     </svg>
   );
 }

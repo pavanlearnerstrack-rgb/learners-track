@@ -10,24 +10,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#000000",
-        surface: {
-          base: "#000000",
-          card: "#181818",
-          raised: "#1F1F1F",
-          border: "#272727",
-          subtle: "#313131",
-          gold: "#131209",
-        },
         brand: {
-          deep: "#0A1540",
-          accent: "#2563EB",
-          accentHover: "#1D4ED8",
-          cyan: "#38BDF8",
+          navy: "#0A1540",
+          primary: "#283B8E",
+          primaryHover: "#1C2B72",
+          accent: "#FFD400",
+          accentHover: "#E6BE00",
+          accentTint: "#FFF6CC",
+          tint: "#F4F6FB",
+          line: "#E3E7F1",
+          slate: "#555F80",
+          ok: "#0F7B57",
+        },
+        surface: {
+          light: "#FFFFFF",
+          subtle: "#FAFBFD",
+          mist: "#F4F6FB",
+          dark: "#0A1540",
+          darkCard: "#111C4E",
+          darkBorder: "#1C2B72",
+        },
+        track: {
+          dev: "#283B8E",
+          data: "#0A1540",
+          eng: "#9A5300",
+          sec: "#0F7B57",
+          biz: "#1C2B72",
+          sci: "#2C3557",
         },
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "sans-serif"],
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
       },
       spacing: {

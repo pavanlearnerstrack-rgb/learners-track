@@ -4,142 +4,168 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    --brand-navy: #0A1540;
+    --brand-primary: #283B8E;
+    --brand-primary-hover: #1C2B72;
+    --brand-accent: #FFD400;
+    --brand-accent-tint: #FFF6CC;
+    --surface-light: #FFFFFF;
+    --surface-subtle: #FAFBFD;
+    --brand-tint: #F4F6FB;
+    --line: #E3E7F1;
+    --text-on-light: #0A1540;
+    --text-on-dark: #FFFFFF;
+    --slate: #555F80;
+    --ok: #0F7B57;
   }
 
   html {
-    background-color: #000000;
-    color: #F3F4F6;
+    background-color: #0A1540;
+    color: var(--text-on-light);
     font-family: var(--font-geist-sans), system-ui, sans-serif;
   }
 
   body {
-    background-color: #000000;
+    background-color: #FFFFFF;
+    color: #0A1540;
     overflow-x: hidden;
   }
 }
 
 @layer utilities {
-  /* Named text styles */
+  /* Named typography styles */
   .heading-1 {
-    @apply text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white;
+    @apply text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight;
     text-wrap: balance;
   }
 
   .heading-2 {
-    @apply text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white;
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight;
     text-wrap: balance;
   }
 
   .heading-3 {
-    @apply text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white;
+    @apply text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight;
     text-wrap: balance;
   }
 
   .heading-4 {
-    @apply text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-white;
+    @apply text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight;
     text-wrap: balance;
   }
 
   .heading-5 {
-    @apply text-lg sm:text-xl md:text-2xl font-semibold text-white;
+    @apply text-lg sm:text-xl md:text-2xl font-semibold;
     text-wrap: balance;
   }
 
   .heading-6 {
-    @apply text-base sm:text-lg md:text-xl font-semibold text-white;
+    @apply text-base sm:text-lg md:text-xl font-semibold;
     text-wrap: balance;
   }
 
   .title-1 {
-    @apply text-2xl font-semibold text-white;
+    @apply text-2xl font-semibold;
   }
 
   .title-2 {
-    @apply text-xl font-semibold text-white;
+    @apply text-xl font-semibold;
   }
 
   .title-3 {
-    @apply text-lg font-medium text-white;
+    @apply text-lg font-medium;
   }
 
   .title-4 {
-    @apply text-base font-medium text-white;
+    @apply text-base font-medium;
   }
 
   .title-5 {
-    @apply text-sm font-medium text-white;
+    @apply text-sm font-medium;
   }
 
   .body-1 {
-    @apply text-xl text-neutral-300;
+    @apply text-xl;
     text-wrap: pretty;
   }
 
   .body-2 {
-    @apply text-lg text-neutral-300;
+    @apply text-lg;
     text-wrap: pretty;
   }
 
   .body-3 {
-    @apply text-base text-neutral-300;
+    @apply text-base;
     text-wrap: pretty;
   }
 
   .body-4 {
-    @apply text-sm text-neutral-400;
+    @apply text-sm;
     text-wrap: pretty;
   }
 
   .body-5 {
-    @apply text-xs text-neutral-400;
+    @apply text-xs;
     text-wrap: pretty;
   }
 
   .body-6 {
-    @apply text-[10px] text-neutral-400;
+    @apply text-[10px];
     text-wrap: pretty;
   }
 
   .button-lg {
-    @apply text-base font-medium py-2 px-3 inline-flex items-center justify-center transition-all duration-200;
+    @apply text-base font-bold py-2 px-3 inline-flex items-center justify-center transition-all duration-200 rounded-xl;
   }
 
   .button-md {
-    @apply text-sm font-medium py-2 px-3 inline-flex items-center justify-center transition-all duration-200;
+    @apply text-sm font-bold py-2 px-3 inline-flex items-center justify-center transition-all duration-200 rounded-xl;
   }
 
   .button-sm {
-    @apply text-xs font-medium py-1.5 px-2.5 inline-flex items-center justify-center transition-all duration-200;
+    @apply text-xs font-semibold py-1.5 px-2.5 inline-flex items-center justify-center transition-all duration-200 rounded-lg;
   }
 
   .button-xsm {
-    @apply text-[10px] font-medium py-1 px-2 inline-flex items-center justify-center transition-all duration-200;
+    @apply text-[10px] font-semibold py-1 px-2 inline-flex items-center justify-center transition-all duration-200 rounded-md;
   }
 
   .caption-1 {
-    @apply text-sm text-[#9B9B9B];
+    @apply text-sm text-[#555F80];
   }
 
   .caption-2 {
-    @apply text-xs text-[#9B9B9B];
+    @apply text-xs text-[#555F80];
   }
 
   .caption-3 {
-    @apply text-[11px] text-[#9B9B9B];
+    @apply text-[11px] text-[#555F80];
   }
 
   .caption-4 {
-    @apply text-[10px] text-[#9B9B9B];
+    @apply text-[10px] text-[#555F80];
   }
 
   .caption-5 {
-    @apply text-[9px] text-[#9B9B9B];
+    @apply text-[9px] text-[#555F80];
   }
 
-  /* B5 text gradient (only allowed on hero heading text) */
+  /* Specific Brand Button Classes */
+  .btn-sun {
+    @apply bg-[#FFD400] text-[#0A1540] hover:bg-[#E6BE00] active:bg-[#D4AF00] font-bold shadow-md transition-all;
+  }
+
+  .btn-navy {
+    @apply bg-[#0A1540] text-white hover:bg-[#1C2B72] active:bg-[#283B8E] font-semibold transition-all;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-[#0A1540] border border-[#E3E7F1] hover:bg-[#F4F6FB] transition-all;
+  }
+
+  /* B5 hero heading text gradient */
   .hero-text-gradient {
-    background: linear-gradient(180deg, #FFFFFF 0%, #9B9B9B 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF6CC 60%, #FFD400 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -149,7 +175,7 @@
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Marquee animation */
+  /* Marquee keyframes */
   @keyframes marquee {
     0% {
       transform: translateX(0%);
@@ -171,13 +197,13 @@
   .animate-marquee {
     display: flex;
     width: max-content;
-    animation: marquee 28s linear infinite;
+    animation: marquee 35s linear infinite;
   }
 
   .animate-marquee-reverse {
     display: flex;
     width: max-content;
-    animation: marquee-reverse 28s linear infinite;
+    animation: marquee-reverse 35s linear infinite;
   }
 
   .marquee-container:hover .animate-marquee,

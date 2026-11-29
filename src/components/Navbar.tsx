@@ -2,70 +2,38 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { programs } from "@/lib/programs";
 import { MenuIcon, CloseIcon, ArrowRightIcon } from "./Icons";
 
-const tracksData = [
-  {
-    name: "Development",
-    programs: [
-      { name: "Full Stack Web Development", slug: "full-stack-web-development", badge: "Popular" },
-      { name: "Back End Web Development", slug: "back-end-web-development" },
-      { name: "Front End Web Development", slug: "front-end-web-development" },
-      { name: "Java Programming", slug: "java-programming" },
-      { name: "Python", slug: "python" },
-    ],
-  },
-  {
-    name: "Data and AI",
-    programs: [
-      { name: "Data Science", slug: "data-science", badge: "Popular" },
-      { name: "Generative AI", slug: "generative-ai", badge: "Popular" },
-      { name: "Deep Learning", slug: "deep-learning" },
-      { name: "Machine Learning and AI", slug: "machine-learning-ai" },
-      { name: "Power BI", slug: "power-bi" },
-    ],
-  },
-  {
-    name: "Engineering",
-    programs: [
-      { name: "IoT", slug: "iot" },
-      { name: "AutoCAD", slug: "autocad" },
-      { name: "AWS", slug: "aws" },
-      { name: "Embedded Systems", slug: "embedded-systems" },
-      { name: "Robotics", slug: "robotics" },
-      { name: "VLSI", slug: "vlsi" },
-    ],
-  },
-  {
-    name: "Security",
-    programs: [
-      { name: "Cyber Security and Ethical Hacking", slug: "cyber-security-and-ethical-hacking", badge: "Popular" },
-    ],
-  },
-  {
-    name: "Business",
-    programs: [
-      { name: "Digital Marketing", slug: "digital-marketing" },
-      { name: "Financial Management and Investment Banking", slug: "financial-management" },
-      { name: "Human Resource Management", slug: "human-resource-management" },
-    ],
-  },
-  {
-    name: "Science",
-    programs: [
-      { name: "Genetic Engineering", slug: "genetic-engineering" },
-      { name: "Nanotechnology", slug: "nanotechnology" },
-    ],
-  },
+const tracksList = [
+  "Development",
+  "Data & AI",
+  "Engineering",
+  "Security",
+  "Business",
+  "Science",
+] as const;
+
+const navLinks = [
+  { title: "Degrees", href: "/miu" },
+  { title: "Plans", href: "/plans" },
+  { title: "Admissions", href: "/admissions" },
+  { title: "About", href: "/about" },
+  { title: "Jobs", href: "/jobs" },
+  { title: "Blog", href: "/blog" },
+  { title: "Contact", href: "/contact" },
 ];
 
 const b7Ease = [0.22, 1, 0.36, 1];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
-  const [activeTrackIndex, setActiveTrackIndex] = useState(0);
+  const [activeTrack, setActiveTrack] = useState<(typeof tracksList)[number]>("Development");
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -78,30 +46,57 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  const activePrograms = programs.filter((p) => p.track === activeTrack);
+
   return (
-    <header className="sticky top-4 z-40 px-4 sm:px-6 w-full max-w-7xl mx-auto">
-      <nav
-        aria-label="Main Navigation"
-        className="w-full bg-[#181818]/90 backdrop-blur-md border border-[#272727] rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl transition-all"
-      >
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group focus:outline-none focus:ring-1 focus:ring-neutral-400 rounded-lg">
-          <div className="w-8 h-8 rounded-lg bg-brand-deep border border-brand-accent/40 flex items-center justify-center font-bold text-white text-base shadow-sm">
-            LT
-          </div>
-          <div className="flex flex-col text-left">
-            <span className="text-sm font-bold text-white tracking-tight leading-tight group-hover:text-brand-cyan transition-colors">
-              Learners Track
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E3E7F1] transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-2.5 flex items-center justify-between">
+        {/* Brand Co-brand Lockup */}
+        <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-2.5 group focus:outline-none" aria-label="Learners Track Home">
+            <Image
+              src="/brand/logo.png"
+              alt="Learners Track logo"
+              width={38}
+              height={38}
+              priority
+              className="w-9 h-9 object-contain"
+            />
+            <div className="flex flex-col text-left">
+              <span className="text-sm font-bold text-[#0A1540] tracking-tight leading-tight">
+                Learners Track
+              </span>
+              <span className="caption-5 text-[#555F80] hidden sm:block">
+                Future ready institute
+              </span>
+            </div>
+          </Link>
+
+          {/* Cross delimiter and MIU Partner Seal */}
+          <span className="text-[#E3E7F1] hidden md:inline select-none">|</span>
+
+          <Link
+            href="/miu"
+            className="hidden md:flex items-center gap-2 text-xs font-semibold text-[#0A1540] hover:text-[#283B8E] transition-colors"
+            title="In partnership with Manipur International University"
+          >
+            <Image
+              src="/brand/miu-seal.png"
+              alt="Manipur International University seal"
+              width={32}
+              height={32}
+              className="w-8 h-8 object-contain"
+            />
+            <span className="leading-tight text-[11px] font-medium text-[#555F80]">
+              UGC Partner<br />
+              <strong className="text-[#0A1540] font-semibold">MIU University</strong>
             </span>
-            <span className="caption-5 text-neutral-400 hidden sm:inline">
-              Future ready institute
-            </span>
-          </div>
-        </Link>
+          </Link>
+        </div>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-          {/* Programs Mega Menu trigger */}
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Main Navigation">
+          {/* Programs Mega Menu Trigger */}
           <div
             className="relative"
             onMouseEnter={() => setMegaMenuOpen(true)}
@@ -109,12 +104,17 @@ export default function Navbar() {
           >
             <button
               onClick={() => setMegaMenuOpen(!megaMenuOpen)}
-              className="button-sm text-neutral-300 hover:text-white hover:bg-[#272727] rounded-full gap-1.5 focus:outline-none focus:ring-1 focus:ring-neutral-500"
+              className={`button-sm gap-1.5 focus:outline-none transition-colors ${
+                pathname.startsWith("/courses")
+                  ? "bg-[#F4F6FB] text-[#283B8E]"
+                  : "text-[#0A1540] hover:bg-[#F4F6FB]"
+              }`}
               aria-expanded={megaMenuOpen}
+              aria-haspopup="true"
             >
-              Programs
+              <span>Programs</span>
               <svg
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${megaMenuOpen ? "rotate-180" : ""}`}
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${megaMenuOpen ? "rotate-180 text-[#283B8E]" : "text-[#555F80]"}`}
                 viewBox="0 0 256 256"
                 fill="currentColor"
               >
@@ -129,71 +129,73 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.2, ease: b7Ease }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[760px] pointer-events-auto"
+                  transition={{ duration: 0.18, ease: b7Ease }}
+                  className="absolute left-1/2 -translate-x-1/3 top-full pt-2 w-[780px] pointer-events-auto"
                 >
-                  <div className="bg-[#181818] border border-[#272727] rounded-2xl p-4 shadow-2xl backdrop-blur-xl">
-                    <div className="grid grid-cols-12 gap-4">
-                      {/* Tracks List Sidebar */}
-                      <div className="col-span-4 border-r border-[#272727] pr-3 space-y-1">
-                        <span className="caption-3 px-2 uppercase tracking-wider text-neutral-500 font-semibold block mb-2">
-                          Track categories
+                  <div className="bg-white border border-[#E3E7F1] rounded-2xl p-5 shadow-2xl">
+                    <div className="grid grid-cols-12 gap-5">
+                      {/* Tracks Sidebar */}
+                      <div className="col-span-4 border-r border-[#E3E7F1] pr-3 space-y-1">
+                        <span className="caption-4 uppercase tracking-wider text-[#555F80] font-bold block mb-2 px-2">
+                          Specialized Tracks
                         </span>
-                        {tracksData.map((track, idx) => (
+                        {tracksList.map((t) => (
                           <button
-                            key={track.name}
-                            onMouseEnter={() => setActiveTrackIndex(idx)}
-                            onClick={() => setActiveTrackIndex(idx)}
-                            className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${
-                              activeTrackIndex === idx
-                                ? "bg-[#272727] text-white"
-                                : "text-neutral-400 hover:text-white hover:bg-[#1F1F1F]"
+                            key={t}
+                            onMouseEnter={() => setActiveTrack(t)}
+                            onClick={() => setActiveTrack(t)}
+                            className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-between ${
+                              activeTrack === t
+                                ? "bg-[#0A1540] text-white shadow-sm"
+                                : "text-[#555F80] hover:text-[#0A1540] hover:bg-[#F4F6FB]"
                             }`}
                           >
-                            <span>{track.name}</span>
-                            <span className="caption-4 text-neutral-500">
-                              {track.programs.length}
+                            <span>{t}</span>
+                            <span className="caption-5 opacity-70">
+                              {programs.filter((p) => p.track === t).length}
                             </span>
                           </button>
                         ))}
                       </div>
 
                       {/* Programs inside track */}
-                      <div className="col-span-8 pl-2">
-                        <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#272727]">
-                          <span className="title-5 text-white">
-                            {tracksData[activeTrackIndex].name} programs
+                      <div className="col-span-8 pl-1">
+                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E3E7F1]">
+                          <span className="title-5 text-[#0A1540] font-bold">
+                            {activeTrack} Programs
                           </span>
                           <Link
-                            href="#programs"
+                            href="/courses"
                             onClick={() => setMegaMenuOpen(false)}
-                            className="caption-2 text-brand-cyan hover:underline flex items-center gap-1"
+                            className="caption-2 text-[#283B8E] hover:underline font-semibold flex items-center gap-1"
                           >
-                            View all cards
+                            <span>Browse all 22</span>
                             <ArrowRightIcon className="w-3 h-3" />
                           </Link>
                         </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          {tracksData[activeTrackIndex].programs.map((prog) => (
+
+                        <div className="grid grid-cols-2 gap-2.5 max-h-[290px] overflow-y-auto pr-1">
+                          {activePrograms.map((p) => (
                             <Link
-                              key={prog.name}
-                              href={`/courses/${prog.slug}`}
+                              key={p.slug}
+                              href={`/courses/${p.slug}`}
                               onClick={() => setMegaMenuOpen(false)}
-                              className="p-2.5 rounded-lg bg-[#1F1F1F] hover:bg-[#272727] border border-[#272727] transition-all group flex flex-col justify-between"
+                              className="p-3 rounded-xl bg-[#FAFBFD] hover:bg-[#F4F6FB] border border-[#E3E7F1] transition-all group flex flex-col justify-between"
                             >
                               <div className="flex items-center justify-between gap-1 mb-1">
-                                <span className="text-xs font-medium text-neutral-200 group-hover:text-white leading-tight">
-                                  {prog.name}
+                                <span className="text-xs font-bold text-[#0A1540] group-hover:text-[#283B8E] leading-snug">
+                                  {p.name}
                                 </span>
-                                {prog.badge && (
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-brand-deep text-brand-cyan border border-brand-accent/30 font-medium">
-                                    {prog.badge}
+                                {p.popular && (
+                                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#FFD400] text-[#0A1540] font-bold shrink-0">
+                                    Popular
                                   </span>
                                 )}
                               </div>
-                              <span className="caption-4 text-neutral-400 group-hover:text-neutral-300">
-                                3 to 6 months · Live hours
-                              </span>
+                              <div className="flex items-center justify-between caption-5 text-[#555F80] mt-1 pt-1 border-t border-[#E3E7F1]/60">
+                                <span>{p.duration}</span>
+                                <span className="font-mono font-semibold text-[#0A1540]">From {p.smartFee}</span>
+                              </div>
                             </Link>
                           ))}
                         </div>
@@ -205,112 +207,108 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.title}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`button-sm focus:outline-none transition-colors ${
+                  isActive
+                    ? "bg-[#F4F6FB] text-[#283B8E] font-bold"
+                    : "text-[#0A1540] hover:bg-[#F4F6FB]"
+                }`}
+              >
+                {link.title}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right Action Buttons */}
+        <div className="hidden sm:flex items-center gap-2.5">
           <Link
-            href="#bvoc-story"
-            className="button-sm text-neutral-300 hover:text-white hover:bg-[#272727] rounded-full focus:outline-none focus:ring-1 focus:ring-neutral-500"
+            href="/student"
+            className="button-sm text-[#0A1540] hover:bg-[#F4F6FB] transition-colors"
           >
-            B.Voc with MIU
+            Student login
           </Link>
+
           <Link
-            href="#journey"
-            className="button-sm text-neutral-300 hover:text-white hover:bg-[#272727] rounded-full focus:outline-none focus:ring-1 focus:ring-neutral-500"
+            href="/book-demo"
+            className="button-sm btn-sun"
           >
-            Learning journey
-          </Link>
-          <Link
-            href="#comparison"
-            className="button-sm text-neutral-300 hover:text-white hover:bg-[#272727] rounded-full focus:outline-none focus:ring-1 focus:ring-neutral-500"
-          >
-            Smart vs Advance
-          </Link>
-          <Link
-            href="#career-advisor"
-            className="button-sm text-neutral-300 hover:text-white hover:bg-[#272727] rounded-full focus:outline-none focus:ring-1 focus:ring-neutral-500"
-          >
-            Career advisor
-          </Link>
-          <Link
-            href="#faq"
-            className="button-sm text-neutral-300 hover:text-white hover:bg-[#272727] rounded-full focus:outline-none focus:ring-1 focus:ring-neutral-500"
-          >
-            FAQ
+            Book free demo
           </Link>
         </div>
 
-        {/* Right CTA */}
-        <div className="hidden sm:flex items-center gap-3">
-          <Link
-            href="/verify"
-            className="caption-2 text-neutral-400 hover:text-white transition-colors py-1 px-2 focus:outline-none"
-          >
-            Verify credential
-          </Link>
-          <a
-            href="#demo-class"
-            className="button-sm bg-brand-accent hover:bg-brand-accentHover active:bg-blue-800 text-white rounded-full font-medium shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-1 focus:ring-offset-black"
-          >
-            Book demo class
-          </a>
-        </div>
-
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-neutral-300 hover:text-white rounded-full hover:bg-[#272727] focus:outline-none focus:ring-1 focus:ring-neutral-500"
+          className="lg:hidden p-2 text-[#0A1540] hover:bg-[#F4F6FB] rounded-xl focus:outline-none"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <CloseIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
         </button>
-      </nav>
+      </div>
 
-      {/* Mobile Full Height Panel */}
+      {/* Full Height Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25, ease: b7Ease }}
-            className="lg:hidden fixed inset-x-4 top-20 bottom-4 z-50 bg-[#181818] border border-[#272727] rounded-2xl p-6 overflow-y-auto shadow-2xl flex flex-col justify-between"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: b7Ease }}
+            className="lg:hidden fixed inset-x-4 top-20 bottom-4 z-50 bg-white border border-[#E3E7F1] rounded-2xl p-6 overflow-y-auto shadow-2xl flex flex-col justify-between"
           >
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#272727]">
-                <span className="title-4 text-white">Menu navigation</span>
+              <div className="flex items-center justify-between pb-3 border-b border-[#E3E7F1]">
+                <div className="flex items-center gap-2">
+                  <Image
+                    src="/brand/logo.png"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain"
+                  />
+                  <span className="title-4 text-[#0A1540] font-bold">Learners Track</span>
+                </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1 text-neutral-400 hover:text-white rounded"
+                  className="p-1 text-[#555F80] hover:text-[#0A1540]"
                   aria-label="Close menu"
                 >
                   <CloseIcon className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Staggered mobile links (60ms step, max 400ms) */}
-              <div className="flex flex-col space-y-2">
-                {[
-                  { title: "Explore programs", href: "#programs" },
-                  { title: "B.Voc degree with MIU", href: "#bvoc-story" },
-                  { title: "Learning journey", href: "#journey" },
-                  { title: "Smart vs Advance learning", href: "#comparison" },
-                  { title: "AI career advisor", href: "#career-advisor" },
-                  { title: "Certificate verification", href: "/verify" },
-                  { title: "Frequently asked questions", href: "#faq" },
-                ].map((item, index) => (
+              {/* Mobile Staggered Links */}
+              <div className="flex flex-col space-y-1">
+                <Link
+                  href="/courses"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2.5 rounded-xl font-bold text-sm text-[#0A1540] hover:bg-[#F4F6FB]"
+                >
+                  All 22 Programs Catalog
+                </Link>
+                {navLinks.map((item, index) => (
                   <motion.div
                     key={item.title}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
-                      delay: Math.min(index * 0.06, 0.4),
-                      duration: 0.2,
+                      delay: Math.min(index * 0.05, 0.35),
+                      duration: 0.18,
                       ease: b7Ease,
                     }}
                   >
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block px-3 py-2.5 rounded-lg text-neutral-200 hover:text-white hover:bg-[#272727] text-sm font-medium transition-colors"
+                      className="block px-3 py-2 rounded-xl text-[#0A1540] hover:bg-[#F4F6FB] text-sm font-semibold transition-colors"
                     >
                       {item.title}
                     </Link>
@@ -319,16 +317,16 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#272727] space-y-3">
-              <a
-                href="#demo-class"
+            <div className="pt-6 border-t border-[#E3E7F1] space-y-3">
+              <Link
+                href="/book-demo"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full button-md bg-brand-accent hover:bg-brand-accentHover text-white rounded-xl font-medium text-center shadow-lg block"
+                className="w-full button-md btn-sun text-center block"
               >
                 Book a free demo class
-              </a>
+              </Link>
               <div className="text-center">
-                <span className="caption-3 text-neutral-400">
+                <span className="caption-3 text-[#555F80]">
                   Call support at +91 9646362327
                 </span>
               </div>

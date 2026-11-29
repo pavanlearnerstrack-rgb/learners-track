@@ -3,79 +3,59 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofStrip from "@/components/ProofStrip";
 import TaglineReveal from "@/components/TaglineReveal";
-import ProgramExplorer from "@/components/ProgramExplorer";
-import LearningJourney from "@/components/LearningJourney";
-import ComparisonMatrix from "@/components/ComparisonMatrix";
-import BVocStory from "@/components/BVocStory";
-import BenefitsBento from "@/components/BenefitsBento";
-import CertificatesTrust from "@/components/CertificatesTrust";
-import MOUCollaborations from "@/components/MOUCollaborations";
-import AICareerAdvisorPreview from "@/components/AICareerAdvisorPreview";
-import EmployerMarquee from "@/components/EmployerMarquee";
-import EditorialBlog from "@/components/EditorialBlog";
-import FAQAccordion from "@/components/FAQAccordion";
-import CounsellingForm from "@/components/CounsellingForm";
+import ProgramsTeaser from "@/components/home/ProgramsTeaser";
+import JourneyTeaser from "@/components/home/JourneyTeaser";
+import BVocTeaser from "@/components/home/BVocTeaser";
+import PlansTeaser from "@/components/home/PlansTeaser";
+import TestimonialSlot from "@/components/home/TestimonialSlot";
+import FAQTop4 from "@/components/home/FAQTop4";
+import FinalCTA from "@/components/home/FinalCTA";
 import Footer from "@/components/Footer";
 import FloatingHelpers from "@/components/FloatingHelpers";
 
 export default function Home() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#000000] text-neutral-100 flex flex-col selection:bg-brand-accent selection:text-white">
+    <main id="main-content" className="min-h-screen bg-white text-[#0A1540] flex flex-col selection:bg-[#FFD400] selection:text-[#0A1540]">
       {/* 1. Slim Dismissible MIU Announcement Bar */}
       <AnnouncementBar />
 
-      {/* 1. Floating Centred Translucent Navigation */}
+      {/* 1. Translucent Shared Navigation */}
       <Navbar />
 
-      {/* 2. Hero Section */}
+      {/* 2. Hero Section on Deep Navy */}
       <Hero />
 
-      {/* 3. Proof Strip: Alumni Logo Marquee */}
+      {/* 3. Proof Strip: Double Marquee in Opposite Directions */}
       <ProofStrip />
 
-      {/* 4. Tagline Reveal: Progressive Word Lighting */}
+      {/* 4. Tagline Reveal: Progressive Word Lighting on Navy Block */}
       <TaglineReveal />
 
-      {/* 5. Program Explorer: Tracks and Search Filter */}
-      <ProgramExplorer />
+      {/* 5. Four Card Programs Teaser */}
+      <ProgramsTeaser />
 
-      {/* 6. Pinned Learning Journey and Slot Picker */}
-      <LearningJourney />
+      {/* 6. One Screen Learning Journey Teaser */}
+      <JourneyTeaser />
 
-      {/* 7. Smart versus Advance Comparison Matrix */}
-      <ComparisonMatrix />
+      {/* 7. B.Voc Degree Story Teaser */}
+      <BVocTeaser />
 
-      {/* 8. B.Voc Degree Story with Manipur International University */}
-      <BVocStory />
+      {/* 8. Smart vs Advance Plans Teaser */}
+      <PlansTeaser />
 
-      {/* 9. Benefits Bento Grid and Student Guarantees */}
-      <BenefitsBento />
+      {/* 9. Testimonial Slot */}
+      <TestimonialSlot />
 
-      {/* 10. Certificates, Trust, and Verification */}
-      <CertificatesTrust />
+      {/* 10. Top 4 Frequently Asked Questions */}
+      <FAQTop4 />
 
-      {/* 11. Institutional MOU Collaborations */}
-      <MOUCollaborations />
+      {/* 11. Final Call to Action */}
+      <FinalCTA />
 
-      {/* 12. AI Career Advisor Preview Widget */}
-      <AICareerAdvisorPreview />
-
-      {/* 13. Employer Partner Logo Marquee (Reverse Flow) */}
-      <EmployerMarquee />
-
-      {/* 14. Editorial Insights and Blog */}
-      <EditorialBlog />
-
-      {/* 15. Frequently Asked Questions */}
-      <FAQAccordion />
-
-      {/* 16. Final Call to Action and Counselling Form */}
-      <CounsellingForm />
-
-      {/* 17. Comprehensive Site Footer */}
+      {/* 12. Comprehensive Footer */}
       <Footer />
 
-      {/* Floating Helpers: Top Progress Bar & Bottom Right Launchers */}
+      {/* Floating Helpers */}
       <FloatingHelpers />
     </main>
   );

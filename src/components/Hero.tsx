@@ -2,15 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { StarIcon, ArrowRightIcon, ShieldCheckIcon, CheckCircleIcon, SparkleIcon } from "./Icons";
+import { StarIcon, ArrowRightIcon, CheckCircleIcon, SparkleIcon } from "./Icons";
 
 const b7Ease = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   return (
-    <section className="relative pt-8 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+    <section className="relative bg-[#0A1540] text-white pt-10 pb-20 md:pt-16 md:pb-28 px-4 sm:px-6 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Left Column: Headline, Subheadline, CTA, Proof */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -19,27 +20,22 @@ export default function Hero() {
           className="lg:col-span-7 flex flex-col items-start text-left"
         >
           {/* Trust Pill / Proof Signal */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1, ease: b7Ease }}
-            className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#181818] border border-[#272727] mb-6"
-          >
+          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#111C4E] border border-[#1C2B72] mb-6">
             <div className="flex items-center gap-0.5" aria-label="Rated 4.9 out of 5 stars">
               {[...Array(5)].map((_, i) => (
-                <StarIcon key={i} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                <StarIcon key={i} className="w-3.5 h-3.5 text-[#FFD400] fill-[#FFD400]" />
               ))}
             </div>
-            <span className="caption-2 text-neutral-300 font-medium">
+            <span className="caption-2 text-white font-semibold">
               4.9/5 from 1,000+ students
             </span>
-            <span className="inline-block w-1 h-1 rounded-full bg-neutral-600" />
-            <span className="caption-3 text-brand-cyan font-medium">
+            <span className="inline-block w-1 h-1 rounded-full bg-[#A8B3D6]" />
+            <span className="caption-3 text-[#FFD400] font-semibold">
               UGC partner MIU
             </span>
-          </motion.div>
+          </div>
 
-          {/* Heading 1 with B5 gradient and meaningful line breaks */}
+          {/* Heading 1 with B5 brand gradient */}
           <h1 className="heading-1 hero-text-gradient max-w-[680px] mb-6">
             Become job ready
             <br />
@@ -47,22 +43,22 @@ export default function Hero() {
           </h1>
 
           {/* Subheadline (obeying no hyphen rule) */}
-          <p className="body-2 text-neutral-300 max-w-[580px] mb-8">
+          <p className="body-2 text-[#E6E9F5] max-w-[580px] mb-8 text-pretty">
             Live mentor led programs in software, AI, data, security, engineering and business, with placement support from day one.
           </p>
 
-          {/* Action Row: One filled CTA + Plain text link (never a second filled button above the fold) */}
+          {/* Action Row: One filled CTA + Plain text link */}
           <div className="flex flex-wrap items-center gap-6 mb-10">
-            <a
-              href="#demo-class"
-              className="button-lg bg-brand-accent hover:bg-brand-accentHover active:bg-blue-800 text-white rounded-xl shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-black"
+            <Link
+              href="/book-demo"
+              className="button-lg btn-sun"
             >
               Book a free demo class
-            </a>
+            </Link>
 
             <Link
-              href="#programs"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-300 hover:text-white transition-colors focus:outline-none focus:underline"
+              href="/courses"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#FFD400] transition-colors focus:outline-none focus:underline"
             >
               <span>Explore programs</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -70,111 +66,62 @@ export default function Hero() {
           </div>
 
           {/* Key Facts micro bullets */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#272727] w-full max-w-[600px]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#1C2B72] w-full max-w-[600px]">
             <div className="flex items-start gap-2">
-              <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircleIcon className="w-4 h-4 text-[#FFD400] shrink-0 mt-0.5" />
               <div>
-                <span className="title-5 text-white block">Top class mentors</span>
-                <span className="caption-4 text-neutral-400">Live practical sessions</span>
+                <span className="title-5 text-white font-bold block">Top class mentors</span>
+                <span className="caption-4 text-[#A8B3D6]">Live practical sessions</span>
               </div>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircleIcon className="w-4 h-4 text-[#FFD400] shrink-0 mt-0.5" />
               <div>
-                <span className="title-5 text-white block">1 on 1 support</span>
-                <span className="caption-4 text-neutral-400">Dedicated career guidance</span>
+                <span className="title-5 text-white font-bold block">1 on 1 support</span>
+                <span className="caption-4 text-[#A8B3D6]">Dedicated guidance</span>
               </div>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircleIcon className="w-4 h-4 text-[#FFD400] shrink-0 mt-0.5" />
               <div>
-                <span className="title-5 text-white block">85% success rate</span>
-                <span className="caption-4 text-neutral-400">Interview opportunities</span>
+                <span className="title-5 text-white font-bold block">85% success rate</span>
+                <span className="caption-4 text-[#A8B3D6]">Interview pipeline</span>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Right Column: Hero Visual with rounded frame and floating glass chips */}
+        {/* Right Column: Hero Visual with Real Classroom Photo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2, ease: b7Ease }}
           className="lg:col-span-5 relative"
         >
-          {/* Main Visual Container */}
-          <div className="relative rounded-2xl border border-[#272727] bg-[#181818] p-4 shadow-2xl overflow-hidden">
-            {/* Window Header */}
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#272727]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#313131]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#313131]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#313131]" />
-              </div>
-              <div className="caption-4 text-neutral-400 font-mono flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Live interactive classroom
-              </div>
-              <span className="caption-5 px-2 py-0.5 rounded bg-[#272727] text-neutral-300">
-                IST Session
-              </span>
-            </div>
-
-            {/* Simulated Live Mentorship Card */}
-            <div className="relative rounded-xl bg-[#1F1F1F] border border-[#272727] p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-deep border border-brand-accent/40 flex items-center justify-center text-white font-semibold text-sm">
-                    LT
-                  </div>
-                  <div>
-                    <h2 className="title-4 text-white">Full Stack & AI Cohort</h2>
-                    <span className="caption-3 text-neutral-400">Instructor: Lead Architect</span>
-                  </div>
-                </div>
-                <span className="px-2 py-1 rounded-md text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  Live now
+          {/* Rounded media container with real classroom photo */}
+          <div className="relative rounded-2xl border border-[#1C2B72] bg-[#111C4E] p-3 shadow-2xl overflow-hidden">
+            <div className="relative rounded-xl overflow-hidden aspect-[4/3] w-full">
+              <Image
+                src="/img/site/hero-classroom.webp"
+                alt="Students in a Learners Track live classroom session"
+                fill
+                priority
+                sizes="(max-width: 900px) 92vw, 540px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1540]/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
+                <span className="px-2 py-0.5 rounded bg-[#0A1540]/80 backdrop-blur-sm border border-white/20 font-medium">
+                  Hyderabad Campus Cohort
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/90 text-white font-bold text-[10px] uppercase tracking-wider">
+                  Live cohort
                 </span>
               </div>
-
-              {/* Code / Project Snippet Box */}
-              <div className="rounded-lg bg-[#000000] border border-[#272727] p-3 font-mono text-xs text-neutral-300 space-y-1">
-                <div className="text-neutral-500 flex items-center justify-between">
-                  <span>// Real world project build</span>
-                  <span className="text-[10px] text-brand-cyan">Active build</span>
-                </div>
-                <div className="text-emerald-400 font-medium">
-                  const career = await learnersTrack.buildSkills()
-                </div>
-                <div className="text-neutral-400">
-                  console.log(career.status) // Verified job ready
-                </div>
-              </div>
-
-              {/* Live interactive session metrics */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-2.5 rounded-lg bg-[#181818] border border-[#272727]">
-                  <span className="caption-4 text-neutral-400 block">Class format</span>
-                  <span className="title-5 text-white font-medium">Mentor led live</span>
-                </div>
-                <div className="p-2.5 rounded-lg bg-[#181818] border border-[#272727]">
-                  <span className="caption-4 text-neutral-400 block">Curriculum level</span>
-                  <span className="title-5 text-white font-medium">Industry aligned</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom bar inside frame */}
-            <div className="mt-3 pt-3 border-t border-[#272727] flex items-center justify-between text-xs text-neutral-400">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheckIcon className="w-3.5 h-3.5 text-brand-cyan" />
-                UGC recognised degree partner
-              </span>
-              <span className="font-mono text-[11px] text-neutral-400">60+ hrs live</span>
             </div>
           </div>
 
-          {/* Floating Glass Stat Chip 1: 200+ Hiring Partners (top right drift) */}
+          {/* Floating Glass Stat Chip 1: 200+ Hiring Partners */}
           <motion.div
             animate={{
               y: [0, -6, 0],
@@ -184,22 +131,22 @@ export default function Hero() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute -top-4 -right-2 sm:-right-4 bg-[#181818]/95 backdrop-blur-md border border-[#272727] rounded-xl p-3 shadow-xl flex items-center gap-3 z-10"
+            className="absolute -top-4 -right-2 sm:-right-4 bg-[#0A1540]/95 backdrop-blur-md border border-[#1C2B72] rounded-xl p-3 shadow-2xl flex items-center gap-3 z-10"
           >
-            <div className="w-8 h-8 rounded-lg bg-brand-deep/80 border border-brand-accent/30 flex items-center justify-center text-brand-cyan">
+            <div className="w-8 h-8 rounded-lg bg-[#FFD400] flex items-center justify-center text-[#0A1540]">
               <SparkleIcon className="w-4 h-4" />
             </div>
             <div>
               <span className="text-sm font-bold text-white block leading-tight">
-                200+ companies
+                200+ hiring partners
               </span>
-              <span className="caption-4 text-neutral-400">
+              <span className="caption-4 text-[#A8B3D6]">
                 Actively hiring alumni
               </span>
             </div>
           </motion.div>
 
-          {/* Floating Glass Stat Chip 2: 1 Year LMS Access (bottom left drift) */}
+          {/* Floating Glass Stat Chip 2: 1 Year LMS Access */}
           <motion.div
             animate={{
               y: [0, 6, 0],
@@ -210,16 +157,16 @@ export default function Hero() {
               ease: "easeInOut",
               delay: 0.5,
             }}
-            className="absolute -bottom-5 -left-2 sm:-left-4 bg-[#181818]/95 backdrop-blur-md border border-[#272727] rounded-xl p-3 shadow-xl flex items-center gap-3 z-10"
+            className="absolute -bottom-5 -left-2 sm:-left-4 bg-[#0A1540]/95 backdrop-blur-md border border-[#1C2B72] rounded-xl p-3 shadow-2xl flex items-center gap-3 z-10"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#272727] flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-[#111C4E] border border-[#1C2B72] flex items-center justify-center text-[#FFD400]">
               <CheckCircleIcon className="w-4 h-4" />
             </div>
             <div>
               <span className="text-sm font-bold text-white block leading-tight">
                 1 year LMS access
               </span>
-              <span className="caption-4 text-neutral-400">
+              <span className="caption-4 text-[#A8B3D6]">
                 Recorded sessions and notes
               </span>
             </div>
