@@ -81,7 +81,7 @@ export default function PlansPage() {
           </div>
 
           <div className="text-xs text-[#555F80]">
-            <div><strong>General ranges:</strong> Smart ₹5,999 to ₹7,999 · Advance ₹7,999 to ₹9,999</div>
+            <div><strong>Career program ranges:</strong> Smart ₹25,000 to ₹45,000 · Advance ₹45,000 to ₹75,000</div>
             <div className="text-[#0F7B57] font-semibold mt-0.5">EMI available on both plans</div>
           </div>
         </div>

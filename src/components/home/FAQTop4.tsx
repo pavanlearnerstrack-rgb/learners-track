@@ -15,7 +15,7 @@ const top4Questions = [
   },
   {
     q: "How much do the programs cost?",
-    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Python is ₹5,999 (Smart) or ₹7,999 (Advance), and Full Stack Web Development is ₹7,999 (Smart) or ₹9,999 (Advance). EMI support is available through the counselling team.",
+    a: "Our career programs follow two primary formats: Smart Learning ranges from ₹25,000 to ₹45,000, and Advance Learning ranges from ₹45,000 to ₹75,000 with 100% placement support and 3 guaranteed interviews. Individual foundation modules start from ₹5,999, with flexible EMI support available.",
   },
   {
     q: "What is the difference between Smart Learning and Advance Learning?",

@@ -25,7 +25,7 @@ export default function PlansTeaser() {
               <span className="caption-4 uppercase font-bold text-[#555F80] block mb-1">Format 01</span>
               <h3 className="title-2 text-[#0A1540] font-bold mb-2">Smart Learning</h3>
               <div className="mb-6">
-                <span className="title-2 font-mono font-bold text-[#0A1540]">₹5,999 to ₹7,999</span>
+                <span className="title-2 font-mono font-bold text-[#0A1540]">₹25,000 to ₹45,000</span>
                 <span className="caption-4 text-[#0F7B57] font-semibold block mt-0.5">EMI available</span>
               </div>
 
@@ -67,7 +67,7 @@ export default function PlansTeaser() {
               <span className="caption-4 uppercase font-bold text-[#283B8E] block mb-1">Format 02</span>
               <h3 className="title-2 text-[#0A1540] font-bold mb-2">Advance Learning</h3>
               <div className="mb-6">
-                <span className="title-2 font-mono font-bold text-[#0A1540]">₹7,999 to ₹9,999</span>
+                <span className="title-2 font-mono font-bold text-[#0A1540]">₹45,000 to ₹75,000</span>
                 <span className="caption-4 text-[#0F7B57] font-semibold block mt-0.5">EMI available · 3 Guaranteed Interviews</span>
               </div>
 
