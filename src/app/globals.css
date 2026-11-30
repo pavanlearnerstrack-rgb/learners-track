@@ -198,6 +198,27 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
+  /* Smooth Infinite Right-to-Left Scrolling Marquee */
+  @keyframes marquee-rtl {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee-rtl {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-rtl 28s linear infinite;
+  }
+
+  .animate-marquee-rtl:hover {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

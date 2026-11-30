@@ -1,10 +1,10 @@
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import PartnersMarquee from "@/components/home/PartnersMarquee";
 import TaglineReveal from "@/components/TaglineReveal";
 import ProgramsTeaser from "@/components/home/ProgramsTeaser";
 import JourneyTeaser from "@/components/home/JourneyTeaser";
-import PartnersTeaser from "@/components/home/PartnersTeaser";
 import MOUCollegesTeaser from "@/components/home/MOUCollegesTeaser";
 import CertificatesTeaser from "@/components/home/CertificatesTeaser";
 import BVocTeaser from "@/components/home/BVocTeaser";
@@ -23,22 +23,22 @@ export default function Home() {
       {/* 2. Main Navigation Shell */}
       <Navbar />
 
-      {/* 3. Hero Section on Deep Navy - Single Column Centered */}
+      {/* 3. Hero Section on Deep Navy */}
       <Hero />
 
-      {/* 4. Tagline: Static Full Colour Commitment Text */}
+      {/* 4. Partners We Work With - Smooth Right to Left Scrolling Ticker with Small Icons */}
+      <PartnersMarquee />
+
+      {/* 5. Tagline: Static Full Colour Commitment Text */}
       <TaglineReveal />
 
-      {/* 5. Four Card Programs Teaser */}
+      {/* 6. Four Card Programs Teaser */}
       <ProgramsTeaser />
 
-      {/* 6. Four Step Learning Journey */}
+      {/* 7. Four Step Learning Journey */}
       <JourneyTeaser />
 
-      {/* 7. Corporate Hiring Partners & Recruitment Network */}
-      <PartnersTeaser />
-
-      {/* 8. Institutional College MOUs & Engineering Alliances */}
+      {/* 8. Institutional College MOUs & Engineering Alliances with Real Photos */}
       <MOUCollegesTeaser />
 
       {/* 9. Verified Certificates, Degrees & Industry Recognition */}

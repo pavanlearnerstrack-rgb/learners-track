@@ -20,7 +20,7 @@ const mouColleges = [
     fullTitle: "Narayana Engineering College",
     city: "Nellore, Andhra Pradesh",
     scope: "Technical internships and industry skill labs",
-    logo: "/brand/logo.png",
+    logo: null,
     photo: "/uploads/2026-11/narayana-mou-mou18.webp",
     badges: ["Skill acceleration", "Faculty development", "Project labs"],
   },
@@ -96,14 +96,20 @@ export default function MOUCollaborations() {
                   <h3 className="heading-3 text-brand-navy">{col.name}</h3>
                   <p className="caption-2 text-neutral-500">{col.fullTitle}</p>
                 </div>
-                <div className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden border border-line bg-white p-1">
-                  <Image
-                    src={col.logo}
-                    alt={`${col.name} logo`}
-                    fill
-                    className="object-contain p-1"
-                  />
-                </div>
+                {col.logo ? (
+                  <div className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden border border-line bg-white p-1">
+                    <Image
+                      src={col.logo}
+                      alt={`${col.name} logo`}
+                      fill
+                      className="object-contain p-1"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-12 h-12 flex-shrink-0 rounded-lg border border-brand-primary/20 bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+                    <GraduationCapIcon className="w-6 h-6" />
+                  </div>
+                )}
               </div>
 
               <div className="flex items-center gap-2 text-neutral-500 caption-2 mb-4">
