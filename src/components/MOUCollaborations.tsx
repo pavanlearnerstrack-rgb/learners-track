@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { GraduationCapIcon, ArrowRightIcon, BuildingIcon, CheckCircleIcon } from "./Icons";
 
 const mouColleges = [
@@ -76,13 +75,9 @@ export default function MOUCollaborations() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {mouColleges.map((col, idx) => (
-          <motion.article
+        {mouColleges.map((col) => (
+          <article
             key={col.name}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: idx * 0.08, ease: b7Ease }}
             className="rounded-2xl border border-line bg-surface-light p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
           >
             <div>
@@ -135,7 +130,7 @@ export default function MOUCollaborations() {
               <span className="caption-2 text-neutral-500 font-medium">Formal MOU signed</span>
               <span className="caption-2 font-semibold text-brand-primary">Active cohort underway</span>
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
     </section>

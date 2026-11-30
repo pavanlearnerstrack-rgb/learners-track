@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import SmoothScroll from "@/components/SmoothScroll";
-import ScrollProgressBar from "@/components/ScrollProgressBar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -81,7 +79,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN">
       <head>
         <script
           type="application/ld+json"
@@ -91,14 +89,13 @@ export default function RootLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased bg-surface-subtle text-text-on-light min-h-screen selection:bg-brand-accent selection:text-brand-navy`}
       >
-        <ScrollProgressBar />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-accent focus:text-brand-navy focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );

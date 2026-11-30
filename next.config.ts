@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/admissions",
+        destination: "/book-demo",
+        permanent: true,
+      },
+      {
         source: "/courses/cyber-security",
         destination: "/courses/cyber-security-and-ethical-hacking",
         permanent: true,

@@ -11,7 +11,7 @@ export default function ProgramsTeaser() {
   const fswd = programs.find((p) => p.slug === "full-stack-web-development") || programs[0];
   const ds = programs.find((p) => p.slug === "data-science") || programs[5];
   const genai = programs.find((p) => p.slug === "generative-ai") || programs[6];
-  const cyber = programs.find((p) => p.slug === "cyber-security") || programs[16];
+  const cyber = programs.find((p) => p.slug === "cyber-security-and-ethical-hacking") || programs[16];
 
   const featured = [fswd, ds, genai, cyber];
 
@@ -19,7 +19,7 @@ export default function ProgramsTeaser() {
     "full-stack-web-development": "/img/courses/fullstackdev-course.webp",
     "data-science": "/img/courses/datascience.webp",
     "generative-ai": "/img/courses/generativeai.webp",
-    "cyber-security": "/img/courses/cybersecurity.webp",
+    "cyber-security-and-ethical-hacking": "/img/courses/cybersecurity.webp",
   };
 
   return (

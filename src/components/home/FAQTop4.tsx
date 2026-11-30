@@ -15,7 +15,7 @@ const top4Questions = [
   },
   {
     q: "How much do the programs cost?",
-    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Data Science is ₹6,999 (Smart) or ₹8,999 (Advance). EMI support is available through the counselling team.",
+    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Python is ₹25,000 (Smart) or ₹45,000 (Advance), and Data Science is ₹45,000 (Smart) or ₹75,000 (Advance). EMI support is available through the counselling team.",
   },
   {
     q: "What is the difference between Smart Learning and Advance Learning?",
@@ -82,10 +82,10 @@ export default function FAQTop4() {
 
         <div className="text-center">
           <Link
-            href="/admissions#faq"
+            href="/contact"
             className="caption-2 font-bold text-[#283B8E] hover:underline inline-flex items-center gap-1"
           >
-            <span>Have more questions? Read our full FAQ catalog</span>
+            <span>Have more questions? Speak with our academic team</span>
             <ArrowRightIcon className="w-3.5 h-3.5" />
           </Link>
         </div>

@@ -1,13 +1,11 @@
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import ProofStrip from "@/components/ProofStrip";
 import TaglineReveal from "@/components/TaglineReveal";
 import ProgramsTeaser from "@/components/home/ProgramsTeaser";
 import JourneyTeaser from "@/components/home/JourneyTeaser";
 import BVocTeaser from "@/components/home/BVocTeaser";
 import PlansTeaser from "@/components/home/PlansTeaser";
-import TestimonialSlot from "@/components/home/TestimonialSlot";
 import FAQTop4 from "@/components/home/FAQTop4";
 import FinalCTA from "@/components/home/FinalCTA";
 import Footer from "@/components/Footer";
@@ -19,22 +17,19 @@ export default function Home() {
       {/* 1. Slim Dismissible MIU Announcement Bar */}
       <AnnouncementBar />
 
-      {/* 1. Translucent Shared Navigation */}
+      {/* 2. Main Navigation Shell */}
       <Navbar />
 
-      {/* 2. Hero Section on Deep Navy */}
+      {/* 3. Hero Section on Deep Navy - Single Column Centered */}
       <Hero />
 
-      {/* 3. Proof Strip: Double Marquee in Opposite Directions */}
-      <ProofStrip />
-
-      {/* 4. Tagline Reveal: Progressive Word Lighting on Navy Block */}
+      {/* 4. Tagline: Static Full Colour Commitment Text */}
       <TaglineReveal />
 
       {/* 5. Four Card Programs Teaser */}
       <ProgramsTeaser />
 
-      {/* 6. One Screen Learning Journey Teaser */}
+      {/* 6. Four Step Learning Journey */}
       <JourneyTeaser />
 
       {/* 7. B.Voc Degree Story Teaser */}
@@ -43,19 +38,16 @@ export default function Home() {
       {/* 8. Smart vs Advance Plans Teaser */}
       <PlansTeaser />
 
-      {/* 9. Testimonial Slot */}
-      <TestimonialSlot />
-
-      {/* 10. Top 4 Frequently Asked Questions */}
+      {/* 9. Top 4 Frequently Asked Questions */}
       <FAQTop4 />
 
-      {/* 11. Final Call to Action */}
+      {/* 10. Final Call to Action */}
       <FinalCTA />
 
-      {/* 12. Comprehensive Footer */}
+      {/* 11. Comprehensive Footer */}
       <Footer />
 
-      {/* Floating Helpers */}
+      {/* Floating Action Helpers */}
       <FloatingHelpers />
     </main>
   );

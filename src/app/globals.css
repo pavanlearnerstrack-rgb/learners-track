@@ -33,6 +33,15 @@
 }
 
 @layer utilities {
+  /* Text justification utility according to strict design rules */
+  .prose-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
   /* Named typography styles */
   .heading-1 {
     @apply text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight;
@@ -87,26 +96,51 @@
   .body-1 {
     @apply text-xl;
     text-wrap: pretty;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
   }
 
   .body-2 {
     @apply text-lg;
     text-wrap: pretty;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
   }
 
   .body-3 {
     @apply text-base;
     text-wrap: pretty;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
   }
 
   .body-4 {
     @apply text-sm;
     text-wrap: pretty;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
   }
 
   .body-5 {
     @apply text-xs;
     text-wrap: pretty;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    hyphens: manual;
+    overflow-wrap: break-word;
   }
 
   .body-6 {
@@ -115,19 +149,19 @@
   }
 
   .button-lg {
-    @apply text-base font-bold py-2 px-3 inline-flex items-center justify-center transition-all duration-200 rounded-xl;
+    @apply text-base font-bold py-2 px-3 inline-flex items-center justify-center transition-colors duration-150 rounded-xl;
   }
 
   .button-md {
-    @apply text-sm font-bold py-2 px-3 inline-flex items-center justify-center transition-all duration-200 rounded-xl;
+    @apply text-sm font-bold py-2 px-3 inline-flex items-center justify-center transition-colors duration-150 rounded-xl;
   }
 
   .button-sm {
-    @apply text-xs font-semibold py-1.5 px-2.5 inline-flex items-center justify-center transition-all duration-200 rounded-lg;
+    @apply text-xs font-semibold py-1.5 px-2.5 inline-flex items-center justify-center transition-colors duration-150 rounded-lg;
   }
 
   .button-xsm {
-    @apply text-[10px] font-semibold py-1 px-2 inline-flex items-center justify-center transition-all duration-200 rounded-md;
+    @apply text-[10px] font-semibold py-1 px-2 inline-flex items-center justify-center transition-colors duration-150 rounded-md;
   }
 
   .caption-1 {
@@ -150,17 +184,17 @@
     @apply text-[9px] text-[#555F80];
   }
 
-  /* Specific Brand Button Classes */
+  /* Specific Brand Button Classes with clean 150ms states */
   .btn-sun {
-    @apply bg-[#FFD400] text-[#0A1540] hover:bg-[#E6BE00] active:bg-[#D4AF00] font-bold shadow-md transition-all;
+    @apply bg-[#FFD400] text-[#0A1540] hover:bg-[#E6BE00] active:bg-[#D4AF00] font-bold shadow-sm transition-colors duration-150;
   }
 
   .btn-navy {
-    @apply bg-[#0A1540] text-white hover:bg-[#1C2B72] active:bg-[#283B8E] font-semibold transition-all;
+    @apply bg-[#0A1540] text-white hover:bg-[#1C2B72] active:bg-[#283B8E] font-semibold transition-colors duration-150;
   }
 
   .btn-outline {
-    @apply bg-transparent text-[#0A1540] border border-[#E3E7F1] hover:bg-[#F4F6FB] transition-all;
+    @apply bg-transparent text-[#0A1540] border border-[#E3E7F1] hover:bg-[#F4F6FB] transition-colors duration-150;
   }
 
   /* B5 hero heading text gradient */
@@ -169,56 +203,9 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-
-  /* B7 timing curve */
-  .transition-b7 {
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* Marquee keyframes */
-  @keyframes marquee {
-    0% {
-      transform: translateX(0%);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  @keyframes marquee-reverse {
-    0% {
-      transform: translateX(-50%);
-    }
-    100% {
-      transform: translateX(0%);
-    }
-  }
-
-  .animate-marquee {
-    display: flex;
-    width: max-content;
-    animation: marquee 35s linear infinite;
-  }
-
-  .animate-marquee-reverse {
-    display: flex;
-    width: max-content;
-    animation: marquee-reverse 35s linear infinite;
-  }
-
-  .marquee-container:hover .animate-marquee,
-  .marquee-container:hover .animate-marquee-reverse {
-    animation-play-state: paused;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-reverse {
-    animation: none !important;
-    transform: none !important;
-  }
-
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

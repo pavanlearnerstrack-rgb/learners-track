@@ -126,8 +126,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/admissions" className="hover:text-white transition-colors">
-                  Admissions
+                <Link href="/book-demo" className="hover:text-white transition-colors">
+                  Book Free Demo
                 </Link>
               </li>
               <li>

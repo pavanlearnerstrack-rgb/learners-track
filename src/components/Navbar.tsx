@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import { programs } from "@/lib/programs";
 import { MenuIcon, CloseIcon, ArrowRightIcon } from "./Icons";
 
@@ -20,14 +19,11 @@ const tracksList = [
 const navLinks = [
   { title: "Degrees", href: "/miu" },
   { title: "Plans", href: "/plans" },
-  { title: "Admissions", href: "/admissions" },
   { title: "About", href: "/about" },
   { title: "Jobs", href: "/jobs" },
   { title: "Blog", href: "/blog" },
   { title: "Contact", href: "/contact" },
 ];
-
-const b7Ease = [0.22, 1, 0.36, 1];
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -103,108 +99,103 @@ export default function Navbar() {
             onMouseLeave={() => setMegaMenuOpen(false)}
           >
             <button
+              type="button"
               onClick={() => setMegaMenuOpen(!megaMenuOpen)}
-              className={`button-sm gap-1.5 focus:outline-none transition-colors ${
-                pathname.startsWith("/courses")
-                  ? "bg-[#F4F6FB] text-[#283B8E]"
+              aria-expanded={megaMenuOpen}
+              className={`button-sm flex items-center gap-1.5 focus:outline-none transition-colors ${
+                megaMenuOpen || pathname.startsWith("/courses")
+                  ? "bg-[#F4F6FB] text-[#283B8E] font-bold"
                   : "text-[#0A1540] hover:bg-[#F4F6FB]"
               }`}
-              aria-expanded={megaMenuOpen}
-              aria-haspopup="true"
             >
               <span>Programs</span>
               <svg
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${megaMenuOpen ? "rotate-180 text-[#283B8E]" : "text-[#555F80]"}`}
-                viewBox="0 0 256 256"
-                fill="currentColor"
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                  megaMenuOpen ? "rotate-180" : ""
+                }`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
 
-            {/* Mega Menu Dropdown */}
-            <AnimatePresence>
-              {megaMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.18, ease: b7Ease }}
-                  className="absolute left-1/2 -translate-x-1/3 top-full pt-2 w-[780px] pointer-events-auto"
-                >
-                  <div className="bg-white border border-[#E3E7F1] rounded-2xl p-5 shadow-2xl">
-                    <div className="grid grid-cols-12 gap-5">
-                      {/* Tracks Sidebar */}
-                      <div className="col-span-4 border-r border-[#E3E7F1] pr-3 space-y-1">
-                        <span className="caption-4 uppercase tracking-wider text-[#555F80] font-bold block mb-2 px-2">
-                          Specialized Tracks
+            {/* Desktop Mega Menu Dropdown */}
+            {megaMenuOpen && (
+              <div className="absolute left-1/2 -translate-x-1/3 top-full pt-2 w-[780px] pointer-events-auto">
+                <div className="bg-white border border-[#E3E7F1] rounded-2xl p-5 shadow-2xl">
+                  <div className="grid grid-cols-12 gap-5">
+                    {/* Tracks Sidebar */}
+                    <div className="col-span-4 border-r border-[#E3E7F1] pr-3 space-y-1">
+                      <span className="caption-4 uppercase tracking-wider text-[#555F80] font-bold block mb-2 px-2">
+                        Specialized Tracks
+                      </span>
+                      {tracksList.map((t) => (
+                        <button
+                          key={t}
+                          onMouseEnter={() => setActiveTrack(t)}
+                          onClick={() => setActiveTrack(t)}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors duration-150 flex items-center justify-between ${
+                            activeTrack === t
+                              ? "bg-[#0A1540] text-white shadow-sm"
+                              : "text-[#555F80] hover:text-[#0A1540] hover:bg-[#F4F6FB]"
+                          }`}
+                        >
+                          <span>{t}</span>
+                          <span className="caption-5 opacity-70">
+                            {programs.filter((p) => p.track === t).length}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Programs inside track */}
+                    <div className="col-span-8 pl-1">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E3E7F1]">
+                        <span className="title-5 text-[#0A1540] font-bold">
+                          {activeTrack} Programs
                         </span>
-                        {tracksList.map((t) => (
-                          <button
-                            key={t}
-                            onMouseEnter={() => setActiveTrack(t)}
-                            onClick={() => setActiveTrack(t)}
-                            className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-between ${
-                              activeTrack === t
-                                ? "bg-[#0A1540] text-white shadow-sm"
-                                : "text-[#555F80] hover:text-[#0A1540] hover:bg-[#F4F6FB]"
-                            }`}
-                          >
-                            <span>{t}</span>
-                            <span className="caption-5 opacity-70">
-                              {programs.filter((p) => p.track === t).length}
-                            </span>
-                          </button>
-                        ))}
+                        <Link
+                          href="/courses"
+                          onClick={() => setMegaMenuOpen(false)}
+                          className="caption-2 text-[#283B8E] hover:underline font-semibold flex items-center gap-1"
+                        >
+                          <span>Browse all 22</span>
+                          <ArrowRightIcon className="w-3 h-3" />
+                        </Link>
                       </div>
 
-                      {/* Programs inside track */}
-                      <div className="col-span-8 pl-1">
-                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E3E7F1]">
-                          <span className="title-5 text-[#0A1540] font-bold">
-                            {activeTrack} Programs
-                          </span>
+                      <div className="grid grid-cols-2 gap-2.5 max-h-[290px] overflow-y-auto pr-1">
+                        {activePrograms.map((p) => (
                           <Link
-                            href="/courses"
+                            key={p.slug}
+                            href={`/courses/${p.slug}`}
                             onClick={() => setMegaMenuOpen(false)}
-                            className="caption-2 text-[#283B8E] hover:underline font-semibold flex items-center gap-1"
+                            className="p-3 rounded-xl bg-[#FAFBFD] hover:bg-[#F4F6FB] border border-[#E3E7F1] transition-colors duration-150 group flex flex-col justify-between"
                           >
-                            <span>Browse all 22</span>
-                            <ArrowRightIcon className="w-3 h-3" />
-                          </Link>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-2.5 max-h-[290px] overflow-y-auto pr-1">
-                          {activePrograms.map((p) => (
-                            <Link
-                              key={p.slug}
-                              href={`/courses/${p.slug}`}
-                              onClick={() => setMegaMenuOpen(false)}
-                              className="p-3 rounded-xl bg-[#FAFBFD] hover:bg-[#F4F6FB] border border-[#E3E7F1] transition-all group flex flex-col justify-between"
-                            >
-                              <div className="flex items-center justify-between gap-1 mb-1">
-                                <span className="text-xs font-bold text-[#0A1540] group-hover:text-[#283B8E] leading-snug">
-                                  {p.name}
+                            <div className="flex items-center justify-between gap-1 mb-1">
+                              <span className="text-xs font-bold text-[#0A1540] group-hover:text-[#283B8E] leading-snug">
+                                {p.name}
+                              </span>
+                              {p.popular && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#FFD400] text-[#0A1540] font-bold shrink-0">
+                                  Popular
                                 </span>
-                                {p.popular && (
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#FFD400] text-[#0A1540] font-bold shrink-0">
-                                    Popular
-                                  </span>
-                                )}
-                              </div>
-                              <div className="flex items-center justify-between caption-5 text-[#555F80] mt-1 pt-1 border-t border-[#E3E7F1]/60">
-                                <span>{p.duration}</span>
-                                <span className="font-mono font-semibold text-[#0A1540]">From {p.smartFee}</span>
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
+                              )}
+                            </div>
+                            <div className="flex items-center justify-between caption-5 text-[#555F80] mt-1 pt-1 border-t border-[#E3E7F1]/60">
+                              <span>{p.duration}</span>
+                              <span className="font-mono font-semibold text-[#0A1540]">From {p.smartFee}</span>
+                            </div>
+                          </Link>
+                        ))}
                       </div>
                     </div>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              </div>
+            )}
           </div>
 
           {navLinks.map((link) => {
@@ -214,7 +205,7 @@ export default function Navbar() {
                 key={link.title}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`button-sm focus:outline-none transition-colors ${
+                className={`button-sm focus:outline-none transition-colors duration-150 ${
                   isActive
                     ? "bg-[#F4F6FB] text-[#283B8E] font-bold"
                     : "text-[#0A1540] hover:bg-[#F4F6FB]"
@@ -230,7 +221,7 @@ export default function Navbar() {
         <div className="hidden sm:flex items-center gap-2.5">
           <Link
             href="/student"
-            className="button-sm text-[#0A1540] hover:bg-[#F4F6FB] transition-colors"
+            className="button-sm text-[#0A1540] hover:bg-[#F4F6FB] transition-colors duration-150"
           >
             Student login
           </Link>
@@ -255,85 +246,67 @@ export default function Navbar() {
       </div>
 
       {/* Full Height Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: b7Ease }}
-            className="lg:hidden fixed inset-x-4 top-20 bottom-4 z-50 bg-white border border-[#E3E7F1] rounded-2xl p-6 overflow-y-auto shadow-2xl flex flex-col justify-between"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E3E7F1]">
-                <div className="flex items-center gap-2">
-                  <Image
-                    src="/brand/logo.png"
-                    alt=""
-                    width={28}
-                    height={28}
-                    className="w-7 h-7 object-contain"
-                  />
-                  <span className="title-4 text-[#0A1540] font-bold">Learners Track</span>
-                </div>
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-1 text-[#555F80] hover:text-[#0A1540]"
-                  aria-label="Close menu"
-                >
-                  <CloseIcon className="w-5 h-5" />
-                </button>
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-x-4 top-20 bottom-4 z-50 bg-white border border-[#E3E7F1] rounded-2xl p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E3E7F1]">
+              <div className="flex items-center gap-2">
+                <Image
+                  src="/brand/logo.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="w-7 h-7 object-contain"
+                />
+                <span className="title-4 text-[#0A1540] font-bold">Learners Track</span>
               </div>
-
-              {/* Mobile Staggered Links */}
-              <div className="flex flex-col space-y-1">
-                <Link
-                  href="/courses"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2.5 rounded-xl font-bold text-sm text-[#0A1540] hover:bg-[#F4F6FB]"
-                >
-                  All 22 Programs Catalog
-                </Link>
-                {navLinks.map((item, index) => (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: Math.min(index * 0.05, 0.35),
-                      duration: 0.18,
-                      ease: b7Ease,
-                    }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block px-3 py-2 rounded-xl text-[#0A1540] hover:bg-[#F4F6FB] text-sm font-semibold transition-colors"
-                    >
-                      {item.title}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-[#E3E7F1] space-y-3">
-              <Link
-                href="/book-demo"
+              <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full button-md btn-sun text-center block"
+                className="p-1 text-[#555F80] hover:text-[#0A1540]"
+                aria-label="Close menu"
               >
-                Book a free demo class
-              </Link>
-              <div className="text-center">
-                <span className="caption-3 text-[#555F80]">
-                  Call support at +91 9646362327
-                </span>
-              </div>
+                <CloseIcon className="w-5 h-5" />
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Mobile Links */}
+            <div className="flex flex-col space-y-1">
+              <Link
+                href="/courses"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-xl font-bold text-sm text-[#0A1540] hover:bg-[#F4F6FB]"
+              >
+                All 22 Programs Catalog
+              </Link>
+              {navLinks.map((item) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-xl text-[#0A1540] hover:bg-[#F4F6FB] text-sm font-semibold transition-colors duration-150"
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-6 border-t border-[#E3E7F1] space-y-3">
+            <Link
+              href="/book-demo"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full button-md btn-sun text-center block"
+            >
+              Book a free demo class
+            </Link>
+            <div className="text-center">
+              <span className="caption-3 text-[#555F80]">
+                Call support at +91 9646362327
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

@@ -209,6 +209,54 @@ export default function BookDemoPage() {
         </div>
       </section>
 
+      {/* Compact Static 4-Step Trajectory Block */}
+      <section className="py-14 px-4 sm:px-6 bg-[#FAFBFD] border-t border-[#E3E7F1]">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="caption-3 uppercase font-bold text-[#283B8E] tracking-wider block mb-1">
+              Admission & Career Trajectory
+            </span>
+            <h2 className="heading-3 text-[#0A1540]">
+              Four steps from enrollment to corporate placement
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-5 rounded-2xl bg-white border border-[#E3E7F1] shadow-sm">
+              <span className="font-mono text-xl font-black text-[#283B8E] block mb-2">01</span>
+              <h3 className="title-4 font-bold text-[#0A1540] mb-1">Free live demo</h3>
+              <p className="caption-2 text-[#555F80] leading-relaxed">
+                45 minute practical live class with a mentor to test the interface and teaching style.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#E3E7F1] shadow-sm">
+              <span className="font-mono text-xl font-black text-[#283B8E] block mb-2">02</span>
+              <h3 className="title-4 font-bold text-[#0A1540] mb-1">Academic counselling</h3>
+              <p className="caption-2 text-[#555F80] leading-relaxed">
+                One on one guidance to choose between Smart Learning and Advance Learning for your goals.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#E3E7F1] shadow-sm">
+              <span className="font-mono text-xl font-black text-[#283B8E] block mb-2">03</span>
+              <h3 className="title-4 font-bold text-[#0A1540] mb-1">Learn by building</h3>
+              <p className="caption-2 text-[#555F80] leading-relaxed">
+                Practical capstones, version control sprints, and 1 year access to LMS revision archives.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white border border-[#E3E7F1] shadow-sm">
+              <span className="font-mono text-xl font-black text-[#283B8E] block mb-2">04</span>
+              <h3 className="title-4 font-bold text-[#0A1540] mb-1">Placement drives</h3>
+              <p className="caption-2 text-[#555F80] leading-relaxed">
+                ATS friendly resume overhaul, mock interviews, and hiring drives with 200+ partner companies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </main>
   );

@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { programs, Program } from "@/lib/programs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -280,53 +279,45 @@ export default function CoursesCatalogPage() {
       </section>
 
       {/* Compare Programs Drawer */}
-      <AnimatePresence>
-        {compareOpen && compareList.length > 0 && (
-          <motion.div
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 z-50 bg-white border-t-2 border-[#0A1540] shadow-2xl p-6"
-          >
-            <div className="max-w-7xl mx-auto">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E3E7F1]">
-                <div className="flex items-center gap-2">
-                  <span className="title-4 font-bold text-[#0A1540]">Compare programs</span>
-                  <span className="caption-4 text-[#555F80]">({compareList.length} of 3 selected)</span>
-                </div>
-                <button
-                  onClick={() => setCompareOpen(false)}
-                  className="p-1 text-[#555F80] hover:text-[#0A1540]"
-                  aria-label="Close comparison drawer"
-                >
-                  <CloseIcon className="w-5 h-5" />
-                </button>
+      {compareOpen && compareList.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-50 bg-white border-t-2 border-[#0A1540] shadow-2xl p-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E3E7F1]">
+              <div className="flex items-center gap-2">
+                <span className="title-4 font-bold text-[#0A1540]">Compare programs</span>
+                <span className="caption-4 text-[#555F80]">({compareList.length} of 3 selected)</span>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {compareList.map((p) => (
-                  <div key={p.slug} className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E3E7F1] relative">
-                    <button
-                      onClick={() => toggleCompare(p)}
-                      className="absolute top-3 right-3 text-[#555F80] hover:text-rose-600 text-xs font-bold"
-                    >
-                      Remove
-                    </button>
-                    <h4 className="title-5 font-bold text-[#0A1540] pr-12 mb-2">{p.name}</h4>
-                    <div className="space-y-1 text-xs text-[#0A1540]">
-                      <div><strong>Smart fee:</strong> {p.smartFee}</div>
-                      <div><strong>Advance fee:</strong> {p.advanceFee}</div>
-                      <div><strong>Duration:</strong> {p.duration} ({p.liveHours})</div>
-                      <div className="caption-4 text-[#555F80] pt-1"><strong>Tools:</strong> {p.toolsSummary}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <button
+                onClick={() => setCompareOpen(false)}
+                className="p-1 text-[#555F80] hover:text-[#0A1540]"
+                aria-label="Close comparison drawer"
+              >
+                <CloseIcon className="w-5 h-5" />
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {compareList.map((p) => (
+                <div key={p.slug} className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E3E7F1] relative">
+                  <button
+                    onClick={() => toggleCompare(p)}
+                    className="absolute top-3 right-3 text-[#555F80] hover:text-rose-600 text-xs font-bold"
+                  >
+                    Remove
+                  </button>
+                  <h4 className="title-5 font-bold text-[#0A1540] pr-12 mb-2">{p.name}</h4>
+                  <div className="space-y-1 text-xs text-[#0A1540]">
+                    <div><strong>Smart fee:</strong> {p.smartFee}</div>
+                    <div><strong>Advance fee:</strong> {p.advanceFee}</div>
+                    <div><strong>Duration:</strong> {p.duration} ({p.liveHours})</div>
+                    <div className="caption-4 text-[#555F80] pt-1"><strong>Tools:</strong> {p.toolsSummary}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </main>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Program } from "@/lib/programs";
@@ -10,12 +10,10 @@ import {
   ArrowRightIcon,
   StarIcon,
   GraduationCapIcon,
-  ShieldCheckIcon,
   ClockIcon,
   BriefcaseIcon,
   CloseIcon,
 } from "@/components/Icons";
-import SpotlightCard from "@/components/ui/SpotlightCard";
 
 interface CourseDetailViewProps {
   program: Program;
@@ -24,324 +22,447 @@ interface CourseDetailViewProps {
   courseImage: string;
 }
 
-const deliverablesMatrix = [
-  { feature: "Live mentor led sessions", smart: true, advance: true },
-  { feature: "LMS access duration", smart: "1 year access", advance: "1 year access" },
-  { feature: "Capstone project reviews", smart: true, advance: true },
-  { feature: "Industry verified certificates", smart: "3 certificates", advance: "3 certificates" },
-  { feature: "Industry skills & tools mastery", smart: true, advance: true },
-  { feature: "Credential stacks & verification", smart: true, advance: true },
-  { feature: "Globally recognised credentials", smart: true, advance: true },
-  { feature: "Mock technical interviews", smart: true, advance: true },
-  { feature: "ATS friendly resume design", smart: true, advance: true },
-  { feature: "LinkedIn profile strategy", smart: true, advance: true },
-  { feature: "Soft skills & communication coaching", smart: true, advance: true },
-  // Exclusive to Advance Learning
-  { feature: "Interactive live doubt rooms", smart: false, advance: true },
-  { feature: "Class notes & recorded session archive", smart: false, advance: true },
-  { feature: "100% dedicated placement support", smart: false, advance: true },
-  { feature: "Guaranteed recruiter interview drives", smart: false, advance: "3 guaranteed interviews" },
-  { feature: "Lifetime community & masterclass access", smart: false, advance: true },
-];
-
 export default function CourseDetailView({
   program,
   detail,
   relatedPrograms,
   courseImage,
 }: CourseDetailViewProps) {
-  const [openModuleIndex, setOpenModuleIndex] = useState<number | null>(0);
+  // Curriculum state: 0-indexed selected module for desktop two-part card
+  const [selectedModule, setSelectedModule] = useState(0);
+  // Mobile accordion open module index (one open at a time)
+  const [mobileOpenModule, setMobileOpenModule] = useState<number | null>(0);
+  // Short FAQ accordion open index
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [showStickyBar, setShowStickyBar] = useState(false);
+  // Syllabus download modal state
   const [syllabusModalOpen, setSyllabusModalOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 480) {
-        setShowStickyBar(true);
-      } else {
-        setShowStickyBar(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const moduleListRef = useRef<HTMLDivElement>(null);
 
-  const toggleModule = (index: number) => {
-    setOpenModuleIndex(openModuleIndex === index ? null : index);
-  };
+  const modules = detail.curriculum || [];
+  const currentModule = modules[selectedModule] || modules[0];
+  const outcomes5 = (detail.outcomes || []).slice(0, 5);
+  const faqs4 = (detail.faq || []).slice(0, 4);
+  const related3 = (relatedPrograms || []).slice(0, 3);
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
+  // Keyboard navigation for tablist
+  const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = (index + 1) % modules.length;
+      setSelectedModule(next);
+      const buttons = moduleListRef.current?.querySelectorAll("button");
+      buttons?.[next]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = (index - 1 + modules.length) % modules.length;
+      setSelectedModule(prev);
+      const buttons = moduleListRef.current?.querySelectorAll("button");
+      buttons?.[prev]?.focus();
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setSelectedModule(index);
+    }
   };
 
   return (
-    <div className="relative">
-      {/* 2. Sticky Enrol Bar after Hero */}
-      {showStickyBar && (
-        <div className="fixed top-0 left-0 right-0 z-40 bg-brand-navy/95 backdrop-blur-md border-b border-brand-primary/40 py-3 px-4 sm:px-6 shadow-xl transition-all duration-300 animate-in fade-in slide-in-from-top-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0" />
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-white truncate">{program.name}</p>
-                <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-300">
-                  <span>Smart: {program.smartFee}</span>
-                  <span className="text-neutral-500">•</span>
-                  <span className="text-brand-accent">Advance: {program.advanceFee}</span>
-                  <span className="hidden md:inline text-[10px] text-emerald-400 font-sans font-semibold">(EMI available)</span>
-                </div>
+    <div className="relative bg-white text-[#0A1540]">
+      {/* 1. Hero Section on Deep Navy */}
+      <section
+        aria-label={`${program.name} program overview`}
+        className="bg-brand-navy text-white pt-24 pb-16 px-4 sm:px-6 border-b border-brand-primary/40"
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left Column: Heading and Key Specs */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Breadcrumb */}
+            <nav aria-label="Breadcrumb" className="caption-3 text-neutral-300 flex items-center gap-2">
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <span>/</span>
+              <Link href="/courses" className="hover:text-white transition-colors">Programs</Link>
+              <span>/</span>
+              <span className="text-brand-accent">{program.track}</span>
+            </nav>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-brand-accent border border-white/20">
+                {program.track} Track
+              </span>
+              {program.popular && (
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent text-brand-navy">
+                  High Demand
+                </span>
+              )}
+              <span className="caption-3 text-neutral-300">
+                Live mentor led cohort
+              </span>
+            </div>
+
+            <h1 className="heading-1 hero-text-gradient font-black">
+              {program.name}
+            </h1>
+
+            <p className="body-2 text-neutral-200 max-w-xl leading-relaxed">
+              {detail.oneSentenceOutcome || program.description}
+            </p>
+
+            {/* Quick Metrics Bar */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1 text-xs text-neutral-300">
+              <div className="flex items-center gap-1.5">
+                <ClockIcon className="w-4 h-4 text-brand-accent" />
+                <span>{program.duration} ({program.liveHours})</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <GraduationCapIcon className="w-4 h-4 text-brand-accent" />
+                <span>3 verified certificates</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <BriefcaseIcon className="w-4 h-4 text-brand-accent" />
+                <span>100% placement support</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            {/* CTA row & fees summary */}
+            <div className="pt-3 flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <Link
                 href={`/book-demo?course=${encodeURIComponent(program.slug)}`}
-                className="btn-sun text-xs sm:text-sm py-2 px-4 sm:px-5 font-bold whitespace-nowrap"
+                className="btn-sun px-6 py-3.5 rounded-xl font-bold text-sm tracking-tight flex items-center gap-2"
               >
-                Book a free demo class
+                <span>Book a free demo class</span>
+                <ArrowRightIcon className="w-4 h-4 text-brand-navy" />
               </Link>
+
+              <a
+                href="#curriculum"
+                className="caption-2 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors py-2"
+              >
+                Inspect curriculum
+              </a>
+
+              <div className="sm:ml-auto pt-2 sm:pt-0 font-mono text-xs text-neutral-300">
+                <span>Smart: <strong className="text-white">{program.smartFee}</strong></span>
+                <span className="mx-2 text-neutral-500">•</span>
+                <span>Advance: <strong className="text-brand-accent">{program.advanceFee}</strong></span>
+              </div>
             </div>
           </div>
-        </div>
-      )}
 
-      {/* 1. Hero Section */}
-      <section className="bg-brand-navy text-white pt-32 pb-20 px-4 sm:px-6 relative overflow-hidden">
-        {/* Subtle grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#111C4E_1px,transparent_1px),linear-gradient(to_bottom,#111C4E_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="caption-2 text-neutral-300 mb-6 flex items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/courses" className="hover:text-white transition-colors">Courses</Link>
-            <span>/</span>
-            <span className="text-brand-accent truncate">{program.name}</span>
-          </nav>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Hero Left Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-brand-accent border border-white/20">
-                  {program.track} Track
-                </span>
-                {program.popular && (
-                  <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent text-brand-navy shadow-sm">
-                    Most Popular
-                  </span>
-                )}
-                <span className="caption-3 text-neutral-300">
-                  Mentor Led • 1 Year LMS Access
-                </span>
-              </div>
-
-              <h1 className="heading-1 leading-tight hero-text-gradient">
-                {program.name}
-              </h1>
-
-              <p className="body-1 text-neutral-200 leading-relaxed text-pretty">
-                {detail.oneSentenceOutcome}
-              </p>
-
-              {/* Key Facts Matrix */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-white/15 max-w-2xl">
+          {/* Right Column: Compact Program Image */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-2xl overflow-hidden border border-white/20 aspect-[16/10] shadow-2xl bg-brand-tint">
+              <Image
+                src={courseImage}
+                alt={`${program.name} classroom and tools`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-brand-navy/90 border border-white/10 flex items-center justify-between text-xs">
                 <div>
-                  <span className="caption-3 uppercase text-neutral-400 block font-medium">Duration</span>
-                  <p className="font-mono text-lg font-bold text-white mt-0.5">{program.duration}</p>
+                  <span className="caption-4 text-neutral-300 uppercase block font-semibold">Curriculum</span>
+                  <span className="font-bold text-white">{modules.length} hands on modules</span>
                 </div>
-                <div>
-                  <span className="caption-3 uppercase text-neutral-400 block font-medium">Live Instruction</span>
-                  <p className="font-mono text-lg font-bold text-white mt-0.5">{program.liveHours}</p>
-                </div>
-                <div>
-                  <span className="caption-3 uppercase text-neutral-400 block font-medium">Smart Plan</span>
-                  <p className="font-mono text-lg font-bold text-brand-accent mt-0.5">{program.smartFee}</p>
-                </div>
-                <div>
-                  <span className="caption-3 uppercase text-neutral-400 block font-medium">Advance Plan</span>
-                  <p className="font-mono text-lg font-bold text-white mt-0.5">{program.advanceFee}</p>
+                <div className="text-right">
+                  <span className="caption-4 text-neutral-300 uppercase block font-semibold">LMS Access</span>
+                  <span className="font-bold text-brand-accent">1 year included</span>
                 </div>
               </div>
-
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
-                <Link
-                  href={`/book-demo?course=${encodeURIComponent(program.slug)}`}
-                  className="btn-sun flex items-center gap-2 py-3.5 px-6 font-bold text-sm shadow-xl"
-                >
-                  <span>Book a free demo class</span>
-                  <ArrowRightIcon className="w-4 h-4 text-brand-navy" />
-                </Link>
-
-                <Link
-                  href="/plans"
-                  className="caption-2 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors py-2"
-                >
-                  Compare Smart vs Advance plans
-                </Link>
-
-                <button
-                  onClick={() => setSyllabusModalOpen(true)}
-                  className="caption-2 text-brand-accent hover:underline py-2 ml-auto sm:ml-0 cursor-pointer"
-                >
-                  Download syllabus
-                </button>
-              </div>
-            </div>
-
-            {/* Hero Right Visual with 3D Tilt */}
-            <div className="lg:col-span-5 relative">
-              <SpotlightCard className="p-2 bg-white/5 border border-white/20 shadow-2xl backdrop-blur-sm">
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-brand-navy/60">
-                  <Image
-                    src={courseImage}
-                    alt={`${program.name} curriculum visual preview`}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent" />
-
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-                    <span className="font-semibold bg-brand-navy/80 px-2.5 py-1 rounded backdrop-blur-md">
-                      {program.toolsSummary}
-                    </span>
-                    <span className="font-mono bg-brand-accent/90 text-brand-navy px-2.5 py-1 rounded font-bold">
-                      EMI Available
-                    </span>
-                  </div>
-                </div>
-              </SpotlightCard>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Overview: Who this is for, Prerequisites, Outcomes */}
-      <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Column: Target Learners & Prerequisites */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="p-8 rounded-3xl bg-surface-light border border-line shadow-sm">
+      {/* 2. Overview Section (Who it is for, Prerequisites, 5 Key Outcomes) */}
+      <section aria-label="Program scope and outcomes" className="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Who it is for & Prerequisites */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
               <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
                 Candidate Profile
               </span>
-              <h2 className="heading-3 text-brand-navy mb-4">Who this program is for</h2>
-              <ul className="space-y-4">
-                {detail.whoIsThisFor.map((target, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-neutral-700">
-                    <span className="w-5 h-5 rounded-full bg-brand-navy/5 text-brand-primary font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span className="leading-relaxed">{target}</span>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="heading-3 text-brand-navy">
+                Who this program is built for
+              </h2>
             </div>
 
-            <div className="p-8 rounded-3xl bg-brand-tint border border-brand-navy/10">
-              <span className="caption-3 uppercase font-bold text-brand-navy tracking-wider block mb-2">
-                Prerequisites & Eligibility
-              </span>
-              <p className="body-2 text-neutral-700 leading-relaxed font-medium">
-                {detail.prerequisites}
-              </p>
-            </div>
+            <ul className="space-y-3">
+              {(detail.whoIsThisFor || []).map((target, idx) => (
+                <li key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-surface-subtle border border-line">
+                  <CheckCircleIcon className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span className="body-4 text-neutral-700">{target}</span>
+                </li>
+              ))}
+            </ul>
+
+            {detail.prerequisites && (
+              <div className="p-4 rounded-xl bg-brand-tint border border-brand-primary/15">
+                <span className="caption-3 font-bold uppercase text-brand-primary block mb-1">
+                  Prerequisites
+                </span>
+                <p className="body-4 text-neutral-700">
+                  {detail.prerequisites}
+                </p>
+              </div>
+            )}
           </div>
 
-          {/* Right Column: Concrete Learning Outcomes */}
-          <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl bg-surface-light border border-line shadow-sm h-full">
+          {/* 5 Core Learning Outcomes */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
               <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-                Technical Milestones
+                Job Ready Capabilities
               </span>
-              <h2 className="heading-2 text-brand-navy mb-6">What you will be able to do</h2>
-              <div className="space-y-4">
-                {detail.outcomes.map((outcome, idx) => (
-                  <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-surface-subtle border border-line/70">
-                    <CheckCircleIcon className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
-                    <p className="text-sm font-medium text-neutral-800 leading-relaxed">{outcome}</p>
-                  </div>
-                ))}
-              </div>
+              <h2 className="heading-3 text-brand-navy">
+                5 concrete career outcomes
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {outcomes5.map((outcome, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-xl border border-line bg-surface-light flex items-start gap-3.5 shadow-sm"
+                >
+                  <span className="w-6 h-6 rounded-full bg-brand-navy text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <p className="body-4 text-neutral-800 leading-relaxed">
+                    {outcome}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Curriculum: Module by Module Accordion with Timeline */}
-      <section className="py-20 bg-surface-light border-y border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-12">
-            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-              Syllabus Breakdown
-            </span>
-            <h2 className="heading-2 text-brand-navy">
-              Comprehensive module by module curriculum
-            </h2>
-            <p className="body-2 text-neutral-600 mt-2">
-              Structured progressive learning from core theoretical fundamentals through production architectures.
-            </p>
+      {/* 3. Two-Part Curriculum Card: Left List (40%), Right Detail (60%), Fixed Height ~520px */}
+      <section
+        id="curriculum"
+        aria-label="Two part interactive curriculum"
+        className="py-16 px-4 sm:px-6 bg-surface-subtle border-y border-line"
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
+                Structured Syllabus
+              </span>
+              <h2 className="heading-2 text-brand-navy">
+                Program curriculum ({modules.length} modules)
+              </h2>
+              <p className="caption-2 text-neutral-600 mt-1">
+                Select any module to inspect syllabus topics, tool stacks, and practical deliverables.
+              </p>
+            </div>
+
+            {/* Small Download Syllabus Text Link */}
+            <button
+              type="button"
+              onClick={() => setSyllabusModalOpen(true)}
+              className="caption-2 font-bold text-brand-primary hover:text-brand-navy underline underline-offset-4 decoration-brand-primary/40 hover:decoration-brand-navy self-start sm:self-auto transition-colors flex items-center gap-1.5 py-1"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download syllabus (PDF)</span>
+            </button>
           </div>
 
-          <div className="space-y-4 max-w-4xl">
-            {detail.curriculum.map((mod, idx) => {
-              const isOpen = openModuleIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isOpen ? "border-brand-primary bg-surface-subtle shadow-sm" : "border-line bg-white hover:border-brand-primary/40"
-                  }`}
-                >
+          {/* Desktop Two-Part Curriculum Card (Hidden on mobile <768px) */}
+          <div className="hidden md:grid md:grid-cols-12 rounded-3xl bg-surface-light border border-line shadow-sm overflow-hidden h-[520px]">
+            {/* Left Column (40% width / 5 cols): Module List */}
+            <div
+              ref={moduleListRef}
+              role="tablist"
+              aria-label="Curriculum modules"
+              className="md:col-span-5 border-r border-line bg-surface-subtle/50 overflow-y-auto divide-y divide-line/70"
+            >
+              {modules.map((m, idx) => {
+                const isSelected = selectedModule === idx;
+                return (
                   <button
-                    onClick={() => toggleModule(idx)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                    key={idx}
+                    role="tab"
+                    id={`module-tab-${idx}`}
+                    aria-selected={isSelected}
+                    aria-controls={`module-panel-${idx}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    onClick={() => setSelectedModule(idx)}
+                    onKeyDown={(e) => handleKeyDown(e, idx)}
+                    className={`w-full p-4 text-left transition-colors duration-150 flex items-center justify-between gap-3 focus:outline-none focus:bg-brand-tint ${
+                      isSelected
+                        ? "bg-white border-l-4 border-l-brand-primary shadow-xs"
+                        : "hover:bg-white/80 text-neutral-700"
+                    }`}
                   >
-                    <div className="flex items-center gap-4">
-                      <span className="font-mono text-sm font-bold text-brand-primary w-8 h-8 rounded-lg bg-brand-navy/5 flex items-center justify-center shrink-0">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="heading-4 text-brand-navy font-bold text-base sm:text-lg">
-                        {mod.title}
-                      </h3>
+                    <div className="min-w-0 pr-2">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className={`text-[10px] font-bold font-mono uppercase px-1.5 py-0.5 rounded ${
+                          isSelected ? "bg-brand-navy text-white" : "bg-neutral-200 text-neutral-700"
+                        }`}>
+                          M0{idx + 1}
+                        </span>
+                        <span className="caption-4 text-neutral-400">
+                          {m.topics.length} topics
+                        </span>
+                      </div>
+                      <p className={`text-xs sm:text-sm font-semibold truncate ${
+                        isSelected ? "text-brand-navy font-bold" : "text-neutral-700"
+                      }`}>
+                        {m.title.replace(/^Module \d+:\s*/i, "")}
+                      </p>
                     </div>
-                    <span className="text-brand-primary text-xl font-bold shrink-0">
+
+                    <span className={`text-xs shrink-0 font-bold ${isSelected ? "text-brand-primary" : "text-neutral-400"}`}>
+                      ➔
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Column (60% width / 7 cols): Fixed-Height Detail Panel */}
+            <div
+              role="tabpanel"
+              id={`module-panel-${selectedModule}`}
+              aria-labelledby={`module-tab-${selectedModule}`}
+              className="md:col-span-7 p-8 flex flex-col justify-between overflow-y-auto bg-surface-light h-full"
+            >
+              {currentModule && (
+                <div className="space-y-6">
+                  {/* Module header */}
+                  <div>
+                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-brand-tint text-brand-primary text-xs font-bold font-mono mb-2">
+                      <span>MODULE 0{selectedModule + 1} OF 0{modules.length}</span>
+                    </div>
+                    <h3 className="heading-3 text-brand-navy leading-snug">
+                      {currentModule.title.replace(/^Module \d+:\s*/i, "")}
+                    </h3>
+                  </div>
+
+                  {/* 3 to 5 Topics as short bullets (each under 8 words) */}
+                  <div>
+                    <span className="caption-4 uppercase font-bold text-neutral-400 tracking-wider block mb-2.5">
+                      Core Syllabus Topics
+                    </span>
+                    <ul className="grid grid-cols-1 gap-2.5">
+                      {currentModule.topics.map((topic, tIdx) => (
+                        <li key={tIdx} className="flex items-center gap-2.5 text-xs sm:text-sm text-neutral-800">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0" />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Tools used as chips */}
+                  {currentModule.tools && currentModule.tools.length > 0 && (
+                    <div>
+                      <span className="caption-4 uppercase font-bold text-neutral-400 tracking-wider block mb-2">
+                        Tool Stack
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {currentModule.tools.map((tool, toolIdx) => (
+                          <span
+                            key={toolIdx}
+                            className="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-surface-subtle border border-line text-brand-navy"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* One line outcome: "You will be able to ..." */}
+                  <div className="p-4 rounded-xl bg-brand-tint border border-brand-primary/20">
+                    <span className="caption-4 uppercase font-bold text-brand-primary block mb-1">
+                      Practical Capability
+                    </span>
+                    <p className="body-4 text-brand-navy font-medium">
+                      You will be able to {currentModule.miniOutcome.replace(/^[A-Z][a-z]+ /, (w) => w.toLowerCase())}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Panel Footer */}
+              <div className="pt-4 border-t border-line flex items-center justify-between text-xs text-neutral-500">
+                <span>Module {selectedModule + 1} of {modules.length}</span>
+                <Link
+                  href={`/book-demo?course=${encodeURIComponent(program.slug)}`}
+                  className="font-bold text-brand-primary hover:underline flex items-center gap-1"
+                >
+                  <span>Attend live module preview</span>
+                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Compact Accordion (< 768px): One module open at a time */}
+          <div className="md:hidden space-y-3">
+            {modules.map((m, idx) => {
+              const isOpen = mobileOpenModule === idx;
+              return (
+                <div key={idx} className="rounded-2xl border border-line bg-surface-light overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpenModule(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full p-4 text-left flex items-center justify-between gap-3 font-bold text-xs text-brand-navy"
+                  >
+                    <div className="flex items-center gap-2 min-w-0 pr-2">
+                      <span className="px-1.5 py-0.5 rounded bg-brand-navy text-white font-mono text-[10px]">
+                        0{idx + 1}
+                      </span>
+                      <span className="truncate">{m.title.replace(/^Module \d+:\s*/i, "")}</span>
+                    </div>
+                    <span className="text-neutral-400 font-mono text-sm shrink-0">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-2 border-t border-line/60 space-y-4 text-sm text-neutral-700 animate-in fade-in duration-200">
+                    <div className="p-4 pt-1 border-t border-line/60 bg-surface-subtle space-y-3">
                       <div>
-                        <h4 className="caption-3 uppercase font-bold text-neutral-500 mb-2">Topics Covered</h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {mod.topics.map((t, tIdx) => (
-                            <div key={tIdx} className="flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-                              <span className="text-xs font-medium text-neutral-800">{t}</span>
-                            </div>
+                        <span className="caption-5 font-bold uppercase text-neutral-400 block mb-1.5">
+                          Topics
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {m.topics.map((t, tIdx) => (
+                            <span key={tIdx} className="px-2 py-0.5 rounded text-[11px] bg-white border border-line text-neutral-800">
+                              {t}
+                            </span>
                           ))}
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-line/60">
-                        <div className="flex items-center gap-2">
-                          <span className="caption-3 uppercase text-neutral-500 font-semibold">Tools:</span>
-                          {mod.tools.map((tl) => (
-                            <span key={tl} className="px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-line text-brand-navy">
-                              {tl}
-                            </span>
-                          ))}
+                      {m.tools && m.tools.length > 0 && (
+                        <div>
+                          <span className="caption-5 font-bold uppercase text-neutral-400 block mb-1">
+                            Tools
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {m.tools.map((tool, toolIdx) => (
+                              <span key={toolIdx} className="px-2 py-0.5 rounded text-[10px] font-mono bg-brand-tint text-brand-primary">
+                                {tool}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                        <div className="text-xs text-brand-primary font-semibold">
-                          Outcome: {mod.miniOutcome}
-                        </div>
-                      </div>
+                      )}
+
+                      <p className="caption-2 text-brand-navy font-medium pt-1">
+                        <strong>Outcome:</strong> {m.miniOutcome}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -351,258 +472,230 @@ export default function CourseDetailView({
         </div>
       </section>
 
-      {/* 5. Tools & Technologies */}
-      <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div className="max-w-2xl mb-12">
-          <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-            Tool Stack
-          </span>
-          <h2 className="heading-2 text-brand-navy">Technologies and tools you will master</h2>
-          <p className="body-2 text-neutral-600 mt-2">
-            Every tool is integrated directly into live coding exercises and capstone repositories.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {detail.toolsDetailed.map((tool, idx) => (
-            <div key={idx} className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm hover:border-brand-primary/40 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-brand-navy text-brand-accent flex items-center justify-center font-bold text-sm mb-4 font-mono">
-                {tool.name.slice(0, 2).toUpperCase()}
-              </div>
-              <h3 className="heading-4 text-brand-navy text-base font-bold mb-1.5">{tool.name}</h3>
-              <p className="caption-2 text-neutral-600 leading-relaxed">{tool.purpose}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. Projects and Capstones */}
-      <section className="py-20 bg-surface-subtle border-y border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-12">
-            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-              Portfolio Deliverables
+      {/* 4. Tools Section */}
+      {detail.toolsDetailed && detail.toolsDetailed.length > 0 && (
+        <section aria-label="Tool stacks and software covered" className="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div className="mb-10">
+            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
+              Production Stack
             </span>
-            <h2 className="heading-2 text-brand-navy">Named capstone projects</h2>
-            <p className="body-2 text-neutral-600 mt-2">
-              Real world technical problem statements that form your verified GitHub portfolio.
-            </p>
+            <h2 className="heading-3 text-brand-navy">
+              Tools and environments you will master
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {detail.projects.map((proj, idx) => (
-              <div key={idx} className="p-8 rounded-3xl bg-surface-light border border-line shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="font-mono text-xs uppercase text-brand-primary font-bold block mb-2">
-                    Project 0{idx + 1}
-                  </span>
-                  <h3 className="heading-4 text-brand-navy mb-3 text-lg font-bold">{proj.title}</h3>
-                  <p className="body-3 text-neutral-600 mb-6 leading-relaxed">{proj.brief}</p>
-                </div>
-
-                <div className="pt-4 border-t border-line">
-                  <span className="caption-3 uppercase text-neutral-400 font-bold block mb-2">Tech Stack</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {proj.techStack.map((tech) => (
-                      <span key={tech} className="px-2 py-0.5 rounded text-[11px] font-semibold bg-brand-tint text-brand-navy border border-brand-navy/10">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {detail.toolsDetailed.map((tool, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl border border-line bg-surface-light hover:border-brand-primary/40 transition-colors shadow-xs"
+              >
+                <span className="font-mono text-sm font-bold text-brand-navy block mb-1.5">
+                  {tool.name}
+                </span>
+                <p className="caption-2 text-neutral-600 leading-relaxed">
+                  {tool.purpose}
+                </p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* 7. How the Program Runs */}
-      <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div className="max-w-2xl mb-12">
-          <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-            Instruction Model
-          </span>
-          <h2 className="heading-2 text-brand-navy">How this program runs</h2>
-          <p className="body-2 text-neutral-600 mt-2">
-            Designed for college students, freshers, and working professionals with structured flexibility.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm">
-            <span className="font-mono text-xl font-bold text-brand-primary block mb-3">01</span>
-            <h3 className="heading-4 text-brand-navy mb-2">Live mentor led classes</h3>
-            <p className="caption-2 text-neutral-600 leading-relaxed">
-              Interactive sessions with practicing senior engineers featuring live code demonstrations and real time doubt clearing.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm">
-            <span className="font-mono text-xl font-bold text-brand-primary block mb-3">02</span>
-            <h3 className="heading-4 text-brand-navy mb-2">1 Year full LMS access</h3>
-            <p className="caption-2 text-neutral-600 leading-relaxed">
-              Daily session recordings, mentor notes, code sandboxes, and slides archived for 365 days of continuous revision.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm">
-            <span className="font-mono text-xl font-bold text-brand-primary block mb-3">03</span>
-            <h3 className="heading-4 text-brand-navy mb-2">Dedicated doubt support</h3>
-            <p className="caption-2 text-neutral-600 leading-relaxed">
-              One on one debugging assistance and code reviews to ensure you never remain stuck on programming bugs.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm">
-            <span className="font-mono text-xl font-bold text-brand-primary block mb-3">04</span>
-            <h3 className="heading-4 text-brand-navy mb-2">Industry credentials</h3>
-            <p className="caption-2 text-neutral-600 leading-relaxed">
-              Earn 3 verified credentials upon capstone evaluation, permanently validated on our institutional registry.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Career Paths */}
-      <section className="py-20 bg-brand-navy text-white px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
-            <span className="caption-3 uppercase font-bold text-brand-accent tracking-wider block mb-2">
-              Career Trajectories
-            </span>
-            <h2 className="heading-2 text-white">Target employment roles</h2>
-            <p className="body-2 text-neutral-300 mt-2">
-              Skills acquired in this program map directly to open corporate engineering vacancies.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {detail.careerPaths.map((career, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-white/5 border border-white/15 backdrop-blur-md">
-                <BriefcaseIcon className="w-6 h-6 text-brand-accent mb-4" />
-                <h3 className="heading-4 text-white text-base font-bold mb-2">{career.role}</h3>
-                <p className="caption-2 text-neutral-300 leading-relaxed">{career.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Smart vs Advance for THIS program */}
-      <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-            Tuition Formats
-          </span>
-          <h2 className="heading-2 text-brand-navy">
-            Choose your learning format for {program.name}
-          </h2>
-          <p className="body-3 text-neutral-600 mt-2">
-            Select between self directed mentor coaching or comprehensive 100% placement support.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
-          {/* Smart Card */}
-          <div className="p-8 rounded-3xl bg-surface-light border border-line shadow-sm flex flex-col justify-between">
-            <div>
-              <span className="caption-4 uppercase font-bold text-neutral-500 block mb-1">Format 01</span>
-              <h3 className="heading-3 text-brand-navy mb-2">Smart Learning</h3>
-              <div className="mb-4">
-                <span className="text-4xl font-bold font-mono text-brand-navy">{program.smartFee}</span>
-                <span className="caption-3 text-emerald-700 font-semibold block mt-1">EMI available</span>
-              </div>
-              <p className="caption-2 text-neutral-600 mb-6">
-                Mentored sessions, 1 year LMS access, capstones, and 3 verified certificates.
+      {/* 5. Capstone Projects Section */}
+      {detail.projects && detail.projects.length > 0 && (
+        <section aria-label="Practical capstone projects" className="py-16 px-4 sm:px-6 bg-surface-subtle border-t border-line">
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-10">
+              <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
+                Portfolio Engineering
+              </span>
+              <h2 className="heading-3 text-brand-navy">
+                Production capstone projects
+              </h2>
+              <p className="caption-2 text-neutral-600 mt-1">
+                Real world architectures you will build, test, and defend during technical interviews.
               </p>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {detail.projects.map((proj, idx) => (
+                <div
+                  key={idx}
+                  className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="caption-4 uppercase font-bold text-brand-primary block mb-1">
+                      Capstone 0{idx + 1}
+                    </span>
+                    <h3 className="title-4 font-bold text-brand-navy mb-2">
+                      {proj.title}
+                    </h3>
+                    <p className="body-4 text-neutral-600 mb-4 leading-relaxed">
+                      {proj.brief}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-line/60">
+                    <span className="caption-5 uppercase font-bold text-neutral-400 block mb-1.5">
+                      Tech Stack:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {proj.techStack.map((tech, techIdx) => (
+                        <span
+                          key={techIdx}
+                          className="px-2 py-0.5 rounded text-[10px] font-mono bg-brand-tint text-brand-navy"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 6. Plan Choice with this Program's Own Smart and Advance Fees */}
+      <section aria-label="Tuition plans for this program" className="py-16 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div className="text-center mb-10">
+          <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
+            Tuition Investment
+          </span>
+          <h2 className="heading-2 text-brand-navy">
+            Choose your learning format
+          </h2>
+          <p className="caption-2 text-neutral-600 mt-1">
+            Transparent tuition fees with monthly EMI options for {program.name}.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Smart Learning Card */}
+          <div className="p-8 rounded-2xl bg-surface-light border border-line shadow-sm flex flex-col justify-between">
+            <div>
+              <span className="caption-4 uppercase font-bold text-neutral-500 block mb-1">Format 01</span>
+              <h3 className="title-2 font-bold text-brand-navy mb-2">Smart Learning</h3>
+              <div className="mb-5">
+                <span className="text-3xl font-bold font-mono text-brand-navy">{program.smartFee}</span>
+                <span className="caption-4 text-emerald-700 font-semibold block mt-0.5">Flexible EMI available</span>
+              </div>
+
+              <ul className="space-y-2.5 text-xs text-neutral-700 mb-8">
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Live mentor led cohort sessions</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>1 year LMS revision video access</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Capstone project code reviews</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>3 industry verified certificates</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Mock technical interviews & ATS resume tuning</span>
+                </li>
+              </ul>
+            </div>
+
             <Link
               href={`/book-demo?course=${encodeURIComponent(program.slug)}&plan=smart`}
-              className="btn-navy w-full py-3.5 text-center font-bold text-sm block rounded-xl"
+              className="button-md btn-navy w-full text-center block font-bold"
             >
               Enroll in Smart Learning
             </Link>
           </div>
 
-          {/* Advance Card */}
-          <div className="p-8 rounded-3xl bg-surface-light border-2 border-brand-primary shadow-xl flex flex-col justify-between relative">
-            <span className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-brand-accent text-brand-navy font-bold text-xs shadow">
-              100% Placement Support
+          {/* Advance Learning Card */}
+          <div className="p-8 rounded-2xl bg-surface-light border-2 border-brand-primary shadow-xl flex flex-col justify-between relative">
+            <span className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-brand-accent text-brand-navy font-bold text-[11px] shadow">
+              Placement Recommended
             </span>
+
             <div>
               <span className="caption-4 uppercase font-bold text-brand-primary block mb-1">Format 02</span>
-              <h3 className="heading-3 text-brand-navy mb-2">Advance Learning</h3>
-              <div className="mb-4">
-                <span className="text-4xl font-bold font-mono text-brand-primary">{program.advanceFee}</span>
-                <span className="caption-3 text-emerald-700 font-semibold block mt-1">EMI available</span>
+              <h3 className="title-2 font-bold text-brand-navy mb-2">Advance Learning</h3>
+              <div className="mb-5">
+                <span className="text-3xl font-bold font-mono text-brand-primary">{program.advanceFee}</span>
+                <span className="caption-4 text-emerald-700 font-semibold block mt-0.5">EMI available · 3 Guaranteed Interviews</span>
               </div>
-              <p className="caption-2 text-neutral-600 mb-6">
-                Everything in Smart plus live recorded archive, doubt rooms, and 3 guaranteed interview opportunities.
-              </p>
+
+              <ul className="space-y-2.5 text-xs text-neutral-700 mb-8">
+                <li className="flex items-center gap-2 font-semibold text-brand-navy">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Everything in Smart Learning included</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Live interactive doubt rooms & class notes</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Recorded session archive download</span>
+                </li>
+                <li className="flex items-center gap-2 text-brand-navy font-bold">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>100% placement support with 3 guaranteed interviews</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Lifetime alumni network and master classes</span>
+                </li>
+              </ul>
             </div>
+
             <Link
               href={`/book-demo?course=${encodeURIComponent(program.slug)}&plan=advance`}
-              className="btn-sun w-full py-3.5 text-center font-bold text-sm block rounded-xl"
+              className="button-md btn-sun w-full text-center block font-bold"
             >
               Enroll in Advance Learning
             </Link>
           </div>
         </div>
-
-        {/* Feature comparison table */}
-        <div className="rounded-2xl bg-surface-light border border-line overflow-hidden max-w-4xl mx-auto shadow-sm">
-          <div className="p-4 bg-surface-subtle border-b border-line font-bold text-sm text-brand-navy">
-            Deliverables Matrix for {program.name}
-          </div>
-          <div className="divide-y divide-line text-sm">
-            {deliverablesMatrix.map((row, idx) => (
-              <div key={idx} className="grid grid-cols-12 p-3.5 items-center">
-                <div className="col-span-6 font-medium text-neutral-800 text-xs sm:text-sm">{row.feature}</div>
-                <div className="col-span-3 text-center text-xs">
-                  {typeof row.smart === "boolean" ? (
-                    row.smart ? <CheckCircleIcon className="w-4 h-4 text-emerald-600 mx-auto" /> : <span className="text-neutral-400">−</span>
-                  ) : (
-                    <span className="font-semibold text-neutral-700 text-xs">{row.smart}</span>
-                  )}
-                </div>
-                <div className="col-span-3 text-center text-xs font-semibold text-brand-primary">
-                  {typeof row.advance === "boolean" ? (
-                    row.advance ? <CheckCircleIcon className="w-4 h-4 text-emerald-600 mx-auto" /> : <span className="text-neutral-400">−</span>
-                  ) : (
-                    <span className="font-semibold text-brand-primary text-xs">{row.advance}</span>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
-      {/* 10. Program Specific FAQ */}
-      <section className="py-20 bg-surface-subtle border-t border-line">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-              Got Questions?
+      {/* 7. Short FAQ (4 Questions) */}
+      <section aria-label="Course frequently asked questions" className="py-16 px-4 sm:px-6 bg-surface-subtle border-t border-line">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
+              Course Questions
             </span>
-            <h2 className="heading-2 text-brand-navy">
-              Frequently asked questions about {program.name}
+            <h2 className="heading-3 text-brand-navy">
+              Frequently asked questions
             </h2>
           </div>
 
-          <div className="space-y-3.5">
-            {detail.faq.map((item, idx) => {
+          <div className="space-y-3">
+            {faqs4.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
-                <div key={idx} className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm">
+                <div key={idx} className="rounded-2xl bg-white border border-line overflow-hidden shadow-xs">
                   <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm text-brand-navy hover:text-brand-primary transition-colors focus:outline-none"
                   >
-                    <h3 className="heading-4 text-brand-navy text-base font-bold">{item.question}</h3>
-                    <span className="text-brand-primary font-bold text-lg">{isOpen ? "−" : "+"}</span>
+                    <span>{item.question}</span>
+                    <span className="w-6 h-6 rounded-full bg-surface-subtle flex items-center justify-center text-xs font-mono shrink-0">
+                      {isOpen ? "−" : "+"}
+                    </span>
                   </button>
+
                   {isOpen && (
-                    <p className="mt-3 text-sm text-neutral-600 leading-relaxed border-t border-line/60 pt-3">
+                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-neutral-600 border-t border-line/60 leading-relaxed body-4">
                       {item.answer}
-                    </p>
+                    </div>
                   )}
                 </div>
               );
@@ -611,89 +704,124 @@ export default function CourseDetailView({
         </div>
       </section>
 
-      {/* 11. Related Programs & Preselected Booking CTA */}
-      <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div className="max-w-2xl mb-12">
-          <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-            Recommended Additions
-          </span>
-          <h2 className="heading-2 text-brand-navy">Complementary career tracks</h2>
-        </div>
+      {/* 8. Related Programs (3 Cards) */}
+      {related3.length > 0 && (
+        <section aria-label="Related technical programs" className="py-16 px-4 sm:px-6 max-w-7xl mx-auto border-t border-line">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
+                Explore More
+              </span>
+              <h2 className="heading-3 text-brand-navy">
+                Related programs in {program.track}
+              </h2>
+            </div>
+            <Link
+              href="/courses"
+              className="caption-2 font-bold text-brand-primary hover:underline flex items-center gap-1"
+            >
+              <span>View full catalog</span>
+              <ArrowRightIcon className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
-          {relatedPrograms.map((rel) => (
-            <SpotlightCard key={rel.slug} className="p-6 flex flex-col justify-between">
-              <div>
-                <span className="caption-3 uppercase font-bold text-brand-primary block mb-1">{rel.track}</span>
-                <h3 className="heading-4 text-brand-navy font-bold text-base mb-2">{rel.name}</h3>
-                <p className="caption-2 text-neutral-500 line-clamp-2 mb-4">{rel.description}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {related3.map((rel) => (
+              <div
+                key={rel.slug}
+                className="p-5 rounded-2xl border border-line bg-surface-light flex flex-col justify-between shadow-xs hover:border-brand-primary/40 transition-colors"
+              >
+                <div>
+                  <span className="caption-4 uppercase font-bold text-brand-primary block mb-1">
+                    {rel.track}
+                  </span>
+                  <h3 className="title-4 font-bold text-brand-navy mb-2">
+                    <Link href={`/courses/${rel.slug}`} className="hover:text-brand-primary transition-colors">
+                      {rel.name}
+                    </Link>
+                  </h3>
+                  <p className="caption-2 text-neutral-500 line-clamp-2 mb-4">
+                    {rel.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-line/60 flex items-center justify-between">
+                  <div>
+                    <span className="caption-5 text-neutral-400 block">From</span>
+                    <span className="font-mono text-sm font-bold text-brand-navy">{rel.smartFee}</span>
+                  </div>
+                  <Link
+                    href={`/courses/${rel.slug}`}
+                    className="button-sm btn-navy font-bold"
+                  >
+                    View course
+                  </Link>
+                </div>
               </div>
-              <div className="pt-4 border-t border-line flex items-center justify-between">
-                <span className="font-mono text-sm font-bold text-brand-navy">{rel.smartFee}</span>
-                <Link href={`/courses/${rel.slug}`} className="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-1">
-                  <span>Explore</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </SpotlightCard>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
+      )}
 
-        {/* Next Step Banner */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-brand-navy text-white text-center flex flex-col items-center justify-center space-y-6">
-          <h3 className="heading-2 hero-text-gradient max-w-xl">
-            Ready to inspect the live curriculum?
-          </h3>
-          <p className="body-2 text-neutral-300 max-w-lg">
-            Reserve your seat in our next free 45 minute live demo class for {program.name}. Slots open at 11:00, 15:00, 18:00, and 20:00 IST.
-          </p>
-          <Link
-            href={`/book-demo?course=${encodeURIComponent(program.slug)}`}
-            className="btn-sun py-3.5 px-8 font-bold text-sm"
-          >
-            Book a free demo class
-          </Link>
-        </div>
-      </section>
-
-      {/* 12. Syllabus Download Modal */}
+      {/* 9. Syllabus Download Modal (Triggered by download link) */}
       {syllabusModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-surface-light p-8 rounded-3xl border border-line max-w-md w-full shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-navy/60 backdrop-blur-xs">
+          <div className="relative w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-line">
             <button
               onClick={() => setSyllabusModalOpen(false)}
-              className="absolute top-4 right-4 text-neutral-400 hover:text-brand-navy cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 text-neutral-400 hover:text-brand-navy rounded-full hover:bg-surface-subtle"
+              aria-label="Close modal"
             >
               <CloseIcon className="w-5 h-5" />
             </button>
 
-            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-1">
-              Curriculum PDF
+            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
+              Brochure & Curriculum
             </span>
-            <h4 className="heading-3 text-brand-navy mb-2">Download {program.name} Syllabus</h4>
-            <p className="caption-2 text-neutral-600 mb-6">
-              Official syllabus document: {"{{syllabus_pdf}}"}. Enter your email to receive the full curriculum outline.
+            <h3 className="title-2 font-bold text-brand-navy mb-2">
+              Download {program.name} Syllabus
+            </h3>
+            <p className="caption-2 text-neutral-600 mb-6 leading-relaxed">
+              Enter your WhatsApp number to receive the comprehensive module breakdown and lab schedule immediately.
             </p>
 
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                alert("Syllabus download link dispatched to your email.");
+                alert(`Syllabus for ${program.name} has been dispatched.`);
                 setSyllabusModalOpen(false);
               }}
               className="space-y-4"
             >
-              <input
-                type="email"
-                required
-                placeholder="your.email@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-surface-subtle border border-line text-sm text-brand-navy focus:outline-none focus:border-brand-primary"
-              />
+              <div>
+                <label className="caption-4 font-bold text-brand-navy block mb-1">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  className="w-full bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-xs text-brand-navy focus:outline-none focus:border-brand-primary"
+                />
+              </div>
+
+              <div>
+                <label className="caption-4 font-bold text-brand-navy block mb-1">
+                  WhatsApp Number
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="10 digit mobile number"
+                  className="w-full bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-xs font-mono text-brand-navy focus:outline-none focus:border-brand-primary"
+                />
+              </div>
+
               <button
                 type="submit"
-                className="btn-sun w-full py-3 text-sm font-bold cursor-pointer"
+                className="w-full button-md btn-sun font-bold"
               >
-                Send syllabus PDF
+                Send Syllabus PDF Now
               </button>
             </form>
           </div>

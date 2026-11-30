@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { programs, Program } from "@/lib/programs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -117,22 +116,14 @@ export default function PlansPage() {
               <h3 className="title-2 font-bold text-[#0A1540] mb-2">Smart Learning</h3>
 
               <div className="h-16 flex items-center mb-4">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`smart-${currentProgram.slug}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span className="text-4xl font-bold font-mono text-[#0A1540]">
-                      {currentProgram.smartFee}
-                    </span>
-                    <span className="caption-4 text-[#0F7B57] font-semibold block mt-0.5">
-                      EMI available
-                    </span>
-                  </motion.div>
-                </AnimatePresence>
+                <div>
+                  <span className="text-4xl font-bold font-mono text-[#0A1540]">
+                    {currentProgram.smartFee}
+                  </span>
+                  <span className="caption-4 text-[#0F7B57] font-semibold block mt-0.5">
+                    EMI available
+                  </span>
+                </div>
               </div>
 
               <p className="body-4 text-[#555F80] mb-6">
@@ -159,22 +150,14 @@ export default function PlansPage() {
               <h3 className="title-2 font-bold text-[#0A1540] mb-2">Advance Learning</h3>
 
               <div className="h-16 flex items-center mb-4">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`advance-${currentProgram.slug}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span className="text-4xl font-bold font-mono text-[#283B8E]">
-                      {currentProgram.advanceFee}
-                    </span>
-                    <span className="caption-4 text-[#0F7B57] font-semibold block mt-0.5">
-                      EMI available · 3 Guaranteed Interviews
-                    </span>
-                  </motion.div>
-                </AnimatePresence>
+                <div>
+                  <span className="text-4xl font-bold font-mono text-[#283B8E]">
+                    {currentProgram.advanceFee}
+                  </span>
+                  <span className="caption-4 text-[#0F7B57] font-semibold block mt-0.5">
+                    EMI available · 3 Guaranteed Interviews
+                  </span>
+                </div>
               </div>
 
               <p className="body-4 text-[#555F80] mb-6">
