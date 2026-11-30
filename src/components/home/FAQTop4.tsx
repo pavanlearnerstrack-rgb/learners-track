@@ -15,7 +15,7 @@ const top4Questions = [
   },
   {
     q: "How much do the programs cost?",
-    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Python is ₹25,000 (Smart) or ₹45,000 (Advance), and Data Science is ₹45,000 (Smart) or ₹75,000 (Advance). EMI support is available through the counselling team.",
+    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Python is ₹5,999 (Smart) or ₹7,999 (Advance), and Full Stack Web Development is ₹7,999 (Smart) or ₹9,999 (Advance). EMI support is available through the counselling team.",
   },
   {
     q: "What is the difference between Smart Learning and Advance Learning?",

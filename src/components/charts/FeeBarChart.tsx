@@ -18,7 +18,7 @@ const tracksOrder: Program["track"][] = [
 
 export default function FeeBarChart({ selectedSlug = "full-stack-web-development" }: FeeBarChartProps) {
   const [activeTrack, setActiveTrack] = useState<string>("All");
-  const maxFee = 80000;
+  const maxFee = 11000;
 
   const filteredPrograms = activeTrack === "All"
     ? programs
