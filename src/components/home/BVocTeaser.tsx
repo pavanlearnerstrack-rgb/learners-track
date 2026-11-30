@@ -19,42 +19,42 @@ export default function BVocTeaser() {
               </span>
             </div>
 
-            <h2 className="heading-2 text-white">
+            <h2 className="heading-2 text-white font-bold">
               B.Voc degrees with Manipur International University
             </h2>
 
-            <p className="body-2 text-neutral-300 max-w-xl leading-relaxed">
+            <p className="body-2 text-[#E6EAF5] max-w-xl leading-relaxed">
               Three year undergraduate degrees (6 semesters) combining 60% skills training with 40% general education, aligned with NSQF levels L4 through L7 and multiple exit credentials.
             </p>
 
             {/* 60% / 40% Skills vs General Education Visual Split */}
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 max-w-xl">
-              <div className="flex items-center justify-between text-xs font-semibold mb-2">
-                <span className="text-brand-accent">60% Practical skills & coding lab</span>
-                <span className="text-neutral-300">40% General education</span>
+            <div className="p-4 rounded-2xl bg-white/10 border border-white/20 max-w-xl">
+              <div className="flex items-center justify-between text-xs font-bold mb-2">
+                <span className="text-[#FFDD00]">60% Practical skills & coding lab</span>
+                <span className="text-white">40% General education</span>
               </div>
-              <div className="h-2.5 w-full bg-white/20 rounded-full overflow-hidden flex">
-                <div className="h-full bg-brand-accent w-[60%]" />
-                <div className="h-full bg-brand-primary w-[40%]" />
+              <div className="h-3 w-full bg-white/20 rounded-full overflow-hidden flex">
+                <div className="h-full bg-[#FFDD00] w-[60%]" />
+                <div className="h-full bg-[#283B8E] w-[40%]" />
               </div>
             </div>
 
-            {/* Isometric 3D Staircase Exit Ladder */}
+            {/* Isometric Staircase Exit Ladder */}
             <div className="grid grid-cols-3 gap-3 pt-2 max-w-xl">
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-between">
-                <span className="font-mono text-xs uppercase text-brand-accent font-bold">Year 1</span>
+              <div className="p-4 rounded-xl bg-white/10 border border-white/20 flex flex-col justify-between">
+                <span className="font-mono text-xs uppercase text-[#FFDD00] font-bold">Year 1</span>
                 <p className="text-sm font-bold text-white mt-1">Diploma</p>
-                <span className="text-[10px] text-neutral-400 mt-1">NSQF Level 5</span>
+                <span className="text-[11px] text-neutral-300 font-medium mt-1">NSQF Level 5</span>
               </div>
-              <div className="p-4 rounded-xl bg-white/10 border border-white/15 flex flex-col justify-between">
-                <span className="font-mono text-xs uppercase text-brand-accent font-bold">Year 2</span>
+              <div className="p-4 rounded-xl bg-white/10 border border-white/20 flex flex-col justify-between">
+                <span className="font-mono text-xs uppercase text-[#FFDD00] font-bold">Year 2</span>
                 <p className="text-sm font-bold text-white mt-1">Adv. Diploma</p>
-                <span className="text-[10px] text-neutral-400 mt-1">NSQF Level 6</span>
+                <span className="text-[11px] text-neutral-300 font-medium mt-1">NSQF Level 6</span>
               </div>
-              <div className="p-4 rounded-xl bg-white/15 border border-brand-accent/30 flex flex-col justify-between shadow-lg">
-                <span className="font-mono text-xs uppercase text-brand-accent font-bold">Year 3</span>
+              <div className="p-4 rounded-xl bg-[#283B8E]/60 border border-[#FFDD00]/40 flex flex-col justify-between shadow-lg">
+                <span className="font-mono text-xs uppercase text-[#FFDD00] font-bold">Year 3</span>
                 <p className="text-sm font-bold text-white mt-1">B.Voc Degree</p>
-                <span className="text-[10px] text-brand-accent font-semibold mt-1">NSQF Level 7</span>
+                <span className="text-[11px] text-[#FFDD00] font-bold mt-1">NSQF Level 7</span>
               </div>
             </div>
 

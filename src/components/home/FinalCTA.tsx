@@ -15,7 +15,7 @@ export default function FinalCTA() {
         <h2 className="heading-1 hero-text-gradient max-w-2xl mx-auto font-bold">
           Start your career transition today
         </h2>
-        <p className="body-1 text-neutral-300 max-w-xl mx-auto leading-relaxed">
+        <p className="body-1 text-[#E6EAF5] max-w-xl mx-auto leading-relaxed">
           Book a free 45 minute live demo class with an industry mentor. Experience practical code instruction with no upfront commitment required.
         </p>
 
@@ -30,14 +30,14 @@ export default function FinalCTA() {
 
           <Link
             href="/courses"
-            className="caption-2 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors flex items-center gap-1.5 py-2"
+            className="caption-2 font-medium text-white hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors flex items-center gap-1.5 py-2"
           >
             <span>Explore all programs</span>
             <ArrowRightIcon className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <p className="caption-3 text-neutral-400 pt-3">
+        <p className="caption-3 text-[#CAD2E8] pt-3">
           Daily slots open at 11:00, 15:00, 18:00, and 20:00 IST. Confirmation sent immediately via WhatsApp.
         </p>
       </div>

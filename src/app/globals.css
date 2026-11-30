@@ -7,15 +7,15 @@
     --brand-navy: #0A1540;
     --brand-primary: #283B8E;
     --brand-primary-hover: #1C2B72;
-    --brand-accent: #FFD400;
-    --brand-accent-tint: #FFF6CC;
+    --brand-accent: #FFDD00;
+    --brand-accent-tint: #FFF9D6;
     --surface-light: #FFFFFF;
     --surface-subtle: #FAFBFD;
     --brand-tint: #F4F6FB;
     --line: #E3E7F1;
     --text-on-light: #0A1540;
     --text-on-dark: #FFFFFF;
-    --slate: #555F80;
+    --slate: #4A5568;
     --ok: #0F7B57;
   }
 
@@ -94,53 +94,48 @@
   }
 
   .body-1 {
-    @apply text-xl;
-    text-wrap: pretty;
-    text-align: justify;
+    @apply text-xl text-left sm:text-justify;
     text-justify: inter-word;
     text-align-last: left;
     hyphens: manual;
     overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .body-2 {
-    @apply text-lg;
-    text-wrap: pretty;
-    text-align: justify;
+    @apply text-lg text-left sm:text-justify;
     text-justify: inter-word;
     text-align-last: left;
     hyphens: manual;
     overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .body-3 {
-    @apply text-base;
-    text-wrap: pretty;
-    text-align: justify;
+    @apply text-base text-left sm:text-justify;
     text-justify: inter-word;
     text-align-last: left;
     hyphens: manual;
     overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .body-4 {
-    @apply text-sm;
-    text-wrap: pretty;
-    text-align: justify;
+    @apply text-sm text-left sm:text-justify;
     text-justify: inter-word;
     text-align-last: left;
     hyphens: manual;
     overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .body-5 {
-    @apply text-xs;
-    text-wrap: pretty;
-    text-align: justify;
+    @apply text-xs text-left sm:text-justify;
     text-justify: inter-word;
     text-align-last: left;
     hyphens: manual;
     overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .body-6 {
@@ -165,23 +160,23 @@
   }
 
   .caption-1 {
-    @apply text-sm text-[#555F80];
+    @apply text-sm;
   }
 
   .caption-2 {
-    @apply text-xs text-[#555F80];
+    @apply text-xs;
   }
 
   .caption-3 {
-    @apply text-[11px] text-[#555F80];
+    @apply text-[11px];
   }
 
   .caption-4 {
-    @apply text-[10px] text-[#555F80];
+    @apply text-[10px];
   }
 
   .caption-5 {
-    @apply text-[9px] text-[#555F80];
+    @apply text-[9px];
   }
 
   /* Specific Brand Button Classes with clean 150ms states */

@@ -79,18 +79,18 @@ export default function JourneyTeaser() {
                   </span>
                 </div>
 
-                <h3 className="title-3 font-bold text-brand-navy mb-1">
+                <h3 className="title-3 font-bold text-[#0A1540] mb-1">
                   {phase.title}
                 </h3>
-                <p className="caption-3 font-semibold text-brand-primary mb-3">
+                <p className="caption-3 font-bold text-[#283B8E] mb-3">
                   {phase.tagline}
                 </p>
-                <p className="body-4 text-neutral-600 leading-relaxed mb-4">
+                <p className="body-4 text-[#2D3748] leading-relaxed mb-4">
                   {phase.desc}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-line/60 flex items-center gap-2 text-xs font-semibold text-emerald-800">
+              <div className="pt-3 border-t border-line/60 flex items-center gap-2 text-xs font-bold text-emerald-800">
                 <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span className="text-[11px] leading-tight">{phase.highlight}</span>
               </div>

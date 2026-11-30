@@ -32,7 +32,7 @@ export default function ProgramsTeaser() {
           <h2 className="heading-2 text-brand-navy">
             Featured career programs
           </h2>
-          <p className="body-3 text-neutral-600 mt-2 max-w-xl">
+          <p className="body-3 text-[#2D3748] mt-2 max-w-xl">
             Live mentor led training with practical capstones, industry tools, and career placement support.
           </p>
         </div>
@@ -42,13 +42,13 @@ export default function ProgramsTeaser() {
           className="btn-navy shrink-0 flex items-center gap-2 font-bold px-5 py-3 rounded-xl self-start md:self-auto"
         >
           <span>Browse all 22 programs</span>
-          <ArrowRightIcon className="w-4 h-4 text-brand-accent" />
+          <ArrowRightIcon className="w-4 h-4 text-[#FFDD00]" />
         </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {featured.map((p) => (
-          <SpotlightCard key={p.slug} className="group shadow-sm hover:shadow-xl transition-all">
+          <SpotlightCard key={p.slug} className="group shadow-sm hover:shadow-md transition-all">
             <Link href={`/courses/${p.slug}`} className="flex flex-col h-full justify-between p-0 block">
               <div>
                 {/* Card Image */}
@@ -59,7 +59,7 @@ export default function ProgramsTeaser() {
                       alt={p.name}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-xs text-neutral-400">
@@ -68,24 +68,24 @@ export default function ProgramsTeaser() {
                   )}
 
                   {p.popular && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-accent text-brand-navy shadow-sm">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFDD00] text-[#0A1540] shadow-sm">
                       Popular
                     </span>
                   )}
 
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-navy/80 text-white backdrop-blur-sm">
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0A1540]/90 text-white backdrop-blur-sm">
                     {p.duration}
                   </span>
                 </div>
 
                 <div className="p-5">
-                  <span className="caption-3 uppercase font-semibold text-brand-primary block mb-1">
+                  <span className="caption-3 uppercase font-bold text-[#283B8E] block mb-1">
                     {p.track}
                   </span>
-                  <h3 className="heading-4 text-brand-navy group-hover:text-brand-primary transition-colors line-clamp-1 mb-2">
+                  <h3 className="heading-4 text-[#0A1540] group-hover:text-[#283B8E] transition-colors line-clamp-1 mb-2 font-bold">
                     {p.name}
                   </h3>
-                  <p className="caption-2 text-neutral-500 line-clamp-2 mb-4">
+                  <p className="caption-2 text-[#4A5568] line-clamp-2 mb-4 leading-relaxed">
                     {p.toolsSummary}
                   </p>
                 </div>
@@ -93,10 +93,10 @@ export default function ProgramsTeaser() {
 
               <div className="p-5 pt-0 border-t border-line/60 mt-auto flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] uppercase text-neutral-400 block">From</span>
-                  <p className="font-mono text-base font-bold text-brand-navy">{p.smartFee}</p>
+                  <span className="text-[10px] uppercase text-[#718096] font-semibold block">From</span>
+                  <p className="font-mono text-base font-bold text-[#0A1540]">{p.smartFee}</p>
                 </div>
-                <span className="text-xs font-semibold text-brand-primary group-hover:underline flex items-center gap-1">
+                <span className="text-xs font-bold text-[#283B8E] group-hover:underline flex items-center gap-1">
                   <span>View</span>
                   <ArrowRightIcon className="w-3.5 h-3.5" />
                 </span>
