@@ -19,9 +19,10 @@ const tracksList = [
 const navLinks = [
   { title: "Degrees", href: "/miu" },
   { title: "Plans", href: "/plans" },
+  { title: "Placements", href: "/jobs" },
+  { title: "MOUs", href: "/collaborations" },
+  { title: "Verify", href: "/verify" },
   { title: "About", href: "/about" },
-  { title: "Jobs", href: "/jobs" },
-  { title: "Blog", href: "/blog" },
   { title: "Contact", href: "/contact" },
 ];
 

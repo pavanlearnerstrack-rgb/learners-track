@@ -5,6 +5,8 @@ import TaglineReveal from "@/components/TaglineReveal";
 import ProgramsTeaser from "@/components/home/ProgramsTeaser";
 import JourneyTeaser from "@/components/home/JourneyTeaser";
 import PartnersTeaser from "@/components/home/PartnersTeaser";
+import MOUCollegesTeaser from "@/components/home/MOUCollegesTeaser";
+import CertificatesTeaser from "@/components/home/CertificatesTeaser";
 import BVocTeaser from "@/components/home/BVocTeaser";
 import PlansTeaser from "@/components/home/PlansTeaser";
 import FAQTop4 from "@/components/home/FAQTop4";
@@ -33,22 +35,28 @@ export default function Home() {
       {/* 6. Four Step Learning Journey */}
       <JourneyTeaser />
 
-      {/* 7. Corporate Hiring Partners & University Degree Partner */}
+      {/* 7. Corporate Hiring Partners & Recruitment Network */}
       <PartnersTeaser />
 
-      {/* 8. B.Voc Degree Story Teaser */}
+      {/* 8. Institutional College MOUs & Engineering Alliances */}
+      <MOUCollegesTeaser />
+
+      {/* 9. Verified Certificates, Degrees & Industry Recognition */}
+      <CertificatesTeaser />
+
+      {/* 10. B.Voc Degree Story Teaser */}
       <BVocTeaser />
 
-      {/* 9. Smart vs Advance Plans Teaser */}
+      {/* 11. Smart vs Advance Plans Teaser */}
       <PlansTeaser />
 
-      {/* 10. Top 4 Frequently Asked Questions */}
+      {/* 12. Top 4 Frequently Asked Questions */}
       <FAQTop4 />
 
-      {/* 11. Final Call to Action */}
+      {/* 13. Final Call to Action */}
       <FinalCTA />
 
-      {/* 12. Comprehensive Footer */}
+      {/* 14. Comprehensive Footer */}
       <Footer />
 
       {/* Floating Action Helpers */}
