@@ -69,10 +69,10 @@ export default function AboutPage() {
           <h2 className="heading-3 text-[#0A1540] mb-8">Our corporate offices</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="p-8 rounded-2xl bg-[#FAFBFD] border border-[#E3E7F1]">
-              <span className="caption-4 uppercase font-bold text-[#283B8E] block mb-2">India Headquarters</span>
+              <span className="caption-4 uppercase font-bold text-[#283B8E] block mb-2">India Headquarters (LT Supercom India Pvt Ltd)</span>
               <h3 className="title-2 font-bold text-[#0A1540] mb-2">Banjara Hills Campus</h3>
               <p className="body-4 text-[#555F80] mb-4">
-                Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Rd Number 3, VST Colony, Banjara Hills, Hyderabad, Telangana 500082
+                Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Road No. 3, VST Colony, Banjara Hills, Hyderabad 500082
               </p>
               <div className="text-xs text-[#0A1540] space-y-1">
                 <div><strong>Telephone:</strong> +91 9646362327</div>
@@ -84,7 +84,7 @@ export default function AboutPage() {
               <span className="caption-4 uppercase font-bold text-[#283B8E] block mb-2">International Presence</span>
               <h3 className="title-2 font-bold text-[#0A1540] mb-2">United States Office</h3>
               <p className="body-4 text-[#555F80] mb-4">
-                231 Hackensack Plank Road, Weehawken, New Jersey, 07086, USA
+                231 Hackensack Plank Road, Weehawken, New Jersey 07086, USA
               </p>
               <div className="text-xs text-[#0A1540] space-y-1">
                 <div><strong>Inquiries:</strong> support@learnerstrack.com</div>

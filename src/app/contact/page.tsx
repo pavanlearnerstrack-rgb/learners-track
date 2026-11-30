@@ -106,10 +106,10 @@ export default function ContactPage() {
               <div className="p-6 rounded-2xl bg-surface-light border border-line shadow-sm">
                 <div className="flex items-center gap-2 text-brand-navy font-bold text-base mb-2">
                   <MapPinIcon className="w-5 h-5 text-brand-primary" />
-                  <span>Hyderabad Campus & Corporate Office</span>
+                  <span>Hyderabad Campus & Corporate Office (LT Supercom India Pvt Ltd)</span>
                 </div>
                 <p className="body-3 text-neutral-600 leading-relaxed">
-                  Road No. 2, Banjara Hills, Hyderabad, Telangana 500034, India.
+                  Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Road No. 3, VST Colony, Banjara Hills, Hyderabad 500082, India.
                 </p>
               </div>
 
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   <span>United States Academic Outreach</span>
                 </div>
                 <p className="body-3 text-neutral-600 leading-relaxed">
-                  Tower Center Blvd, Weehawken, NJ 07086, United States.
+                  231 Hackensack Plank Road, Weehawken, New Jersey 07086, United States.
                 </p>
               </div>
             </div>

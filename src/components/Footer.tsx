@@ -164,13 +164,13 @@ export default function Footer() {
             <div className="space-y-2.5 text-xs text-[#A8B3D6]">
               <div className="p-3 rounded-xl bg-[#111C4E] border border-[#1C2B72]">
                 <strong className="text-white block">India Corporate Office</strong>
-                <p className="mt-0.5">Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Rd Number 3, VST Colony, Banjara Hills, Hyderabad, Telangana 500082</p>
+                <p className="mt-0.5">Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Road No. 3, VST Colony, Banjara Hills, Hyderabad 500082</p>
                 <p className="text-[#FFD400] font-mono mt-1 font-semibold">Phone: +91 9646362327</p>
               </div>
 
               <div className="p-3 rounded-xl bg-[#111C4E] border border-[#1C2B72]">
                 <strong className="text-white block">USA Office</strong>
-                <p className="mt-0.5">231 Hackensack Plank Road, Weehawken, New Jersey, 07086</p>
+                <p className="mt-0.5">231 Hackensack Plank Road, Weehawken, New Jersey 07086</p>
                 <p className="text-[#E6E9F5] mt-0.5">support@learnerstrack.com</p>
               </div>
             </div>
