@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import TaglineReveal from "@/components/TaglineReveal";
 import ProgramsTeaser from "@/components/home/ProgramsTeaser";
 import JourneyTeaser from "@/components/home/JourneyTeaser";
+import PartnersTeaser from "@/components/home/PartnersTeaser";
 import BVocTeaser from "@/components/home/BVocTeaser";
 import PlansTeaser from "@/components/home/PlansTeaser";
 import FAQTop4 from "@/components/home/FAQTop4";
@@ -32,19 +33,22 @@ export default function Home() {
       {/* 6. Four Step Learning Journey */}
       <JourneyTeaser />
 
-      {/* 7. B.Voc Degree Story Teaser */}
+      {/* 7. Corporate Hiring Partners & University Degree Partner */}
+      <PartnersTeaser />
+
+      {/* 8. B.Voc Degree Story Teaser */}
       <BVocTeaser />
 
-      {/* 8. Smart vs Advance Plans Teaser */}
+      {/* 9. Smart vs Advance Plans Teaser */}
       <PlansTeaser />
 
-      {/* 9. Top 4 Frequently Asked Questions */}
+      {/* 10. Top 4 Frequently Asked Questions */}
       <FAQTop4 />
 
-      {/* 10. Final Call to Action */}
+      {/* 11. Final Call to Action */}
       <FinalCTA />
 
-      {/* 11. Comprehensive Footer */}
+      {/* 12. Comprehensive Footer */}
       <Footer />
 
       {/* Floating Action Helpers */}

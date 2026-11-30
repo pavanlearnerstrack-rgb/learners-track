@@ -20,9 +20,8 @@ export const metadata = {
 
 const hiringPartners = [
   { name: "Google", logo: "/img/logos/google-logo.webp" },
-  { name: "Meta", logo: "/img/logos/meta-logo.webp" },
   { name: "Amazon", logo: "/img/logos/amazon-logo.webp" },
-  { name: "Microsoft", logo: "/brand/logo.png" },
+  { name: "Meta", logo: "/img/logos/meta-logo.webp" },
   { name: "IBM", logo: "/img/logos/ibm-logo.webp" },
   { name: "Cisco", logo: "/img/logos/cisco-logo.webp" },
   { name: "TCS", logo: "/img/logos/tcs-logo.webp" },
