@@ -7,61 +7,61 @@ import { ArrowRightIcon, GraduationCapIcon, CheckCircleIcon } from "@/components
 
 export default function BVocTeaser() {
   return (
-    <section aria-label="Manipur International University B.Voc degree collaboration" className="py-24 px-4 sm:px-6 max-w-7xl mx-auto bg-surface-light">
-      <div className="rounded-3xl bg-brand-navy text-white p-8 sm:p-14 shadow-2xl overflow-hidden relative border border-brand-primary/40">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section aria-label="Manipur International University B.Voc degree collaboration" className="py-12 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-surface-light">
+      <div className="rounded-3xl bg-brand-navy text-white p-5 sm:p-10 md:p-14 shadow-2xl overflow-hidden relative border border-brand-primary/40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Text */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20">
               <GraduationCapIcon className="w-4 h-4 text-brand-accent" />
-              <span className="caption-3 uppercase tracking-wider text-brand-accent font-bold">
+              <span className="caption-4 sm:caption-3 uppercase tracking-wider text-brand-accent font-bold">
                 UGC Recognised University Partnership
               </span>
             </div>
 
-            <h2 className="heading-2 text-white font-bold">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl text-white font-bold leading-tight">
               B.Voc degrees with Manipur International University
             </h2>
 
-            <p className="body-2 text-[#E6EAF5] max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-base text-[#E6EAF5] max-w-xl leading-relaxed">
               Three year undergraduate degrees (6 semesters) combining 60% skills training with 40% general education, aligned with NSQF levels L4 through L7 and multiple exit credentials.
             </p>
 
             {/* 60% / 40% Skills vs General Education Visual Split */}
-            <div className="p-4 rounded-2xl bg-white/10 border border-white/20 max-w-xl">
-              <div className="flex items-center justify-between text-xs font-bold mb-2">
-                <span className="text-[#FFDD00]">60% Practical skills & coding lab</span>
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/10 border border-white/20 max-w-xl">
+              <div className="flex items-center justify-between text-[11px] sm:text-xs font-bold mb-2">
+                <span className="text-[#FFDD00]">60% Practical skills</span>
                 <span className="text-white">40% General education</span>
               </div>
-              <div className="h-3 w-full bg-white/20 rounded-full overflow-hidden flex">
+              <div className="h-2.5 sm:h-3 w-full bg-white/20 rounded-full overflow-hidden flex">
                 <div className="h-full bg-[#FFDD00] w-[60%]" />
                 <div className="h-full bg-[#283B8E] w-[40%]" />
               </div>
             </div>
 
             {/* Isometric Staircase Exit Ladder */}
-            <div className="grid grid-cols-3 gap-3 pt-2 max-w-xl">
-              <div className="p-4 rounded-xl bg-white/10 border border-white/20 flex flex-col justify-between">
-                <span className="font-mono text-xs uppercase text-[#FFDD00] font-bold">Year 1</span>
-                <p className="text-sm font-bold text-white mt-1">Diploma</p>
-                <span className="text-[11px] text-neutral-300 font-medium mt-1">NSQF Level 5</span>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1 max-w-xl">
+              <div className="p-3 sm:p-4 rounded-xl bg-white/10 border border-white/20 flex flex-col justify-between text-center sm:text-left">
+                <span className="font-mono text-[10px] sm:text-xs uppercase text-[#FFDD00] font-bold">Year 1</span>
+                <p className="text-xs sm:text-sm font-bold text-white mt-0.5 sm:mt-1">Diploma</p>
+                <span className="text-[10px] sm:text-[11px] text-neutral-300 font-medium mt-0.5 sm:mt-1">NSQF L5</span>
               </div>
-              <div className="p-4 rounded-xl bg-white/10 border border-white/20 flex flex-col justify-between">
-                <span className="font-mono text-xs uppercase text-[#FFDD00] font-bold">Year 2</span>
-                <p className="text-sm font-bold text-white mt-1">Adv. Diploma</p>
-                <span className="text-[11px] text-neutral-300 font-medium mt-1">NSQF Level 6</span>
+              <div className="p-3 sm:p-4 rounded-xl bg-white/10 border border-white/20 flex flex-col justify-between text-center sm:text-left">
+                <span className="font-mono text-[10px] sm:text-xs uppercase text-[#FFDD00] font-bold">Year 2</span>
+                <p className="text-xs sm:text-sm font-bold text-white mt-0.5 sm:mt-1">Adv. Dip.</p>
+                <span className="text-[10px] sm:text-[11px] text-neutral-300 font-medium mt-0.5 sm:mt-1">NSQF L6</span>
               </div>
-              <div className="p-4 rounded-xl bg-[#283B8E]/60 border border-[#FFDD00]/40 flex flex-col justify-between shadow-lg">
-                <span className="font-mono text-xs uppercase text-[#FFDD00] font-bold">Year 3</span>
-                <p className="text-sm font-bold text-white mt-1">B.Voc Degree</p>
-                <span className="text-[11px] text-[#FFDD00] font-bold mt-1">NSQF Level 7</span>
+              <div className="p-3 sm:p-4 rounded-xl bg-[#283B8E]/60 border border-[#FFDD00]/40 flex flex-col justify-between shadow-lg text-center sm:text-left">
+                <span className="font-mono text-[10px] sm:text-xs uppercase text-[#FFDD00] font-bold">Year 3</span>
+                <p className="text-xs sm:text-sm font-bold text-white mt-0.5 sm:mt-1">B.Voc</p>
+                <span className="text-[10px] sm:text-[11px] text-[#FFDD00] font-bold mt-0.5 sm:mt-1">NSQF L7</span>
               </div>
             </div>
 
             <div className="pt-2">
               <Link
                 href="/miu"
-                className="btn-sun inline-flex items-center gap-2 font-bold px-6 py-3.5 rounded-xl shadow-lg"
+                className="btn-sun inline-flex items-center justify-center gap-2 font-bold px-6 py-3.5 rounded-xl shadow-lg w-full sm:w-auto text-center"
               >
                 <span>Explore all 12 specialisations</span>
                 <ArrowRightIcon className="w-4 h-4 text-brand-navy" />

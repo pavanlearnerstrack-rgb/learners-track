@@ -35,9 +35,9 @@ const journeyPhases = [
 
 export default function JourneyTeaser() {
   return (
-    <section aria-label="Student learning progression" className="py-20 px-4 sm:px-6 bg-surface-subtle border-y border-line">
+    <section aria-label="Student learning progression" className="py-12 sm:py-20 px-4 sm:px-6 bg-surface-subtle border-y border-line">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-navy/5 border border-brand-navy/10 mb-3">
               <SparkleIcon className="w-3.5 h-3.5 text-brand-primary" />
@@ -45,17 +45,17 @@ export default function JourneyTeaser() {
                 Four step trajectory
               </span>
             </div>
-            <h2 className="heading-2 text-brand-navy">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy leading-tight">
               From first demo class to corporate offer letter
             </h2>
-            <p className="body-2 text-neutral-600 mt-2 max-w-xl">
+            <p className="text-xs sm:text-base text-neutral-600 mt-2 max-w-xl">
               A structured progression moving you through practical orientation, skill mastery, and recruitment drives.
             </p>
           </div>
 
           <Link
             href="/book-demo"
-            className="btn-sun shrink-0 flex items-center gap-2 font-bold px-6 py-3.5 rounded-xl self-start md:self-auto shadow-sm"
+            className="btn-sun shrink-0 flex items-center justify-center gap-2 font-bold px-6 py-3.5 rounded-xl w-full sm:w-auto text-center shadow-sm"
           >
             <span>Book a free demo class</span>
             <ArrowRightIcon className="w-4 h-4 text-brand-navy" />

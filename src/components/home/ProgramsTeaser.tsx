@@ -23,23 +23,23 @@ export default function ProgramsTeaser() {
   };
 
   return (
-    <section aria-label="Featured technical programs" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-surface-light">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <section aria-label="Featured technical programs" className="py-12 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-surface-light">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
         <div>
           <span className="caption-3 font-bold uppercase tracking-wider text-brand-primary block mb-2">
             Curriculum catalog
           </span>
-          <h2 className="heading-2 text-brand-navy">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy">
             Featured career programs
           </h2>
-          <p className="body-3 text-[#2D3748] mt-2 max-w-xl">
+          <p className="text-xs sm:text-base text-[#2D3748] mt-2 max-w-xl">
             Live mentor led training with practical capstones, industry tools, and career placement support.
           </p>
         </div>
 
         <Link
           href="/courses"
-          className="btn-navy shrink-0 flex items-center gap-2 font-bold px-5 py-3 rounded-xl self-start md:self-auto"
+          className="btn-navy shrink-0 flex items-center justify-center gap-2 font-bold px-5 py-3 rounded-xl w-full sm:w-auto text-center"
         >
           <span>Browse all 22 programs</span>
           <ArrowRightIcon className="w-4 h-4 text-[#FFDD00]" />

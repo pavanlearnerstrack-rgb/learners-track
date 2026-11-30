@@ -15,7 +15,7 @@ const top4Questions = [
   },
   {
     q: "How much do the programs cost?",
-    a: "Our career programs follow two primary formats: Smart Learning ranges from ₹25,000 to ₹45,000, and Advance Learning ranges from ₹45,000 to ₹75,000 with 100% placement support and 3 guaranteed interviews. Individual foundation modules start from ₹5,999, with flexible EMI support available.",
+    a: "Each course page shows the verified Smart Learning and Advance Learning fee for that program. For example, Python starts at ₹5,999 (Smart) or ₹7,999 (Advance), and Full Stack Web Development is ₹7,999 (Smart) or ₹9,999 (Advance). Flexible EMI support is available.",
   },
   {
     q: "What is the difference between Smart Learning and Advance Learning?",
@@ -27,13 +27,13 @@ export default function FAQTop4() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section aria-label="Frequently asked questions" className="py-20 px-4 sm:px-6 bg-[#FAFBFD] border-t border-[#E3E7F1]">
+    <section aria-label="Frequently asked questions" className="py-12 sm:py-20 px-4 sm:px-6 bg-[#FAFBFD] border-t border-[#E3E7F1]">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <span className="caption-3 font-bold uppercase tracking-wider text-[#283B8E] block mb-2">
             Clear answers
           </span>
-          <h2 className="heading-2 text-[#0A1540]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0A1540]">
             Frequently asked questions
           </h2>
         </div>
@@ -50,9 +50,9 @@ export default function FAQTop4() {
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-[#0A1540] hover:text-[#283B8E] transition-colors focus:outline-none"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 font-bold text-[#0A1540] hover:text-[#283B8E] transition-colors focus:outline-none"
                 >
-                  <span className="text-base sm:text-lg leading-snug">{item.q}</span>
+                  <span className="text-sm sm:text-lg leading-snug">{item.q}</span>
                   <span
                     className={`w-7 h-7 rounded-full bg-[#F4F6FB] flex items-center justify-center shrink-0 text-[#0A1540] transition-transform duration-200 ${
                       isOpen ? "rotate-180 bg-[#FFD400]" : ""
@@ -70,7 +70,7 @@ export default function FAQTop4() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-6 pt-1 text-sm text-[#555F80] border-t border-[#E3E7F1] leading-relaxed text-pretty">
+                    <div className="px-4 pb-4 sm:px-6 sm:pb-6 pt-1 text-xs sm:text-sm text-[#555F80] border-t border-[#E3E7F1] leading-relaxed text-pretty">
                       {item.a}
                     </div>
                   </div>
