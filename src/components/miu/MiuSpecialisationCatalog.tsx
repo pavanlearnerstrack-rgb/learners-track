@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
 import { MiuProgram } from "@/data/miu";
-import { ArrowRightIcon, CheckCircleIcon } from "@/components/Icons";
+import { cn } from "@/lib/utils";
 
 interface Props {
   specialisations: MiuProgram[];
@@ -33,9 +34,8 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
   return (
     <div id="specialisations" className="space-y-8 scroll-mt-24">
       {/* Category Tabs & Search Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        {/* Horizontal Scrollable Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0">
           {tabs.map((tab) => {
             const isSelected = activeTab === tab;
             const count =
@@ -48,17 +48,19 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                className={cn(
+                  "min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border",
                   isSelected
-                    ? "bg-[#0A1540] text-white shadow-sm"
-                    : "bg-[#FAFBFD] text-[#555F80] hover:text-[#0A1540] border border-[#E3E7F1]"
-                }`}
+                    ? "bg-[#38CFEA]/15 text-[#38CFEA] border-[#38CFEA]/45"
+                    : "bg-white/[0.04] text-[#B6C3E0] hover:text-white border-white/[0.1]"
+                )}
               >
                 <span>{tab}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isSelected ? "bg-[#FFD400] text-[#0A1540]" : "bg-neutral-200 text-[#555F80]"
-                  }`}
+                  className={cn(
+                    "text-[10px] px-1.5 py-0.5 rounded-full tabular-nums",
+                    isSelected ? "bg-[#38CFEA] text-[#040816] font-bold" : "bg-white/[0.08] text-[#B6C3E0]"
+                  )}
                 >
                   {count}
                 </span>
@@ -67,31 +69,28 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
           })}
         </div>
 
-        {/* Live Search Input */}
         <div className="relative min-w-[260px]">
+          <MagnifyingGlass
+            size={16}
+            weight="bold"
+            className="text-[#94A3C4] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          />
           <input
-            type="text"
+            type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search degrees, tools, or careers..."
-            className="w-full bg-white border border-[#E3E7F1] rounded-xl pl-9 pr-4 py-2 text-xs text-[#0A1540] placeholder-[#718096] focus:outline-none focus:border-[#283B8E]"
+            placeholder="Search B.Voc degrees or careers..."
+            aria-label="Search B.Voc specialisations"
+            className="w-full min-h-[44px] bg-white/[0.06] border border-white/[0.14] rounded-xl pl-10 pr-4 text-base sm:text-xs text-white placeholder-[#94A3C4] focus:outline-none focus:border-[#38CFEA]"
           />
-          <svg
-            className="w-4 h-4 text-[#718096] absolute left-3 top-2.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
         </div>
       </div>
 
       {/* Degree Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-[#FAFBFD] border border-[#E3E7F1]">
-          <p className="text-sm font-semibold text-[#555F80]">
-            No degree programs matched &quot;{searchQuery}&quot;. Try adjusting your search query.
+        <div className="glass-panel p-12 text-center">
+          <p className="text-sm font-medium text-[#B6C3E0]">
+            No B.Voc specialisations matched &quot;{searchQuery}&quot;.
           </p>
         </div>
       ) : (
@@ -99,66 +98,59 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
           {filtered.map((spec) => (
             <div
               key={spec.slug}
-              className="p-6 rounded-2xl bg-white border border-[#E3E7F1] hover:border-[#283B8E] shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+              className="glass-card p-6 flex flex-col justify-between group"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="caption-5 uppercase font-bold text-[#283B8E] bg-[#283B8E]/5 px-2 py-0.5 rounded">
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#38CFEA] bg-[#38CFEA]/12 border border-[#38CFEA]/30 px-2.5 py-1 rounded-full">
                     {spec.category}
                   </span>
-                  <span className="caption-5 font-bold text-[#0F7B57]">
-                    60% Practical
+                  <span className="text-[11px] font-medium text-[#6EE7B7]">
+                    NSQF L4 to L7
                   </span>
                 </div>
 
-                <h3 className="title-3 font-bold text-[#0A1540] group-hover:text-[#283B8E] transition-colors leading-snug">
-                  {spec.name}
+                <h3 className="title-3 font-semibold text-white group-hover:text-[#38CFEA] transition-colors leading-snug">
+                  <Link href={`/miu/${spec.slug}`}>{spec.name}</Link>
                 </h3>
 
-                <p className="text-xs text-[#555F80] line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#B6C3E0] line-clamp-2 leading-relaxed">
                   {spec.summary}
                 </p>
 
-                {/* Key Roles Tagline */}
-                <div className="pt-2">
-                  <span className="text-[10px] uppercase font-bold text-[#718096] block mb-1">
-                    Career Roles:
+                <div className="pt-1">
+                  <span className="text-[10px] uppercase font-semibold text-[#94A3C4] block mb-1.5">
+                    Target Roles
                   </span>
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {spec.careerRoles.slice(0, 3).map((role) => (
                       <span
                         key={role}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAFBFD] border border-[#E3E7F1] text-[#0A1540] font-medium"
+                        className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.1] text-[#D4DFF7]"
                       >
                         {role}
                       </span>
                     ))}
-                    {spec.careerRoles.length > 3 && (
-                      <span className="text-[10px] px-1.5 py-0.5 text-[#555F80]">
-                        +{spec.careerRoles.length - 3} more
-                      </span>
-                    )}
                   </div>
                 </div>
               </div>
 
-              {/* Bottom Card Footer */}
-              <div className="pt-4 mt-5 border-t border-[#E3E7F1] flex items-center justify-between">
+              <div className="pt-4 mt-5 border-t border-white/[0.1] flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[10px] uppercase text-[#718096] font-semibold block">
-                    Programme Fee
+                  <span className="text-[10px] uppercase text-[#94A3C4] font-semibold block">
+                    Duration
                   </span>
-                  <span className="font-mono text-sm font-bold text-[#0A1540]">
-                    {spec.fee}
+                  <span className="font-mono text-xs font-semibold text-white tabular-nums">
+                    3 Years · 6 Semesters
                   </span>
                 </div>
 
                 <Link
                   href={`/miu/${spec.slug}`}
-                  className="px-3.5 py-2 rounded-xl bg-[#0A1540] text-white hover:bg-[#283B8E] text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-[#38CFEA]/20 border border-white/[0.14] hover:border-[#38CFEA]/50 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>View degree</span>
-                  <ArrowRightIcon className="w-3 h-3 text-[#FFD400]" />
+                  <ArrowRight size={12} weight="bold" className="text-[#38CFEA]" />
                 </Link>
               </div>
             </div>
