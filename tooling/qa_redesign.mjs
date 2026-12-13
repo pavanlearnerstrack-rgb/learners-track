@@ -58,6 +58,24 @@ async function main() {
       await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
       await page.waitForTimeout(500);
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-top.png") });
+
+      // Verify Programs mega menu contains ONLY short programs (no MIU/Diploma/B.Voc)
+      await page.getByRole("button", { name: /^Programs$/i }).click();
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: path.join(OUT_DIR, "redesign-programs-megamenu-1440.png") });
+      report.programsMegaMenu = await page.evaluate(() => {
+        const menu = document.querySelector('[role="region"][aria-label="Short Technical Programs menu"]');
+        if (!menu) return { open: false };
+        const txt = menu.textContent || "";
+        return {
+          open: true,
+          hasShortPrograms: txt.includes("Full Stack Web Development") && txt.includes("Data Science"),
+          hasDiplomaText: /Advanced Diploma|B\.Voc|MIU Partnership/i.test(txt),
+          linkCount: menu.querySelectorAll("a").length,
+        };
+      });
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(150);
       // Scroll down step-by-step with instant behavior to trigger scroll animations before fullPage screenshot
       await page.evaluate(async () => {
         const total = document.body.scrollHeight;
@@ -82,10 +100,20 @@ async function main() {
         };
       });
 
-      // Check rupee glyph presence on /courses
+      // Check rupee glyph presence and unique images across all 47 cards on /courses
       await page.goto(`${BASE}/courses`, { waitUntil: "networkidle" });
       await page.waitForTimeout(400);
       report.rupeeRendered = await page.evaluate(() => document.body.innerText.includes("₹"));
+      report.uniqueCourseImagesOnCatalog = await page.evaluate(() => {
+        const imgs = Array.from(document.querySelectorAll("main img"));
+        const srcs = imgs.map((i) => i.getAttribute("src") || "");
+        const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).length;
+        return {
+          totalCards: imgs.length,
+          uniqueImageUrls: new Set(srcs).size,
+          brokenImages: broken,
+        };
+      });
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-courses-1440.png") });
 
       // Check /courses?type=short&track=Data%20%26%20AI

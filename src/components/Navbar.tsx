@@ -9,9 +9,8 @@ import {
   ArrowRight,
   List,
   WhatsappLogo,
-  GraduationCap,
 } from "@phosphor-icons/react";
-import { programs, diplomaCatalog, bvocCatalog } from "@/lib/programs";
+import { programs } from "@/lib/programs";
 import {
   Sheet,
   SheetContent,
@@ -224,14 +223,14 @@ export default function Navbar() {
                   {/* Pathways Quick Links */}
                   <div className="space-y-2">
                     <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2855C5] block">
-                      All 47 Programs
+                      Learning Pathways
                     </span>
                     <div className="grid grid-cols-1 gap-2">
                       <Link
-                        href="/courses"
+                        href="/courses?type=short"
                         className="min-h-[46px] px-4 rounded-xl bg-[#F6F8FC] border border-[#E6EAF1] flex items-center justify-between text-sm font-semibold text-[#101B35]"
                       >
-                        <span>Full 47 Program Catalogue</span>
+                        <span>Short Technical Programs (22)</span>
                         <ArrowRight size={15} weight="bold" className="text-[#2855C5]" />
                       </Link>
                       <Link
@@ -245,7 +244,7 @@ export default function Navbar() {
                         href="/bvoc"
                         className="min-h-[46px] px-4 rounded-xl bg-[#F6F8FC] border border-[#E6EAF1] flex items-center justify-between text-sm font-medium text-[#101B35]"
                       >
-                        <span>UGC Recognised B.Voc Degrees (12)</span>
+                        <span>MIU B.Voc Degrees (12)</span>
                         <ArrowRight size={15} weight="bold" className="text-[#2855C5]" />
                       </Link>
                     </div>
@@ -348,116 +347,89 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Desktop Programs Mega Menu */}
+      {/* Desktop Programs Mega Menu — ONLY Learners Track Short Technical Programs */}
       {megaMenuOpen && (
-        <div className="hidden xl:block border-t border-[#E6EAF1] bg-white shadow-lg">
-          <div className="max-w-[1320px] mx-auto px-6 py-7 grid grid-cols-12 gap-8">
-            {/* Column 1: 22 Short Programs across 6 tracks */}
-            <div className="col-span-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2855C5]">
-                  Short Technical Programs (22)
+        <div
+          role="region"
+          aria-label="Short Technical Programs menu"
+          className="hidden lg:block border-t border-white/12 bg-[#070D24]/98 backdrop-blur-xl shadow-[0_24px_60px_-15px_rgba(4,8,22,0.85)]"
+        >
+          <div className="max-w-[1280px] mx-auto px-6 py-7 space-y-6">
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div className="space-y-0.5">
+                <span className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#38CFEA] block">
+                  Learners Track · Short Technical Programs (22)
                 </span>
-                <Link
-                  href="/courses?type=short"
-                  className="text-xs font-semibold text-[#2855C5] hover:underline"
-                >
-                  View all 22 →
-                </Link>
+                <p className="text-xs text-[#9AA8C4]">
+                  Focused 3 to 6 month mentor-led cohorts with 1 year LMS access and Smart or Advance formats.
+                </p>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                {tracksList.map((track) => (
-                  <div key={track} className="space-y-1.5">
-                    <span className="text-xs font-semibold text-[#101B35] block">{track}</span>
-                    <ul className="space-y-1">
-                      {programs
-                        .filter((p) => p.track === track)
-                        .map((p) => (
-                          <li key={p.slug}>
-                            <Link
-                              href={`/courses/${p.slug}`}
-                              className="text-xs text-[#596579] hover:text-[#2855C5] block py-0.5 truncate"
-                            >
-                              {p.name}
-                            </Link>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Column 2: 13 Advanced Diplomas */}
-            <div className="col-span-4 border-l border-[#E6EAF1] pl-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2855C5]">
-                  MIU Advanced Diplomas (13)
-                </span>
-                <Link
-                  href="/advanced-diploma"
-                  className="text-xs font-semibold text-[#2855C5] hover:underline"
-                >
-                  View all 13 →
-                </Link>
-              </div>
-              <ul className="space-y-1.5">
-                {diplomaCatalog.slice(0, 7).map((d) => (
-                  <li key={d.slug}>
-                    <Link
-                      href={`/advanced-diploma/${d.slug}`}
-                      className="text-xs text-[#596579] hover:text-[#2855C5] flex items-center justify-between gap-2 py-0.5"
-                    >
-                      <span className="truncate">{d.name}</span>
-                      <span className="font-semibold text-[#101B35] shrink-0 tabular-nums">
-                        {d.smartFee}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
               <Link
-                href="/advanced-diploma"
-                className="text-xs font-semibold text-[#2855C5] hover:underline inline-block pt-1"
+                href="/courses?type=short"
+                onClick={() => setMegaMenuOpen(false)}
+                className="min-h-[38px] px-4 py-1.5 rounded-lg bg-[#2F6BFF] hover:bg-[#4178FF] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0"
               >
-                + 6 more diplomas &amp; certifications
+                <span>View All Programs</span>
+                <ArrowRight size={13} weight="bold" />
               </Link>
             </div>
 
-            {/* Column 3: 12 UGC B.Voc Degrees */}
-            <div className="col-span-3 border-l border-[#E6EAF1] pl-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#101B35]">
-                  UGC B.Voc Degrees (12)
-                </span>
-                <Link
-                  href="/bvoc"
-                  className="text-xs font-semibold text-[#2855C5] hover:underline"
-                >
-                  View 12 →
-                </Link>
-              </div>
-              <ul className="space-y-1.5">
-                {bvocCatalog.slice(0, 6).map((b) => (
-                  <li key={b.slug}>
-                    <Link
-                      href={`/miu/${b.slug}`}
-                      className="text-xs text-[#596579] hover:text-[#2855C5] block py-0.5 truncate"
-                    >
-                      {b.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="pt-2">
-                <Link
-                  href="/miu"
-                  className="p-3 rounded-xl bg-[#F6F8FC] border border-[#E6EAF1] hover:border-[#2855C5] flex items-center gap-2.5 text-xs font-semibold text-[#101B35] transition-colors"
-                >
-                  <GraduationCap size={18} weight="bold" className="text-[#2855C5] shrink-0" />
-                  <span>MIU Partnership Hub</span>
-                </Link>
-              </div>
+            <div className="grid grid-cols-3 gap-x-8 gap-y-6">
+              {tracksList.map((track) => {
+                const trackCourses = programs.filter((p) => p.track === track);
+                return (
+                  <div key={track} className="space-y-2.5">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+                      <Link
+                        href={`/courses?type=short&track=${encodeURIComponent(track)}`}
+                        onClick={() => setMegaMenuOpen(false)}
+                        className="text-xs font-semibold uppercase tracking-[0.1em] text-[#38CFEA] hover:text-white transition-colors"
+                      >
+                        {track}
+                      </Link>
+                      <span className="text-[11px] text-[#7D8BA8] tabular-nums">
+                        {trackCourses.length}
+                      </span>
+                    </div>
+                    <ul className="space-y-1">
+                      {trackCourses.map((p) => (
+                        <li key={p.slug}>
+                          <Link
+                            href={`/courses/${p.slug}`}
+                            onClick={() => setMegaMenuOpen(false)}
+                            className="group flex items-baseline justify-between gap-3 px-2.5 py-1.5 -mx-2.5 rounded-lg hover:bg-white/[0.06] transition-colors"
+                          >
+                            <span className="text-[13px] text-[#DCE6F8] group-hover:text-white leading-snug">
+                              {p.name}
+                            </span>
+                            <span className="text-[11px] text-[#7D8BA8] group-hover:text-[#93B8FF] shrink-0 tabular-nums">
+                              {p.duration}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4 text-xs">
+              <Link
+                href="/courses?type=short"
+                onClick={() => setMegaMenuOpen(false)}
+                className="font-semibold text-[#93B8FF] hover:text-white inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Browse All 22 Short Technical Programs</span>
+                <ArrowRight size={13} weight="bold" />
+              </Link>
+              <Link
+                href="/plans"
+                onClick={() => setMegaMenuOpen(false)}
+                className="font-medium text-[#9AA8C4] hover:text-white transition-colors"
+              >
+                Compare Smart vs Advance Plans →
+              </Link>
             </div>
           </div>
         </div>

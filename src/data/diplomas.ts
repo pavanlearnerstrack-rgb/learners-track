@@ -34,7 +34,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online or hybrid",
     "fee": "₹75,000",
     "feeNumber": 75000,
-    "image": "/img/courses/powerbi.webp",
+    "image": "/img/diplomas/advanced-diploma-data-analytics.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Graduate in any discipline (preferably Science, Commerce, Engineering, BCA/IT) or 12th pass with relevant experience; no coding background required.",
     "tools": [
@@ -238,7 +238,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online or hybrid",
     "fee": "₹72,000",
     "feeNumber": 72000,
-    "image": "/img/courses/frontenddev.webp",
+    "image": "/img/diplomas/advanced-diploma-web-technologies.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "12th pass or graduate in any discipline; no coding background required.",
     "tools": [
@@ -408,7 +408,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online or hybrid",
     "fee": "₹65,000",
     "feeNumber": 65000,
-    "image": "/img/courses/financialmanagement.webp",
+    "image": "/img/diplomas/banking-financial-services-insurance-bfsi.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "12th pass (Commerce preferred) or graduate in any discipline; no prior finance background required.",
     "tools": [
@@ -601,7 +601,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online on weekends and evenings, or hybrid",
     "fee": "₹79,000",
     "feeNumber": 79000,
-    "image": "/img/courses/iot.webp",
+    "image": "/img/diplomas/advanced-diploma-iot-programming-big-data.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Working professionals with a bachelor's degree (engineering, IT, science, BCA/MCA) or diploma with 2+ years of experience; basic programming exposure helpful, bridge module provided in Month 1.",
     "tools": [
@@ -799,7 +799,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹55,000",
     "feeNumber": 55000,
-    "image": "/img/courses/digitalmarketing.webp",
+    "image": "/img/diplomas/advanced-diploma-ecommerce-digital-marketing.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "12th pass or graduate in any discipline; entrepreneurs, small business owners and working professionals welcome; no technical background required.",
     "tools": [
@@ -965,7 +965,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online, with a robotics kit sent to you",
     "fee": "₹75,000",
     "feeNumber": 75000,
-    "image": "/img/courses/robotics.webp",
+    "image": "/img/diplomas/advanced-diploma-robotics-artificial-intelligence.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Diploma, BE/BTech, BSc or BCA/MCA (engineering, physics, electronics, computer science) or working professionals with relevant experience; basic programming helpful, bridge module provided in Month 1.",
     "tools": [
@@ -1157,7 +1157,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹80,000",
     "feeNumber": 80000,
-    "image": "/img/courses/datascience.webp",
+    "image": "/img/diplomas/diploma-business-analytics.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Graduate in any discipline (Commerce, Management, Engineering, Science, Economics preferred) or working professionals; no coding background required.",
     "tools": [
@@ -1353,7 +1353,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹68,000",
     "feeNumber": 68000,
-    "image": "/img/courses/javaprogramming.webp",
+    "image": "/img/diplomas/mobile-app-development.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "12th pass or graduate in any discipline; no coding background required (programming bridge in Month 1).",
     "tools": [
@@ -1549,7 +1549,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹72,000",
     "feeNumber": 72000,
-    "image": "/img/courses/fullstackdev-course.webp",
+    "image": "/img/diplomas/mern-stack-development.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "12th pass or graduate in any discipline; no coding background required.",
     "tools": [
@@ -1715,7 +1715,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹60,000",
     "feeNumber": 60000,
-    "image": "/img/courses/deeplearning.webp",
+    "image": "/img/diplomas/advanced-diploma-data-science-artificial-intelligence.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Graduate in any discipline, preferably with mathematics or statistics at school or college level (Engineering, Science, Commerce, BCA/IT); working professionals welcome; Python bridge provided in Month 1.",
     "tools": [
@@ -1880,7 +1880,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹65,000",
     "feeNumber": 65000,
-    "image": "/img/courses/aws.webp",
+    "image": "/img/diplomas/advanced-diploma-cloud-computing-devops.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Graduate in Engineering, IT, Science, BCA/MCA, or diploma holders and working IT professionals (system admin, support, QA, developers); basic computer knowledge required, Linux and scripting bridge provided in Month 1.",
     "tools": [
@@ -2045,7 +2045,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "₹47,000",
     "feeNumber": 47000,
-    "image": "/img/courses/generativeai.webp",
+    "image": "/img/diplomas/master-generative-ai-machine-learning.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Graduate in Engineering, Science, Mathematics, Statistics, Computer Applications or a related discipline, or working professionals with programming experience; working knowledge of Python and school level mathematics expected (a short bridge module is provided in Month 1).",
     "tools": [
@@ -2178,7 +2178,7 @@ export const advancedDiplomas: DiplomaProgram[] = [
     "mode": "Live online",
     "fee": "Fee on counselling call",
     "feeNumber": null,
-    "image": "/img/courses/humanresource.webp",
+    "image": "/img/diplomas/advanced-certification-hrms.webp",
     "awardedBy": "Manipur International University",
     "eligibility": "Graduate in any discipline (HR, Commerce, Management preferred), or HR, payroll, admin and operations professionals; no technical background required.",
     "tools": [

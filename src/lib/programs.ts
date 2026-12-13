@@ -488,7 +488,7 @@ export const diplomaCatalog: Program[] = diplomaMeta.map((d) => ({
     ? `${d.name} (${d.duration}) offered with Manipur International University. ${d.firstOutcome}.`
     : `${d.name} offered with Manipur International University.`,
   projectsCount: 1,
-  image: d.image,
+  image: `/img/diplomas/${d.slug}.webp`,
   levelLabel: "Advanced Diploma",
 }));
 
@@ -501,18 +501,18 @@ const mapMiuTrack = (cat: string, slug: string): Program["track"] => {
 };
 
 const miuImages: Record<string, string> = {
-  "medical-imaging-technology": "/img/miu/campus.webp",
-  "critical-care-technology": "/img/miu/campus.webp",
-  "dialysis-technology": "/img/miu/campus.webp",
-  "pharmaceutical-chemistry": "/img/courses/geneticengineering.webp",
-  "it-ites-software-development": "/img/courses/javaprogramming.webp",
-  "web-technologies": "/img/courses/fullstackdev-course.webp",
-  "information-technology": "/img/courses/aws.webp",
-  "computer-sciences-ites": "/img/courses/backenddev.webp",
-  "data-analytics": "/img/courses/powerbi.webp",
-  "machine-learning-ai": "/img/courses/machinelearning.webp",
-  "robotics-artificial-intelligence": "/img/courses/robotics.webp",
-  "iot-programming-and-big-data": "/img/courses/iot.webp",
+  "medical-imaging-technology": "/img/bvoc/medical-imaging-technology.webp",
+  "critical-care-technology": "/img/bvoc/critical-care-technology.webp",
+  "dialysis-technology": "/img/bvoc/dialysis-technology.webp",
+  "pharmaceutical-chemistry": "/img/bvoc/pharmaceutical-chemistry.webp",
+  "it-ites-software-development": "/img/bvoc/it-ites-software-development.webp",
+  "web-technologies": "/img/bvoc/web-technologies.webp",
+  "information-technology": "/img/bvoc/information-technology.webp",
+  "computer-sciences-ites": "/img/bvoc/computer-sciences-ites.webp",
+  "data-analytics": "/img/bvoc/data-analytics.webp",
+  "machine-learning-ai": "/img/bvoc/machine-learning-ai.webp",
+  "robotics-artificial-intelligence": "/img/bvoc/robotics-artificial-intelligence.webp",
+  "iot-programming-and-big-data": "/img/bvoc/iot-programming-and-big-data.webp",
 };
 
 export const bvocCatalog: Program[] = miuMeta.map((m) => ({
