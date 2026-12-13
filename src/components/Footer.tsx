@@ -53,7 +53,7 @@ export default function Footer() {
   return (
     <footer
       aria-label="Site footer"
-      className="bg-[#101B35] text-[#D8E1F0] pt-16 pb-10 px-4 sm:px-6 border-t border-[#1D2B50]"
+      className="bg-[#040816] text-[#D8E1F0] pt-16 pb-10 px-4 sm:px-6 border-t border-white/10"
     >
       <div className="max-w-[1200px] mx-auto space-y-12">
         {/* Top Row: Brand Marks on Clean White Pill + Batch Updates */}

@@ -31,15 +31,19 @@ const tracksList = [
 ] as const;
 
 const navLinks = [
-  { title: "Advanced diplomas", href: "/advanced-diploma" },
-  { title: "B.Voc degrees", href: "/bvoc" },
-  { title: "MIU", href: "/miu" },
-  { title: "Plans", href: "/plans" },
-  { title: "Jobs", href: "/jobs" },
-  { title: "Blog", href: "/blog" },
+  { title: "Advanced Diplomas", href: "/advanced-diploma" },
+  { title: "B.Voc Degrees", href: "/bvoc" },
   { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
-  { title: "Student login", href: "/student" },
+];
+
+const drawerExtraLinks = [
+  { title: "MIU Partnership", href: "/miu" },
+  { title: "Smart vs Advance Plans", href: "/plans" },
+  { title: "Placement & Jobs", href: "/jobs" },
+  { title: "Career Blog", href: "/blog" },
+  { title: "Book Free Demo", href: "/book-demo" },
+  { title: "Student Portal", href: "/student" },
 ];
 
 export default function Navbar() {
@@ -47,6 +51,14 @@ export default function Navbar() {
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openTrackGroup, setOpenTrackGroup] = useState<string | null>("Development");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMegaMenuOpen(false);
@@ -64,26 +76,37 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
+  const isHome = pathname === "/";
+
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#E6EAF1]">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+    <header
+      className={cn(
+        "sticky top-0 left-0 right-0 z-50 transition-all duration-200",
+        isHome && !scrolled && !megaMenuOpen
+          ? "bg-[#040816]/65 backdrop-blur-md border-b border-white/10"
+          : "bg-[#040816]/95 backdrop-blur-xl border-b border-white/12 shadow-[0_10px_30px_-10px_rgba(4,8,22,0.7)]"
+      )}
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 sm:h-[74px] flex items-center justify-between gap-3">
         {/* Left: Official Learners Track Logo + Official MIU Logo */}
         <div className="flex items-center gap-3 sm:gap-4 min-w-0 shrink-0">
-          <Link href="/" className="min-h-[44px] flex items-center gap-2 sm:gap-2.5 group shrink-0">
-            <Image
-              src="/brand/logo.png"
-              alt="Learners Track official logo"
-              width={36}
-              height={36}
-              priority
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
-            />
-            <span className="font-semibold text-[15px] sm:text-base tracking-tight text-[#101B35] whitespace-nowrap">
+          <Link href="/" className="min-h-[44px] flex items-center gap-2.5 group shrink-0">
+            <span className="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 shadow-sm">
+              <Image
+                src="/brand/logo.png"
+                alt="Learners Track official logo"
+                width={32}
+                height={32}
+                priority
+                className="w-7 h-7 object-contain"
+              />
+            </span>
+            <span className="font-semibold text-[15px] sm:text-base tracking-tight text-white whitespace-nowrap">
               Learners Track
             </span>
           </Link>
 
-          <span aria-hidden="true" className="h-5 sm:h-6 w-px bg-[#E5E9F0] shrink-0" />
+          <span aria-hidden="true" className="h-5 sm:h-6 w-px bg-white/15 shrink-0" />
 
           <Link
             href="/miu"
@@ -91,32 +114,34 @@ export default function Navbar() {
             title="Manipur International University"
             aria-label="Manipur International University"
           >
-            <Image
-              src="/brand/miu-seal.png"
-              alt="Manipur International University official logo"
-              width={36}
-              height={36}
-              priority
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
-            />
-            <span className="font-semibold text-xs sm:text-[13px] tracking-tight text-[#101B35] group-hover:text-[#2855C5] transition-colors whitespace-nowrap">
+            <span className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 shadow-sm">
+              <Image
+                src="/brand/miu-seal.png"
+                alt="Manipur International University official logo"
+                width={32}
+                height={32}
+                priority
+                className="w-8 h-8 object-contain"
+              />
+            </span>
+            <span className="font-semibold text-xs sm:text-[13px] tracking-tight text-[#DCE6F8] group-hover:text-white transition-colors whitespace-nowrap">
               MIU
             </span>
           </Link>
         </div>
 
         {/* Center: Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
           <div className="relative">
             <button
               type="button"
               onClick={() => setMegaMenuOpen((v) => !v)}
               aria-expanded={megaMenuOpen}
               className={cn(
-                "min-h-[40px] px-3 py-1.5 rounded-lg text-[13px] font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap",
+                "min-h-[40px] px-3.5 py-1.5 rounded-lg text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap",
                 megaMenuOpen || isActive("/courses")
-                  ? "text-[#2855C5] bg-[#EEF2FA] font-semibold"
-                  : "text-[#101B35] hover:text-[#2855C5] hover:bg-[#F6F8FC]"
+                  ? "text-white bg-white/10 font-semibold"
+                  : "text-[#C6D2E8] hover:text-white hover:bg-white/5"
               )}
             >
               <span>Programs</span>
@@ -136,10 +161,10 @@ export default function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "min-h-[40px] px-2.5 py-1.5 rounded-lg text-[13px] font-medium inline-flex items-center transition-colors whitespace-nowrap",
+                  "min-h-[40px] px-3.5 py-1.5 rounded-lg text-[13px] font-medium inline-flex items-center transition-colors whitespace-nowrap",
                   active
-                    ? "text-[#2855C5] bg-[#EEF2FA] font-semibold"
-                    : "text-[#596579] hover:text-[#101B35] hover:bg-[#F6F8FC]"
+                    ? "text-white bg-white/10 font-semibold"
+                    : "text-[#C6D2E8] hover:text-white hover:bg-white/5"
                 )}
               >
                 {item.title}
@@ -151,17 +176,17 @@ export default function Navbar() {
         {/* Right: Single Primary Action + Mobile Drawer */}
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            href="/book-demo"
-            className="btn-primary min-h-[40px] px-3.5 sm:px-4 py-2 text-xs whitespace-nowrap hidden sm:inline-flex items-center justify-center"
+            href="/courses"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#2F6BFF] hover:bg-[#4178FF] text-white font-semibold text-xs whitespace-nowrap hidden sm:inline-flex items-center justify-center transition-colors shadow-[0_6px_20px_-6px_rgba(47,107,255,0.65)]"
           >
-            Book free demo
+            Explore Programs
           </Link>
 
-          <div className="xl:hidden">
+          <div className="lg:hidden">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger
                 aria-label="Open navigation menu"
-                className="w-11 h-11 rounded-lg bg-[#F6F8FC] border border-[#E6EAF1] flex items-center justify-center text-[#101B35] hover:border-[#2855C5]"
+                className="w-11 h-11 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-white hover:border-[#2F6BFF]"
               >
                 <List size={21} weight="bold" />
               </SheetTrigger>
@@ -278,7 +303,7 @@ export default function Navbar() {
                     <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#596579] block mb-2">
                       Explore Institute
                     </span>
-                    {navLinks.map((item) => (
+                    {[...navLinks, ...drawerExtraLinks].map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}

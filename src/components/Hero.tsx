@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
-  Star,
-  Buildings,
   SealCheck,
   Phone,
   WhatsappLogo,
@@ -22,8 +20,16 @@ import {
 } from "@/components/ui/dialog";
 import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
-import AnimatedContent from "@/components/AnimatedContent";
 import SlideTextButton from "@/components/kokonutui/slide-text-button";
+
+const HeroGlobe = dynamic(() => import("@/components/hero/HeroGlobe"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full max-w-[480px] aspect-square mx-auto flex items-center justify-center">
+      <div className="w-64 h-64 rounded-full border border-[#2F6BFF]/25 bg-[radial-gradient(circle_at_35%_35%,#101F5C,#040816)]" />
+    </div>
+  ),
+});
 
 export default function Hero() {
   const [advisorOpen, setAdvisorOpen] = useState(false);
@@ -31,32 +37,38 @@ export default function Hero() {
   return (
     <section
       aria-label="Learners Track introduction"
-      className="bg-white text-[#101B35] pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 border-b border-[#E6EAF1]"
+      className="relative overflow-hidden bg-[#040816] text-white pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 border-b border-white/10"
     >
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      {/* Subtle Ambient Electric-Blue Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_75%_42%,rgba(47,107,255,0.2),rgba(56,207,234,0.06)_48%,transparent_75%)]"
+      />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Editorial Column */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#EEF2FA] border border-[#DCE4F5] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2855C5]">
-            <SealCheck size={14} weight="fill" />
-            <span>UGC Recognised Partner · MIU</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9BC0FF]">
+            <SealCheck size={14} weight="fill" className="text-[#38CFEA]" />
+            <span>UGC Recognised Partner · Manipur International University</span>
           </div>
 
-          <h1 className="display-hero text-[#101B35]">
+          <h1 className="display-hero text-white">
             <SplitText
               text="Learn Today."
               tag="span"
-              className="block"
+              className="block text-white"
               splitType="words"
               effect="rise"
               trigger="load"
-              delay={40}
+              delay={35}
               duration={0.65}
               textAlign="left"
             />
             <SplitText
               text="Lead Tomorrow."
               tag="span"
-              className="block text-[#2855C5]"
+              className="block hero-text-gradient"
               splitType="words"
               effect="rise"
               trigger="load"
@@ -67,57 +79,57 @@ export default function Hero() {
           </h1>
 
           <BlurText
-            text="Industry focused education, practical learning and career development for the next generation."
+            text="Industry-focused education, practical learning and career development for the next generation."
             animateBy="words"
             trigger="load"
-            delay={25}
+            delay={22}
             stepDuration={0.28}
             distance={10}
-            className="body-1 text-[#596579] max-w-[540px]"
+            className="body-1 text-[#B9C6DF] max-w-[540px]"
           />
 
           {/* Primary & Secondary Actions */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
             <SlideTextButton
               href="/courses"
               text="Explore Programs"
-              hoverText="Browse 47 Programs"
-              className="min-h-[48px] px-6 py-3 rounded-xl shadow-sm"
+              hoverText="View All 47 Programs"
+              className="min-h-[48px] px-7 py-3 rounded-xl bg-[#2F6BFF] hover:bg-[#4178FF] text-white shadow-[0_10px_30px_-10px_rgba(47,107,255,0.75)]"
             />
 
             <Dialog open={advisorOpen} onOpenChange={setAdvisorOpen}>
-              <DialogTrigger className="btn-secondary min-h-[48px] px-6 py-3 text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+              <DialogTrigger className="min-h-[48px] px-6 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
                 <span>Talk to an Advisor</span>
               </DialogTrigger>
-              <DialogContent className="bg-white border border-[#E6EAF1] text-[#101B35] sm:max-w-md rounded-2xl p-6 shadow-xl">
+              <DialogContent className="bg-[#070D24] border border-white/15 text-white sm:max-w-md rounded-2xl p-6 shadow-2xl">
                 <DialogHeader>
-                  <DialogTitle className="text-lg font-semibold text-[#101B35]">
+                  <DialogTitle className="text-lg font-semibold text-white">
                     Connect with an Academic Advisor
                   </DialogTitle>
                 </DialogHeader>
-                <p className="text-xs text-[#596579] leading-relaxed">
+                <p className="text-xs text-[#B9C6DF] leading-relaxed">
                   Speak with our team in Banjara Hills, Hyderabad or Weehawken, NJ to compare our 22 short programs, 13 Advanced Diplomas, and 12 B.Voc degrees.
                 </p>
                 <div className="grid grid-cols-1 gap-2.5 pt-2">
                   <a
                     href="tel:+919646362327"
-                    className="min-h-[48px] px-4 rounded-xl bg-[#F6F8FC] hover:bg-[#EEF2FA] border border-[#E6EAF1] flex items-center justify-between text-sm font-medium text-[#101B35] transition-colors"
+                    className="min-h-[48px] px-4 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 flex items-center justify-between text-sm font-medium text-white transition-colors"
                   >
                     <span className="inline-flex items-center gap-3">
-                      <Phone size={18} weight="bold" className="text-[#2855C5]" />
+                      <Phone size={18} weight="bold" className="text-[#38CFEA]" />
                       <span>Call +91 9646362327</span>
                     </span>
-                    <ArrowRight size={14} className="text-[#596579]" />
+                    <ArrowRight size={14} className="text-[#9AA8C4]" />
                   </a>
 
                   <a
                     href="https://wa.me/919646362327?text=Hello%20Learners%20Track,%20I%20would%20like%20counselling%20for%20a%20program."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] px-4 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] flex items-center justify-between text-sm font-semibold text-[#0F6E4E] transition-colors"
+                    className="min-h-[48px] px-4 rounded-xl bg-[#0F3D34] hover:bg-[#145044] border border-[#2DD4BF]/30 flex items-center justify-between text-sm font-semibold text-white transition-colors"
                   >
                     <span className="inline-flex items-center gap-3">
-                      <WhatsappLogo size={18} weight="fill" />
+                      <WhatsappLogo size={18} weight="fill" className="text-[#34D399]" />
                       <span>Message on WhatsApp</span>
                     </span>
                     <ArrowRight size={14} />
@@ -126,7 +138,7 @@ export default function Hero() {
                   <Link
                     href="/book-demo"
                     onClick={() => setAdvisorOpen(false)}
-                    className="min-h-[48px] px-4 rounded-xl bg-[#2855C5] hover:bg-[#1E44A8] flex items-center justify-between text-sm font-semibold text-white transition-colors"
+                    className="min-h-[48px] px-4 rounded-xl bg-[#2F6BFF] hover:bg-[#4178FF] flex items-center justify-between text-sm font-semibold text-white transition-colors"
                   >
                     <span className="inline-flex items-center gap-3">
                       <CalendarCheck size={18} weight="bold" />
@@ -138,63 +150,24 @@ export default function Hero() {
                   <Link
                     href="/career-advisor"
                     onClick={() => setAdvisorOpen(false)}
-                    className="min-h-[48px] px-4 rounded-xl bg-[#F6F8FC] hover:bg-[#EEF2FA] border border-[#E6EAF1] flex items-center justify-between text-sm font-medium text-[#101B35] transition-colors"
+                    className="min-h-[48px] px-4 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 flex items-center justify-between text-sm font-medium text-white transition-colors"
                   >
                     <span className="inline-flex items-center gap-3">
-                      <Compass size={18} weight="bold" className="text-[#2855C5]" />
+                      <Compass size={18} weight="bold" className="text-[#38CFEA]" />
                       <span>Open Guided Pathway FAQ</span>
                     </span>
-                    <ArrowRight size={14} className="text-[#596579]" />
+                    <ArrowRight size={14} className="text-[#9AA8C4]" />
                   </Link>
                 </div>
               </DialogContent>
             </Dialog>
           </div>
-
-          {/* Published Trust Indicators */}
-          <div className="pt-5 border-t border-[#E6EAF1] flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs text-[#596579]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#101B35]">
-              <Star size={14} weight="fill" className="text-[#2855C5]" />
-              <span>4.9/5 from 1,000+ students</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#101B35]">
-              <Buildings size={14} weight="bold" className="text-[#2855C5]" />
-              <span>200+ hiring partners</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#101B35]">
-              <SealCheck size={14} weight="bold" className="text-[#2855C5]" />
-              <span>UGC recognised</span>
-            </span>
-          </div>
         </div>
 
-        {/* Right Editorial Photography */}
-        <AnimatedContent
-          trigger="mount"
-          distance={24}
-          duration={0.7}
-          delay={0.1}
-          className="lg:col-span-6"
-        >
-          <div className="rounded-2xl overflow-hidden border border-[#E5E9F0] bg-[#F5F7FB] shadow-[0_14px_40px_-14px_rgba(16,27,53,0.14)]">
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src="/img/site/hero-classroom.webp"
-                alt="Learners Track live mentor led classroom session in Hyderabad"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 580px"
-                className="object-cover"
-              />
-            </div>
-            <div className="px-5 py-3.5 bg-white border-t border-[#E5E9F0] flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-[#101B35]">
-                Live mentor led cohorts · 1 year LMS access
-              </span>
-              <span className="text-[#596579]">Hyderabad &amp; Online</span>
-            </div>
-          </div>
-        </AnimatedContent>
+        {/* Right 3D Digital Globe */}
+        <div className="lg:col-span-6">
+          <HeroGlobe />
+        </div>
       </div>
     </section>
   );

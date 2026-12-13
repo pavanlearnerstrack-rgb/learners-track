@@ -37,7 +37,7 @@ export function Reveal({
     <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
@@ -62,7 +62,7 @@ export function StaggerGroup({
     <m.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {

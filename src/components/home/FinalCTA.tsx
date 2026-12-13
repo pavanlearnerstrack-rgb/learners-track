@@ -1,61 +1,42 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { Phone, EnvelopeSimple, MapPin } from "@phosphor-icons/react/dist/ssr";
-import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
-import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { ArrowRight } from "@phosphor-icons/react";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export default function FinalCTA() {
   return (
     <section
-      aria-label="Speak with an academic advisor"
-      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F6F8FC]"
+      aria-label="Explore Learners Track programs"
+      className="relative overflow-hidden py-24 sm:py-32 px-4 sm:px-6 bg-[#0A1540] border-b border-white/10"
     >
-      <Reveal className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div className="lg:col-span-5 space-y-6">
-          <div className="space-y-3">
-            <EyebrowTag>Admissions &amp; Counselling</EyebrowTag>
-            <h2 className="heading-1 text-[#101B35]">
-              Start your program enquiry today
-            </h2>
-            <p className="body-3 text-[#596579]">
-              Request the complete syllabus, fee schedule, or demo session link directly on WhatsApp or email with our Banjara Hills counselling desk.
-            </p>
-          </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(47,107,255,0.22),transparent_72%)]"
+      />
 
-          <div className="editorial-card p-5 space-y-3 text-xs text-[#596579]">
-            <div className="flex items-start gap-2.5">
-              <MapPin size={16} weight="bold" className="text-[#2855C5] shrink-0 mt-0.5" />
-              <span>
-                Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, Banjara Hills, Hyderabad 500082
-              </span>
-            </div>
-            <div className="flex items-center gap-4 pt-2 border-t border-[#E6EAF1]">
-              <a
-                href="tel:+919646362327"
-                className="font-semibold text-[#101B35] hover:text-[#2855C5] inline-flex items-center gap-1.5 tabular-nums"
-              >
-                <Phone size={14} weight="bold" className="text-[#2855C5]" />
-                <span>+91 9646362327</span>
-              </a>
-              <Link
-                href="mailto:support@learnerstrack.com"
-                className="font-semibold text-[#101B35] hover:text-[#2855C5] inline-flex items-center gap-1.5"
-              >
-                <EnvelopeSimple size={14} weight="bold" className="text-[#2855C5]" />
-                <span>support@learnerstrack.com</span>
-              </Link>
-            </div>
-          </div>
-        </div>
+      <Reveal className="relative z-10 max-w-[760px] mx-auto text-center space-y-7">
+        <h2 className="display-hero text-white">
+          Your Future Starts with the{" "}
+          <span className="hero-text-gradient">Right Learning Path.</span>
+        </h2>
 
-        <div className="lg:col-span-7">
-          <ProgramEnquiryForm
-            variant="paper"
-            source="counselling"
-            heading="Get the syllabus and fee plan"
-            subheading="Select any of our 47 programs and continue on WhatsApp or email."
-          />
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+          <Link
+            href="/courses"
+            className="min-h-[48px] px-8 py-3 rounded-xl bg-[#2F6BFF] hover:bg-[#4178FF] text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors shadow-[0_10px_30px_-10px_rgba(47,107,255,0.75)]"
+          >
+            <span>Explore Programs</span>
+            <ArrowRight size={16} weight="bold" />
+          </Link>
+
+          <Link
+            href="/book-demo"
+            className="min-h-[48px] px-6 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/18 text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+          >
+            <span>Book Free Demo</span>
+          </Link>
         </div>
       </Reveal>
     </section>

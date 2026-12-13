@@ -58,6 +58,16 @@ async function main() {
       await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
       await page.waitForTimeout(500);
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-top.png") });
+      // Scroll down step-by-step with instant behavior to trigger scroll animations before fullPage screenshot
+      await page.evaluate(async () => {
+        const total = document.body.scrollHeight;
+        for (let y = 0; y <= total; y += 350) {
+          window.scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 150));
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+      await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-full.png"), fullPage: true });
 
       report.headerLogoOrderDesktop = await page.evaluate(() => {
