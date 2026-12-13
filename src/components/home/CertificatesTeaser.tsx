@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheckIcon, ArrowRightIcon, CheckCircleIcon } from "@/components/Icons";
+import { ShieldCheck, ArrowRight, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 
 const certificateCards = [
   {
@@ -10,9 +10,9 @@ const certificateCards = [
     type: "Course Completion & Capstone Certification",
     image: "/img/certificates/certificate-of-appreciation-1.webp",
     features: [
-      "Tamper-proof verifiable online roll number",
+      "Unique verification roll number issued on completion",
       "Highlights live capstone project tool stack",
-      "Endorsed by corporate hiring network",
+      "Endorsed across corporate hiring drives",
     ],
   },
   {
@@ -32,9 +32,9 @@ const certificateCards = [
     type: "Academic Excellence & Placement Recognition",
     image: "/img/certificates/certificate-of-appreciation-2.webp",
     features: [
-      "Commendation from autonomous colleges",
-      "Recognizes campus centers of excellence",
-      "Validates faculty development programs",
+      "Commendation from partner colleges",
+      "Recognises campus technical training workshops",
+      "Validates faculty and student development drives",
     ],
   },
 ];
@@ -50,23 +50,23 @@ export default function CertificatesTeaser() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F7B57]/10 border border-[#0F7B57]/20 mb-3 text-[#0F7B57] text-xs font-bold">
-              <ShieldCheckIcon className="w-4 h-4 text-[#0F7B57]" />
-              <span>Verifiable Academic & Technical Credentials</span>
+              <ShieldCheck size={16} weight="bold" className="text-[#0F7B57]" />
+              <span>Academic &amp; Technical Credentials</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0A1540] leading-tight">
-              Earn recognized certificates and official university degrees
+            <h2 className="heading-2 text-[#0A1540] leading-tight">
+              Earn recognised certificates and <span className="highlight-word">university degrees</span>
             </h2>
-            <p className="text-xs sm:text-base text-[#4A5568] mt-2 leading-relaxed">
-              Every graduate receives dual credentials: tamper-proof micro-credentials from Learners Track verifiable by recruiters, plus formal UGC-recognized degree transcripts from partner universities.
+            <p className="body-3 text-[#4A5568] mt-2 leading-relaxed prose-justify">
+              Program completion certificates carry a unique credential number employers can verify directly, while B.Voc and Advanced Diploma students graduate with official university documentation from Manipur International University.
             </p>
           </div>
 
           <Link
             href="/verify"
-            className="btn-navy shrink-0 inline-flex items-center justify-center gap-2 font-bold px-5 py-3 rounded-xl w-full sm:w-auto text-center self-start md:self-auto"
+            className="btn-navy shrink-0 inline-flex items-center justify-center gap-2 font-bold px-5 py-3 rounded-xl w-full sm:w-auto min-h-[44px]"
           >
             <span>Verify credentials online</span>
-            <ArrowRightIcon className="w-4 h-4 text-[#FFDD00]" />
+            <ArrowRight size={15} weight="bold" className="text-[#FFDD00]" />
           </Link>
         </div>
 
@@ -75,39 +75,36 @@ export default function CertificatesTeaser() {
           {certificateCards.map((c) => (
             <div
               key={c.title}
-              className="p-6 rounded-3xl bg-[#FAFBFD] border border-[#E3E7F1] shadow-sm hover:shadow-md hover:border-[#283B8E]/40 transition-all flex flex-col justify-between group"
+              className="p-6 rounded-2xl bg-[#FAFBFD] border border-[#E3E7F1] shadow-sm hover:border-[#283B8E]/40 transition-colors flex flex-col justify-between group"
             >
               <div>
-                {/* Certificate Sample Image */}
-                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden mb-5 bg-white border border-[#E3E7F1] p-2 flex items-center justify-center shadow-inner">
+                <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden mb-5 bg-white border border-[#E3E7F1] p-2">
                   <Image
                     src={c.image}
                     alt={`${c.title} sample`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-contain p-2 group-hover:scale-102 transition-transform duration-300"
+                    className="object-contain p-2"
                   />
-                  <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-[#0F7B57] text-white text-[10px] font-bold shadow">
-                    Verified Sample
-                  </div>
+                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#0F7B57] text-white text-[10px] font-bold">
+                    Sample Credential
+                  </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="caption-5 uppercase font-bold text-[#283B8E] block">
+                  <span className="text-[11px] uppercase font-bold text-[#283B8E] block">
                     {c.issuer}
                   </span>
-                  <h3 className="text-lg font-bold text-[#0A1540] group-hover:text-[#283B8E] transition-colors leading-snug">
+                  <h3 className="text-lg font-bold text-[#0A1540] leading-snug">
                     {c.title}
                   </h3>
-                  <p className="text-xs text-[#718096]">
-                    {c.type}
-                  </p>
+                  <p className="text-xs text-slate">{c.type}</p>
                 </div>
 
                 <ul className="mt-4 pt-4 border-t border-[#E3E7F1] space-y-2">
                   {c.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-xs text-[#4A5568]">
-                      <CheckCircleIcon className="w-3.5 h-3.5 text-[#0F7B57] shrink-0 mt-0.5" />
+                      <CheckCircle size={15} weight="fill" className="text-[#0F7B57] shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -117,10 +114,10 @@ export default function CertificatesTeaser() {
               <div className="pt-4 mt-5 border-t border-[#E3E7F1]">
                 <Link
                   href="/verify"
-                  className="text-xs font-bold text-[#283B8E] group-hover:underline flex items-center gap-1"
+                  className="text-xs font-bold text-[#283B8E] hover:underline inline-flex items-center gap-1 min-h-[36px]"
                 >
-                  <span>Check verification portal</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                  <span>Check verification page</span>
+                  <ArrowRight size={13} weight="bold" />
                 </Link>
               </div>
             </div>

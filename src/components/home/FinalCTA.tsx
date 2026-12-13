@@ -1,45 +1,60 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/Icons";
+import { PhoneCall, WhatsappLogo, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
 
 export default function FinalCTA() {
   return (
     <section
-      aria-label="Final enrollment call to action"
-      className="py-12 sm:py-20 px-4 sm:px-6 bg-brand-navy text-white border-t border-brand-primary/40 text-center"
+      aria-label="Request full syllabus and fee plan"
+      className="py-14 sm:py-20 px-4 sm:px-6 bg-brand-navy text-white border-t border-surface-dark-border"
     >
-      <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
-        <span className="caption-4 sm:caption-3 uppercase font-bold text-brand-accent tracking-wider block">
-          Begin your journey
-        </span>
-        <h2 className="text-2xl sm:text-4xl md:text-5xl hero-text-gradient max-w-2xl mx-auto font-black leading-tight">
-          Start your career transition today
-        </h2>
-        <p className="text-xs sm:text-base text-[#E6EAF5] max-w-xl mx-auto leading-relaxed">
-          Book a free 45 minute live demo class with an industry mentor. Experience practical code instruction with no upfront commitment required.
-        </p>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6 space-y-5">
+          <span className="text-xs uppercase font-bold text-brand-accent tracking-wider block">
+            Begin your journey
+          </span>
+          <h2 className="heading-1 text-white font-bold leading-tight">
+            Ready to transform your <span className="text-brand-accent">future?</span>
+          </h2>
+          <p className="body-2 text-[#E6EAF5] leading-relaxed max-w-xl prose-justify">
+            Take the first step towards a rewarding career. Join our community of learners, get hands on mentorship from industry experts, and attend a 45 minute free demo class at 11:00, 15:00, 18:00, or 20:00 IST.
+          </p>
 
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
-          <Link
-            href="/book-demo"
-            className="btn-sun px-6 py-3.5 rounded-xl font-bold text-sm tracking-tight flex items-center justify-center gap-2 w-full sm:w-auto text-center"
-          >
-            <span>Book a free demo class</span>
-            <ArrowRightIcon className="w-4 h-4 text-brand-navy" />
-          </Link>
-
-          <Link
-            href="/courses"
-            className="text-xs sm:text-sm font-medium text-white hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors flex items-center justify-center gap-1.5 py-2 w-full sm:w-auto text-center"
-          >
-            <span>Explore all programs</span>
-            <ArrowRightIcon className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="tel:+919646362327"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold inline-flex items-center gap-2"
+            >
+              <PhoneCall size={16} weight="bold" className="text-brand-accent" />
+              <span>Prefer to talk? +91 9646362327</span>
+            </a>
+            <a
+              href="https://wa.me/919646362327"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F7B57] hover:bg-[#0d694a] text-white text-xs font-bold inline-flex items-center gap-2"
+            >
+              <WhatsappLogo size={16} weight="fill" />
+              <span>WhatsApp admissions</span>
+            </a>
+            <Link
+              href="/courses"
+              className="text-xs font-bold text-brand-accent hover:underline inline-flex items-center gap-1 min-h-[44px]"
+            >
+              <span>Browse all 47 programs</span>
+              <ArrowRight size={13} weight="bold" />
+            </Link>
+          </div>
         </div>
 
-        <p className="caption-3 text-[#CAD2E8] pt-3">
-          Daily slots open at 11:00, 15:00, 18:00, and 20:00 IST. Confirmation sent immediately via WhatsApp.
-        </p>
+        <div className="lg:col-span-6">
+          <ProgramEnquiryForm
+            source="syllabus-plan"
+            heading="Get the full syllabus and fee plan"
+            subheading="Select any of our 47 short courses, MIU Advanced Diplomas, or B.Voc degrees to request the syllabus and counselling call directly via WhatsApp."
+          />
+        </div>
       </div>
     </section>
   );

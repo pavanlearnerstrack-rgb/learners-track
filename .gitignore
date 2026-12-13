@@ -30,6 +30,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local audit artifacts
+/docs/audit/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

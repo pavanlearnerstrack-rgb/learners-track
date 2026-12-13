@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { programs } from "@/lib/programs";
 import { getCourseDetailBySlug } from "@/content/programs";
+import { safeJsonLd } from "@/lib/safeJsonLd";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CourseDetailView from "@/components/course/CourseDetailView";
@@ -120,11 +121,11 @@ export default async function CourseDetailPage({ params }: Props) {
     <main className="min-h-screen bg-surface-subtle text-text-on-light flex flex-col justify-between">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(courseStructuredData) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqStructuredData) }}
       />
 
       <Navbar />

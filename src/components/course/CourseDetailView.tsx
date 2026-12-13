@@ -1,19 +1,19 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  CheckCircle,
+  ArrowRight,
+  Clock,
+  GraduationCap,
+  Briefcase,
+} from "@phosphor-icons/react";
 import { Program } from "@/lib/programs";
 import { CourseDetailContent } from "@/content/programs/types";
-import {
-  CheckCircleIcon,
-  ArrowRightIcon,
-  StarIcon,
-  GraduationCapIcon,
-  ClockIcon,
-  BriefcaseIcon,
-  CloseIcon,
-} from "@/components/Icons";
+import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import MobileStickyBar from "@/components/MobileStickyBar";
 
 interface CourseDetailViewProps {
   program: Program;
@@ -34,8 +34,6 @@ export default function CourseDetailView({
   const [mobileOpenModule, setMobileOpenModule] = useState<number | null>(0);
   // Short FAQ accordion open index
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  // Syllabus download modal state
-  const [syllabusModalOpen, setSyllabusModalOpen] = useState(false);
 
   const moduleListRef = useRef<HTMLDivElement>(null);
 
@@ -66,17 +64,17 @@ export default function CourseDetailView({
   };
 
   return (
-    <div className="relative bg-white text-[#0A1540]">
+    <div className="relative bg-white text-[#0A1540] pb-20 md:pb-0">
       {/* 1. Hero Section on Deep Navy */}
       <section
         aria-label={`${program.name} program overview`}
-        className="bg-brand-navy text-white pt-24 pb-16 px-4 sm:px-6 border-b border-brand-primary/40"
+        className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-brand-primary/40"
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Heading and Key Specs */}
           <div className="lg:col-span-7 space-y-5">
             {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="caption-3 text-neutral-300 flex items-center gap-2">
+            <nav aria-label="Breadcrumb" className="caption-3 text-neutral-300 flex flex-wrap items-center gap-2">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
               <Link href="/courses" className="hover:text-white transition-colors">Programs</Link>
@@ -98,26 +96,26 @@ export default function CourseDetailView({
               </span>
             </div>
 
-            <h1 className="heading-1 hero-text-gradient font-black">
+            <h1 className="heading-1 hero-text-gradient font-bold">
               {program.name}
             </h1>
 
-            <p className="body-2 text-neutral-200 max-w-xl leading-relaxed">
+            <p className="body-2 text-neutral-200 max-w-xl leading-relaxed prose-justify">
               {detail.oneSentenceOutcome || program.description}
             </p>
 
             {/* Quick Metrics Bar */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1 text-xs text-neutral-300">
               <div className="flex items-center gap-1.5">
-                <ClockIcon className="w-4 h-4 text-brand-accent" />
+                <Clock className="w-4 h-4 text-brand-accent" weight="bold" />
                 <span>{program.duration} ({program.liveHours})</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <GraduationCapIcon className="w-4 h-4 text-brand-accent" />
+                <GraduationCap className="w-4 h-4 text-brand-accent" weight="bold" />
                 <span>3 verified certificates</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <BriefcaseIcon className="w-4 h-4 text-brand-accent" />
+                <Briefcase className="w-4 h-4 text-brand-accent" weight="bold" />
                 <span>100% placement support</span>
               </div>
             </div>
@@ -126,22 +124,22 @@ export default function CourseDetailView({
             <div className="pt-3 flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <Link
                 href={`/book-demo?course=${encodeURIComponent(program.slug)}`}
-                className="btn-sun px-6 py-3.5 rounded-xl font-bold text-sm tracking-tight flex items-center gap-2"
+                className="btn-sun px-6 py-3.5 rounded-xl font-bold text-sm tracking-tight flex items-center gap-2 min-h-[44px]"
               >
                 <span>Book a free demo class</span>
-                <ArrowRightIcon className="w-4 h-4 text-brand-navy" />
+                <ArrowRight className="w-4 h-4 text-brand-navy" weight="bold" />
               </Link>
 
               <a
                 href="#curriculum"
-                className="caption-2 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors py-2"
+                className="caption-2 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors py-2 min-h-[44px] inline-flex items-center"
               >
                 Inspect curriculum
               </a>
 
-              <div className="sm:ml-auto pt-2 sm:pt-0 font-mono text-xs text-neutral-300">
+              <div className="sm:ml-auto pt-2 sm:pt-0 font-mono text-xs text-neutral-300 tabular-nums">
                 <span>Smart: <strong className="text-white">{program.smartFee}</strong></span>
-                <span className="mx-2 text-neutral-500">•</span>
+                <span className="mx-2 text-neutral-500">·</span>
                 <span>Advance: <strong className="text-brand-accent">{program.advanceFee}</strong></span>
               </div>
             </div>
@@ -191,8 +189,8 @@ export default function CourseDetailView({
             <ul className="space-y-3">
               {(detail.whoIsThisFor || []).map((target, idx) => (
                 <li key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-surface-subtle border border-line">
-                  <CheckCircleIcon className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="body-4 text-neutral-700">{target}</span>
+                  <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" weight="bold" />
+                  <span className="body-4 text-neutral-700 prose-justify">{target}</span>
                 </li>
               ))}
             </ul>
@@ -260,19 +258,14 @@ export default function CourseDetailView({
               </p>
             </div>
 
-            {/* Small Download Syllabus Text Link */}
-            <button
-              type="button"
-              onClick={() => setSyllabusModalOpen(true)}
-              className="caption-2 font-bold text-brand-primary hover:text-brand-navy underline underline-offset-4 decoration-brand-primary/40 hover:decoration-brand-navy self-start sm:self-auto transition-colors flex items-center gap-1.5 py-1"
+            {/* Request syllabus text link */}
+            <a
+              href="#enquiry-form"
+              className="caption-2 font-bold text-brand-primary hover:text-brand-navy underline underline-offset-4 decoration-brand-primary/40 hover:decoration-brand-navy self-start sm:self-auto transition-colors flex items-center gap-1.5 py-2 min-h-[44px]"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Download syllabus (PDF)</span>
-            </button>
+              <span>Request syllabus & schedule</span>
+              <ArrowRight className="w-4 h-4" weight="bold" />
+            </a>
           </div>
 
           {/* Desktop Two-Part Curriculum Card (Hidden on mobile <768px) */}
@@ -401,7 +394,7 @@ export default function CourseDetailView({
                   className="font-bold text-brand-primary hover:underline flex items-center gap-1"
                 >
                   <span>Attend live module preview</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                 </Link>
               </div>
             </div>
@@ -579,29 +572,29 @@ export default function CourseDetailView({
               <span className="caption-4 uppercase font-bold text-neutral-500 block mb-1">Format 01</span>
               <h3 className="title-2 font-bold text-brand-navy mb-2">Smart Learning</h3>
               <div className="mb-5">
-                <span className="text-3xl font-bold font-mono text-brand-navy">{program.smartFee}</span>
-                <span className="caption-4 text-emerald-700 font-semibold block mt-0.5">Flexible EMI available</span>
+                <span className="text-3xl font-bold font-mono tabular-nums text-brand-navy">{program.smartFee}</span>
+                <span className="caption-4 text-emerald-700 font-semibold block mt-0.5">EMI available</span>
               </div>
 
               <ul className="space-y-2.5 text-xs text-neutral-700 mb-8">
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Live mentor led cohort sessions</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>1 year LMS revision video access</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Capstone project code reviews</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>3 industry verified certificates</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Mock technical interviews & ATS resume tuning</span>
                 </li>
               </ul>
@@ -625,29 +618,29 @@ export default function CourseDetailView({
               <span className="caption-4 uppercase font-bold text-brand-primary block mb-1">Format 02</span>
               <h3 className="title-2 font-bold text-brand-navy mb-2">Advance Learning</h3>
               <div className="mb-5">
-                <span className="text-3xl font-bold font-mono text-brand-primary">{program.advanceFee}</span>
-                <span className="caption-4 text-emerald-700 font-semibold block mt-0.5">EMI available · 3 Guaranteed Interviews</span>
+                <span className="text-3xl font-bold font-mono tabular-nums text-brand-primary">{program.advanceFee}</span>
+                <span className="caption-4 text-emerald-700 font-semibold block mt-0.5">EMI available</span>
               </div>
 
               <ul className="space-y-2.5 text-xs text-neutral-700 mb-8">
                 <li className="flex items-center gap-2 font-semibold text-brand-navy">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Everything in Smart Learning included</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Live interactive doubt rooms & class notes</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Recorded session archive download</span>
                 </li>
                 <li className="flex items-center gap-2 text-brand-navy font-bold">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>100% placement support with 3 guaranteed interviews</span>
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
+                  <span>100% placement support with dedicated mock interviews</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" weight="bold" />
                   <span>Lifetime alumni network and master classes</span>
                 </li>
               </ul>
@@ -721,7 +714,7 @@ export default function CourseDetailView({
               className="caption-2 font-bold text-brand-primary hover:underline flex items-center gap-1"
             >
               <span>View full catalog</span>
-              <ArrowRightIcon className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" weight="bold" />
             </Link>
           </div>
 
@@ -748,7 +741,7 @@ export default function CourseDetailView({
                 <div className="pt-3 border-t border-line/60 flex items-center justify-between">
                   <div>
                     <span className="caption-5 text-neutral-400 block">From</span>
-                    <span className="font-mono text-sm font-bold text-brand-navy">{rel.smartFee}</span>
+                    <span className="font-mono tabular-nums text-sm font-bold text-brand-navy">{rel.smartFee}</span>
                   </div>
                   <Link
                     href={`/courses/${rel.slug}`}
@@ -763,70 +756,29 @@ export default function CourseDetailView({
         </section>
       )}
 
-      {/* 9. Syllabus Download Modal (Triggered by download link) */}
-      {syllabusModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-navy/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-line">
-            <button
-              onClick={() => setSyllabusModalOpen(false)}
-              className="absolute top-4 right-4 p-1.5 text-neutral-400 hover:text-brand-navy rounded-full hover:bg-surface-subtle"
-              aria-label="Close modal"
-            >
-              <CloseIcon className="w-5 h-5" />
-            </button>
-
-            <span className="caption-3 uppercase font-bold text-brand-primary tracking-wider block mb-2">
-              Brochure & Curriculum
-            </span>
-            <h3 className="title-2 font-bold text-brand-navy mb-2">
-              Download {program.name} Syllabus
-            </h3>
-            <p className="caption-2 text-neutral-600 mb-6 leading-relaxed">
-              Enter your WhatsApp number to receive the comprehensive module breakdown and lab schedule immediately.
-            </p>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                alert(`Syllabus for ${program.name} has been dispatched.`);
-                setSyllabusModalOpen(false);
-              }}
-              className="space-y-4"
-            >
-              <div>
-                <label className="caption-4 font-bold text-brand-navy block mb-1">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Your full name"
-                  className="w-full bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-xs text-brand-navy focus:outline-none focus:border-brand-primary"
-                />
-              </div>
-
-              <div>
-                <label className="caption-4 font-bold text-brand-navy block mb-1">
-                  WhatsApp Number
-                </label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="10 digit mobile number"
-                  className="w-full bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-xs font-mono text-brand-navy focus:outline-none focus:border-brand-primary"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full button-md btn-sun font-bold"
-              >
-                Send Syllabus PDF Now
-              </button>
-            </form>
-          </div>
+      {/* 9. Syllabus & Free Demo Enquiry Form (WhatsApp Interim) */}
+      <section
+        id="enquiry-form"
+        aria-label={`Request syllabus and book demo for ${program.name}`}
+        className="py-16 px-4 sm:px-6 bg-brand-tint border-t border-line"
+      >
+        <div className="max-w-3xl mx-auto">
+          <ProgramEnquiryForm
+            defaultProgramSlug={program.slug}
+            source="course-enquiry"
+            heading={`Get syllabus & book a free demo for ${program.name}`}
+            subheading="Pick your details below and open WhatsApp directly with our academic admissions team for the full PDF syllabus, fee breakdown, and demo slot confirmation."
+          />
         </div>
-      )}
+      </section>
+
+      {/* Mobile Sticky Bottom Action Bar */}
+      <MobileStickyBar
+        title={program.name}
+        priceLabel={`Smart ${program.smartFee} · Advance ${program.advanceFee}`}
+        ctaLabel="Book free demo"
+        ctaHref={`/book-demo?course=${encodeURIComponent(program.slug)}`}
+      />
     </div>
   );
 }

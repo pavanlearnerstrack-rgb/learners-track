@@ -2,165 +2,163 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { BookOpen, ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { SparkleIcon, ArrowRightIcon, CheckCircleIcon } from "@/components/Icons";
 
-const commonQuestions = [
-  "Which course suits a college engineering graduate?",
-  "Can a non technical graduate learn Data Science?",
-  "What projects will I build in Full Stack Web Development?",
-  "How does the MIU B.Voc degree compare with regular university degrees?",
+const guidedTopics = [
+  {
+    q: "Which course suits a college engineering graduate?",
+    track: "Development & AI · Short Program or Diploma",
+    course: "Full Stack Web Development (6 months) or MERN Stack Development (9 months)",
+    href: "/courses/full-stack-web-development",
+    details:
+      "Building full stack engineering proficiency covers React user interfaces, Node.js APIs, and relational/NoSQL databases before adding cloud deployment workflows.",
+    outcomes: [
+      "Complete full stack application portfolio",
+      "Git branch management and code reviews",
+      "Mock technical interviews and ATS resume review",
+    ],
+  },
+  {
+    q: "Can a non technical graduate learn Data Science or Analytics?",
+    track: "Data & AI",
+    course: "Data Science (4 months) or Power BI (4 months)",
+    href: "/courses/data-science",
+    details:
+      "Yes. Both short programs start from foundational Python, SQL queries, and visual dashboards in Tableau or Power BI without assuming prior coding experience.",
+    outcomes: [
+      "Python exploratory data analysis",
+      "SQL reporting and interactive Power BI / Tableau dashboards",
+      "Capstone portfolio project with mentor review",
+    ],
+  },
+  {
+    q: "What should a 12th pass student choose for a full university degree?",
+    track: "UGC Recognised B.Voc Degree (MIU)",
+    course: "B.Voc in Software Development, Data Analytics, or Health Sciences (3 years)",
+    href: "/miu",
+    details:
+      "Our 3 year Bachelor of Vocation programs with Manipur International University follow a 60% skills and 40% general education split aligned to NSQF levels 4 to 7 with yearly Diploma and Advanced Diploma exits.",
+    outcomes: [
+      "UGC Act 1956 recognised undergraduate degree",
+      "Multiple exit points after Year 1 and Year 2",
+      "Available across 12 specialisations",
+    ],
+  },
+  {
+    q: "What is best for working professionals upskilling part time?",
+    track: "Short Technical Programs",
+    course: "Generative AI, AWS, or Cyber Security and Ethical Hacking (3 to 4 months)",
+    href: "/courses/generative-ai",
+    details:
+      "Focused 3 to 4 month short cohorts deliver 40+ to 45+ live instructor hours backed by 1 year LMS access so you can revise recorded classes around your work schedule.",
+    outcomes: [
+      "Compact 3 to 4 month learning timeline",
+      "Hands on labs in AWS, Generative AI, or Security",
+      "Flexible Smart or Advance format with EMI available",
+    ],
+  },
 ];
 
-const advisorGuidance: Record<
-  string,
-  { track: string; course: string; duration: string; details: string; outcomes: string[] }
-> = {
-  "Which course suits a college engineering graduate?": {
-    track: "Development & AI",
-    course: "Full Stack Web Development or Generative AI",
-    duration: "4 to 6 months",
-    details:
-      "For engineering graduates, establishing full stack proficiency provides comprehensive foundation for software engineering roles. In parallel, mastering foundational models and prompt engineering helps you build production grade applications.",
-    outcomes: ["Full stack application portfolio", "Git version control mastery", "Mock interview readiness"],
-  },
-  "Can a non technical graduate learn Data Science?": {
-    track: "Data & AI",
-    course: "Data Science with Python & Tableau",
-    duration: "4 months",
-    details:
-      "Yes. Our curriculum begins with foundational Python scripting, data structures, and visual exploratory analysis using Tableau before progressing to machine learning algorithms and real world data analysis.",
-    outcomes: ["Python data analysis", "Tableau visual dashboards", "Statistical modeling projects"],
-  },
-  "What projects will I build in Full Stack Web Development?": {
-    track: "Development",
-    course: "Full Stack Web Development",
-    duration: "6 months",
-    details:
-      "You will build complete end to end software applications: dynamic responsive front ends in React, scalable REST APIs using Node.js and Express, and persistent database architectures with MongoDB.",
-    outcomes: ["Responsive web applications", "RESTful API development", "Database modeling and security"],
-  },
-  "How does the MIU B.Voc degree compare with regular university degrees?": {
-    track: "Vocational University Degree",
-    course: "B.Voc in Software or Data Analytics",
-    duration: "3 years (6 semesters)",
-    details:
-      "The B.Voc degree allocates 60% of total credits directly to practical lab work, code sprints, and corporate internships. It is UGC recognised and allows multiple exit options with formal university credentials.",
-    outcomes: ["UGC recognized degree", "Yearly exit diploma options", "National Skill Qualification Framework alignment"],
-  },
-};
-
 export default function CareerAdvisorPage() {
-  const [query, setQuery] = useState("");
-  const [selectedResponse, setSelectedResponse] = useState(advisorGuidance[commonQuestions[0]]);
-
-  const handleSelectQuestion = (q: string) => {
-    setQuery(q);
-    if (advisorGuidance[q]) {
-      setSelectedResponse(advisorGuidance[q]);
-    }
-  };
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const current = guidedTopics[selectedIdx];
 
   return (
-    <main className="min-h-screen bg-surface-subtle text-text-on-light flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
       <Navbar />
 
-      <header className="bg-brand-navy text-white pt-32 pb-16 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <nav aria-label="Breadcrumb" className="caption-2 text-neutral-300 mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+      <header className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
+        <div className="max-w-5xl mx-auto space-y-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#CAD2E8] flex items-center gap-2">
+            <Link href="/" className="hover:text-white">Home</Link>
             <span>/</span>
-            <span className="text-brand-accent">Career advisor</span>
+            <span className="text-brand-accent font-semibold">Guided pathway FAQ</span>
           </nav>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 mb-4 text-brand-accent text-xs font-semibold">
-            <SparkleIcon className="w-3.5 h-3.5" />
-            <span>Interactive career recommendation</span>
+
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-accent text-xs font-bold">
+            <BookOpen size={15} weight="bold" />
+            <span>Guided FAQ &amp; Program Finder</span>
           </div>
-          <h1 className="heading-1 max-w-3xl">
-            Find the right learning pathway for your background
+
+          <h1 className="heading-1 hero-text-gradient font-bold max-w-3xl">
+            Guided career pathway FAQ
           </h1>
-          <p className="body-1 text-neutral-300 mt-4 max-w-2xl">
-            Choose your current background or target field to review recommended tracks, prerequisites, and live project deliverables.
+
+          <p className="body-2 text-[#E6EAF5] max-w-2xl prose-justify">
+            Select a learner background below to compare verified Learners Track short programs, MIU Advanced Diplomas, and UGC recognised B.Voc degrees. For bespoke counselling, connect directly with our academic advisors.
           </p>
         </div>
       </header>
 
-      <section className="py-16 px-4 sm:px-6 max-w-5xl mx-auto w-full flex-1">
-        <div className="mb-8">
-          <h2 className="caption-2 uppercase text-neutral-500 font-semibold tracking-wider mb-4">
-            Select a common career transition question
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {commonQuestions.map((q) => (
-              <button
-                key={q}
-                onClick={() => handleSelectQuestion(q)}
-                className={`p-4 rounded-xl text-left border text-sm font-medium transition-all ${
-                  query === q || (!query && q === commonQuestions[0])
-                    ? "bg-brand-navy text-white border-brand-navy shadow-sm"
-                    : "bg-surface-light text-neutral-700 border-line hover:border-brand-primary/40 hover:bg-white"
-                }`}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto w-full flex-1 space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Question List */}
+          <div className="lg:col-span-5 space-y-2.5" role="tablist" aria-label="Guided career questions">
+            {guidedTopics.map((item, idx) => {
+              const active = idx === selectedIdx;
+              return (
+                <button
+                  key={item.q}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedIdx(idx)}
+                  className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-bold transition-colors min-h-[56px] ${
+                    active
+                      ? "bg-brand-navy text-white border-brand-navy shadow-sm"
+                      : "bg-white text-brand-navy border-line hover:border-brand-primary/50"
+                  }`}
+                >
+                  {item.q}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Detail Recommendation Panel */}
+          <div
+            role="tabpanel"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white border border-line shadow-xs space-y-5"
+          >
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-primary block mb-1">
+                {current.track}
+              </span>
+              <h2 className="title-2 font-bold text-brand-navy">{current.course}</h2>
+            </div>
+
+            <p className="body-3 text-slate leading-relaxed prose-justify">
+              {current.details}
+            </p>
+
+            <ul className="space-y-2.5 pt-2 border-t border-line">
+              {current.outcomes.map((o) => (
+                <li key={o} className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-navy">
+                  <CheckCircle size={17} weight="fill" className="text-[#0F7B57] shrink-0 mt-0.5" />
+                  <span>{o}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-4 border-t border-line flex flex-wrap gap-3">
+              <Link
+                href={current.href}
+                className="btn-navy min-h-[44px] px-5 py-2.5 text-xs font-bold inline-flex items-center gap-2"
               >
-                {q}
-              </button>
-            ))}
+                <span>Inspect program details</span>
+                <ArrowRight size={14} weight="bold" className="text-brand-accent" />
+              </Link>
+              <Link
+                href="/book-demo"
+                className="btn-sun min-h-[44px] px-5 py-2.5 text-xs font-bold inline-flex items-center gap-2"
+              >
+                <span>Speak with a human counsellor</span>
+              </Link>
+            </div>
           </div>
         </div>
-
-        {selectedResponse && (
-          <div className="rounded-2xl bg-surface-light border border-line p-8 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-line">
-              <div>
-                <span className="caption-3 font-semibold uppercase tracking-wider text-brand-primary">
-                  Recommended track: {selectedResponse.track}
-                </span>
-                <h3 className="heading-2 text-brand-navy mt-1">
-                  {selectedResponse.course}
-                </h3>
-              </div>
-              <span className="px-3.5 py-1.5 rounded-full bg-brand-tint border border-brand-navy/10 text-brand-navy font-semibold text-xs">
-                Duration: {selectedResponse.duration}
-              </span>
-            </div>
-
-            <div className="py-6">
-              <h4 className="caption-2 uppercase text-neutral-500 font-semibold tracking-wider mb-2">
-                Curriculum analysis and career alignment
-              </h4>
-              <p className="body-2 text-neutral-700 leading-relaxed">
-                {selectedResponse.details}
-              </p>
-            </div>
-
-            <div className="pt-6 border-t border-line">
-              <h4 className="caption-2 uppercase text-neutral-500 font-semibold tracking-wider mb-3">
-                Key competencies and practical milestones
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-                {selectedResponse.outcomes.map((out) => (
-                  <div key={out} className="flex items-center gap-2 p-3 rounded-xl bg-surface-subtle border border-line text-sm text-neutral-800">
-                    <CheckCircleIcon className="w-4 h-4 text-brand-primary flex-shrink-0" />
-                    <span className="font-medium">{out}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-brand-tint p-6 rounded-xl border border-brand-navy/10">
-                <div>
-                  <h4 className="body-2 font-bold text-brand-navy">Want personalized one on one counseling?</h4>
-                  <p className="caption-2 text-neutral-600 mt-0.5">
-                    Schedule a free consultation with our senior academic counselors in Banjara Hills or online.
-                  </p>
-                </div>
-                <Link href="/book-demo" className="btn-sun text-sm flex items-center gap-2 whitespace-nowrap">
-                  <span>Book a free demo class</span>
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       <Footer />

@@ -4,21 +4,25 @@ import Footer from "@/components/Footer";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-[#000000] text-neutral-100 flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
       <Navbar />
-      <div className="max-w-md mx-auto py-28 px-4 text-center">
-        <span className="text-6xl font-bold font-mono text-brand-cyan block mb-4">404</span>
-        <h1 className="heading-3 text-white mb-3">Page not found</h1>
-        <p className="body-4 text-neutral-400 mb-8">
-          The requested curriculum path or resource is unavailable or has been relocated.
+      <section className="max-w-lg mx-auto py-24 px-4 text-center space-y-5">
+        <span className="text-6xl font-bold font-mono text-brand-primary block tabular-nums">
+          404
+        </span>
+        <h1 className="heading-2 text-brand-navy">Page not found</h1>
+        <p className="body-3 text-slate">
+          The requested program or resource has moved or is unavailable. Browse all 47 programs or return to the home page.
         </p>
-        <Link
-          href="/"
-          className="button-md bg-brand-accent hover:bg-brand-accentHover text-white rounded-xl shadow-lg font-medium inline-block"
-        >
-          Return to home page
-        </Link>
-      </div>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Link href="/" className="btn-navy min-h-[44px] px-5 py-3 text-xs font-bold inline-flex items-center">
+            Return to home page
+          </Link>
+          <Link href="/courses" className="btn-sun min-h-[44px] px-5 py-3 text-xs font-bold inline-flex items-center">
+            Browse all 47 programs
+          </Link>
+        </div>
+      </section>
       <Footer />
     </main>
   );

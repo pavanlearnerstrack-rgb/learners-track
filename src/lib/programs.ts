@@ -1,8 +1,71 @@
+import { advancedDiplomas } from "@/data/diplomas";
+import { miuSpecialisations } from "@/data/miu";
+
+export type ProgramKind = "short" | "diploma" | "bvoc";
+export type ProgramTrack =
+  | "Development"
+  | "Data & AI"
+  | "Engineering"
+  | "Security"
+  | "Business"
+  | "Science"
+  | "Healthcare";
+
 export interface Program {
   id: string;
   name: string;
   slug: string;
+  kind: ProgramKind;
+  href: string;
   track: "Development" | "Data & AI" | "Engineering" | "Security" | "Business" | "Science";
+  domainLabel?: string;
+  duration: string;
+  liveHours: string;
+  smartFee: string;
+  smartFeeNumber: number;
+  advanceFee: string;
+  advanceFeeNumber: number;
+  feeLabel: string;
+  feeNumber: number;
+  popular?: boolean;
+  tools: string[];
+  toolsSummary: string;
+  description: string;
+  projectsCount: number;
+  image: string;
+  levelLabel: "Certificate" | "Advanced Diploma" | "UGC B.Voc Degree";
+}
+
+export const shortCourseImages: Record<string, string> = {
+  "full-stack-web-development": "/img/courses/fullstackdev-course.webp",
+  "back-end-web-development": "/img/courses/backenddev.webp",
+  "front-end-web-development": "/img/courses/frontenddev.webp",
+  "java-programming": "/img/courses/javaprogramming.webp",
+  python: "/img/courses/python.webp",
+  "data-science": "/img/courses/datascience.webp",
+  "generative-ai": "/img/courses/generativeai.webp",
+  "deep-learning": "/img/courses/deeplearning.webp",
+  "machine-learning-and-ai": "/img/courses/machinelearning.webp",
+  "power-bi": "/img/courses/powerbi.webp",
+  iot: "/img/courses/iot.webp",
+  autocad: "/img/courses/autocad.webp",
+  aws: "/img/courses/aws.webp",
+  "embedded-systems": "/img/courses/embeddedsystems.webp",
+  robotics: "/img/courses/robotics.webp",
+  vlsi: "/img/courses/vlsi.webp",
+  "cyber-security-and-ethical-hacking": "/img/courses/cybersecurity.webp",
+  "digital-marketing": "/img/courses/digitalmarketing.webp",
+  finance: "/img/courses/financialmanagement.webp",
+  "human-resource": "/img/courses/humanresource.webp",
+  "genetic-engineering": "/img/courses/geneticengineering.webp",
+  "nano-technology": "/img/courses/nanotechnology.webp",
+};
+
+interface ShortRaw {
+  id: string;
+  name: string;
+  slug: string;
+  track: Program["track"];
   duration: string;
   liveHours: string;
   smartFee: string;
@@ -16,7 +79,7 @@ export interface Program {
   projectsCount: number;
 }
 
-export const programs: Program[] = [
+const shortRawList: ShortRaw[] = [
   // 1. Development
   {
     id: "fswd",
@@ -132,7 +195,7 @@ export const programs: Program[] = [
     popular: true,
     tools: ["ChatGPT", "Stable Diffusion", "Hugging Face", "Prompt engineering"],
     toolsSummary: "ChatGPT, Stable Diffusion, Hugging Face, Prompt engineering",
-    description: "Foundation model fine tuning, prompt engineering protocols, diffusion synthesis, and autonomous generative agent pipelines.",
+    description: "Large language model engineering, prompt design, diffusion image generation pipelines, and autonomous RAG agents.",
     projectsCount: 4,
   },
   {
@@ -146,9 +209,9 @@ export const programs: Program[] = [
     smartFeeNumber: 6999,
     advanceFee: "₹8,999",
     advanceFeeNumber: 8999,
-    tools: ["Python", "TensorFlow", "CNNs", "RNNs", "Transfer Learning"],
+    tools: ["Python", "TensorFlow", "CNNs", "RNNs", "Keras"],
     toolsSummary: "Python, TensorFlow, CNNs, RNNs +1 more",
-    description: "Artificial neural network architectures, computer vision object detection, natural language processing, and deep model optimization.",
+    description: "Artificial neural networks, convolutional image recognition, recurrent sequence modeling, and optimization techniques.",
     projectsCount: 3,
   },
   {
@@ -162,9 +225,9 @@ export const programs: Program[] = [
     smartFeeNumber: 5999,
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
-    tools: ["Machine learning", "Deep learning", "NLP", "Computer vision", "Reinforcement learning"],
+    tools: ["Machine learning", "Deep learning", "NLP", "Computer vision", "TensorFlow"],
     toolsSummary: "Machine learning, Deep learning, NLP, Computer vision +1 more",
-    description: "Supervised and unsupervised learning, classification models, regression algorithms, and real world model evaluation.",
+    description: "Supervised and unsupervised algorithms, natural language classification, ensemble tuning, and cloud deployment.",
     projectsCount: 3,
   },
   {
@@ -180,7 +243,7 @@ export const programs: Program[] = [
     advanceFeeNumber: 8999,
     tools: ["Power BI", "DAX", "Data modelling", "Report automation"],
     toolsSummary: "Power BI, DAX, Data modelling, Report automation",
-    description: "Business intelligence modeling, automated ETL flows, complex DAX expressions, and interactive executive reporting suites.",
+    description: "Business intelligence analytics, star schema modeling, DAX measures, and automated executive reporting.",
     projectsCount: 3,
   },
 
@@ -197,10 +260,10 @@ export const programs: Program[] = [
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
     popular: true,
-    tools: ["Arduino", "Raspberry Pi", "MQTT", "AWS IoT", "Azure IoT Hub"],
+    tools: ["Arduino", "Raspberry Pi", "MQTT", "AWS IoT", "Sensors"],
     toolsSummary: "Arduino, Raspberry Pi, MQTT, AWS IoT +1 more",
-    description: "Microcontroller telemetry, hardware sensor integration, wireless communication protocols, and cloud IoT dashboard platforms.",
-    projectsCount: 3,
+    description: "Connected edge devices, sensor interfacing, low power telemetry protocols, and cloud IoT broker pipelines.",
+    projectsCount: 4,
   },
   {
     id: "autocad",
@@ -213,9 +276,9 @@ export const programs: Program[] = [
     smartFeeNumber: 5999,
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
-    tools: ["AutoCAD", "Civil 3D", "Revit", "Fusion 360", "Navisworks"],
+    tools: ["AutoCAD", "Civil 3D", "Revit", "Fusion 360", "SolidWorks"],
     toolsSummary: "AutoCAD, Civil 3D, Revit, Fusion 360 +1 more",
-    description: "Computer aided drafting, 2D technical drawings, 3D parametric spatial modeling, and structural detailing specifications.",
+    description: "Precision 2D CAD drafting, 3D parametric structural geometry, architectural schematics, and manufacturing blueprints.",
     projectsCount: 3,
   },
   {
@@ -229,9 +292,9 @@ export const programs: Program[] = [
     smartFeeNumber: 5999,
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
-    tools: ["EC2", "S3", "Lambda", "RDS", "Kubernetes"],
-    toolsSummary: "EC2, S3, Lambda, RDS +1 more",
-    description: "Amazon Web Services cloud architecture, virtual private cloud networks, serverless computation, and distributed deployment.",
+    tools: ["AWS EC2", "S3", "Lambda", "RDS", "VPC"],
+    toolsSummary: "AWS EC2, S3, Lambda, RDS +1 more",
+    description: "Cloud architecture, scalable compute networking, serverless functions, database replication, and IAM security controls.",
     projectsCount: 3,
   },
   {
@@ -245,9 +308,9 @@ export const programs: Program[] = [
     smartFeeNumber: 5999,
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
-    tools: ["Keil MDK", "IAR Embedded Workbench", "STM32CubeIDE", "Arduino", "Raspberry Pi", "Proteus"],
-    toolsSummary: "Keil MDK, IAR Embedded Workbench, STM32CubeIDE, Arduino +2 more",
-    description: "Microcontroller firmware design, real time embedded systems, hardware peripheral drivers, and low level bus protocols.",
+    tools: ["Microcontrollers", "Embedded C", "RTOS", "PCB design", "IoT interfacing"],
+    toolsSummary: "Microcontrollers, Embedded C, RTOS, PCB design +1 more",
+    description: "Firmware coding, real time operating systems, microcontroller peripheral buses (SPI, I2C, UART), and PCB testing.",
     projectsCount: 3,
   },
   {
@@ -261,9 +324,9 @@ export const programs: Program[] = [
     smartFeeNumber: 5999,
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
-    tools: ["ROS", "Gazebo", "OpenCV", "Webots", "MATLAB", "Simulink"],
-    toolsSummary: "ROS, Gazebo, OpenCV, Webots +2 more",
-    description: "Autonomous kinematic control, robot operating system nodes, simulation environments, and vision guided actuation.",
+    tools: ["Robot design", "Arduino", "Python", "ROS", "AI automation"],
+    toolsSummary: "Robot design, Arduino, Python, ROS +1 more",
+    description: "Autonomous kinematics, PID actuator control, mobile robot navigation using ROS, and computer vision sensing.",
     projectsCount: 3,
   },
   {
@@ -277,9 +340,9 @@ export const programs: Program[] = [
     smartFeeNumber: 5999,
     advanceFee: "₹7,999",
     advanceFeeNumber: 7999,
-    tools: ["Cadence Virtuoso", "Synopsys Design Compiler", "Mentor Graphics", "ModelSim", "Xilinx Vivado"],
-    toolsSummary: "Cadence Virtuoso, Synopsys Design Compiler, Mentor Graphics, ModelSim +1 more",
-    description: "Silicon microchip engineering, Verilog hardware description, register transfer level synthesis, and physical layout verification.",
+    tools: ["Verilog", "Cadence Virtuoso", "ModelSim", "Xilinx Vivado", "Synopsys"],
+    toolsSummary: "Verilog, Cadence Virtuoso, ModelSim, Xilinx Vivado +1 more",
+    description: "Digital IC RTL synthesis in Verilog, CMOS static timing analysis, FPGA prototyping, and physical layout verification.",
     projectsCount: 3,
   },
 
@@ -387,8 +450,117 @@ export const programs: Program[] = [
   },
 ];
 
+export const shortPrograms: Program[] = shortRawList.map((s) => ({
+  ...s,
+  kind: "short",
+  href: `/courses/${s.slug}`,
+  feeLabel: `From ${s.smartFee}`,
+  feeNumber: s.smartFeeNumber,
+  image: shortCourseImages[s.slug] || "/img/courses/fullstackdev-course.webp",
+  levelLabel: "Certificate",
+}));
+
+/** Backward compatible alias for the 22 short programs */
+export const programs: Program[] = shortPrograms;
+
+export const diplomaCatalog: Program[] = advancedDiplomas.map((d) => ({
+  id: `dip-${d.slug}`,
+  name: d.name,
+  slug: d.slug,
+  kind: "diploma",
+  href: `/advanced-diploma/${d.slug}`,
+  track: d.track,
+  domainLabel: "Advanced Diploma",
+  duration: d.duration,
+  liveHours: d.mode,
+  smartFee: d.fee,
+  smartFeeNumber: d.feeNumber || 0,
+  advanceFee: d.fee,
+  advanceFeeNumber: d.feeNumber || 0,
+  feeLabel: d.feeNumber ? `From ${d.fee}` : d.fee,
+  feeNumber: d.feeNumber || 0,
+  popular: ["advanced-diploma-data-analytics", "mern-stack-development", "master-generative-ai-machine-learning"].includes(d.slug),
+  tools: d.tools,
+  toolsSummary:
+    d.tools.length > 4
+      ? `${d.tools.slice(0, 4).join(", ")} +${d.tools.length - 4} more`
+      : d.tools.join(", "),
+  description: d.outcomes[0]
+    ? `${d.name} (${d.duration}) offered with Manipur International University. ${d.outcomes[0]}.`
+    : `${d.name} offered with Manipur International University.`,
+  projectsCount: 1,
+  image: d.image,
+  levelLabel: "Advanced Diploma",
+}));
+
+const mapMiuTrack = (cat: string, slug: string): Program["track"] => {
+  if (cat === "Health and allied sciences") return "Science";
+  if (cat === "Data, AI and robotics") {
+    return slug.includes("robotics") || slug.includes("iot") ? "Engineering" : "Data & AI";
+  }
+  return "Development";
+};
+
+const miuImages: Record<string, string> = {
+  "medical-imaging-technology": "/img/miu/campus.webp",
+  "critical-care-technology": "/img/miu/campus.webp",
+  "dialysis-technology": "/img/miu/campus.webp",
+  "pharmaceutical-chemistry": "/img/courses/geneticengineering.webp",
+  "it-ites-software-development": "/img/courses/javaprogramming.webp",
+  "web-technologies": "/img/courses/fullstackdev-course.webp",
+  "information-technology": "/img/courses/aws.webp",
+  "computer-sciences-ites": "/img/courses/backenddev.webp",
+  "data-analytics": "/img/courses/powerbi.webp",
+  "machine-learning-ai": "/img/courses/machinelearning.webp",
+  "robotics-artificial-intelligence": "/img/courses/robotics.webp",
+  "iot-programming-and-big-data": "/img/courses/iot.webp",
+};
+
+export const bvocCatalog: Program[] = miuSpecialisations.map((m) => ({
+  id: `bvoc-${m.slug}`,
+  name: m.name,
+  slug: m.slug,
+  kind: "bvoc",
+  href: `/miu/${m.slug}`,
+  track: mapMiuTrack(m.category, m.slug),
+  domainLabel: m.category,
+  duration: "3 Years (6 Semesters)",
+  liveHours: "60% Skills / 40% Edu",
+  smartFee: m.fee,
+  smartFeeNumber: 180000,
+  advanceFee: m.fee,
+  advanceFeeNumber: 180000,
+  feeLabel: `${m.fee} (3 years)`,
+  feeNumber: 180000,
+  popular: ["data-analytics", "machine-learning-ai", "medical-imaging-technology"].includes(m.slug),
+  tools: m.toolsAndEquipments,
+  toolsSummary:
+    m.toolsAndEquipments.length > 4
+      ? `${m.toolsAndEquipments.slice(0, 4).join(", ")} +${m.toolsAndEquipments.length - 4} more`
+      : m.toolsAndEquipments.join(", "),
+  description: m.summary,
+  projectsCount: 2,
+  image: miuImages[m.slug] || "/img/miu/campus.webp",
+  levelLabel: "UGC B.Voc Degree",
+}));
+
+/** Complete 47-program catalogue: 22 Short + 13 Advanced Diplomas + 12 B.Voc Degrees */
+export const allPrograms: Program[] = [
+  ...shortPrograms,
+  ...diplomaCatalog,
+  ...bvocCatalog,
+];
+
+export function getProgramsByKind(kind: ProgramKind): Program[] {
+  return allPrograms.filter((p) => p.kind === kind);
+}
+
+export function getProgramBySlug(slug: string, kind?: ProgramKind): Program | undefined {
+  return allPrograms.find((p) => p.slug === slug && (!kind || p.kind === kind));
+}
+
 export const trackBadgeColors: Record<string, { bg: string; text: string; border: string; bar: string }> = {
-  "Development": {
+  Development: {
     bg: "bg-[#283B8E]/10",
     text: "text-[#283B8E]",
     border: "border-[#283B8E]/25",
@@ -400,25 +572,25 @@ export const trackBadgeColors: Record<string, { bg: string; text: string; border
     border: "border-[#0A1540]/25",
     bar: "#0A1540",
   },
-  "Engineering": {
-    bg: "bg-[#FFD400]/15",
-    text: "text-[#9A5300]",
-    border: "border-[#FFD400]/40",
-    bar: "#FFD400",
+  Engineering: {
+    bg: "bg-[#FFDD00]/20",
+    text: "text-[#7A4500]",
+    border: "border-[#E6C700]",
+    bar: "#9A5300",
   },
-  "Security": {
+  Security: {
     bg: "bg-[#0F7B57]/10",
     text: "text-[#0F7B57]",
     border: "border-[#0F7B57]/25",
     bar: "#0F7B57",
   },
-  "Business": {
+  Business: {
     bg: "bg-[#1C2B72]/10",
     text: "text-[#1C2B72]",
     border: "border-[#1C2B72]/25",
     bar: "#1C2B72",
   },
-  "Science": {
+  Science: {
     bg: "bg-[#2C3557]/10",
     text: "text-[#2C3557]",
     border: "border-[#2C3557]/25",

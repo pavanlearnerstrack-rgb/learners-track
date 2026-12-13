@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  reactStrictMode: true,
   async redirects() {
     return [
       {
@@ -26,6 +29,21 @@ const nextConfig: NextConfig = {
       {
         source: "/refund",
         destination: "/refund-policy",
+        permanent: true,
+      },
+      {
+        source: "/miu/machine-learning-and-ai",
+        destination: "/miu/machine-learning-ai",
+        permanent: true,
+      },
+      {
+        source: "/miu/robotics-and-artificial-intelligence",
+        destination: "/miu/robotics-artificial-intelligence",
+        permanent: true,
+      },
+      {
+        source: "/miu/computer-sciences-and-ites",
+        destination: "/miu/computer-sciences-ites",
         permanent: true,
       },
     ];

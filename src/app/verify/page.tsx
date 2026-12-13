@@ -1,170 +1,133 @@
-"use client";
-
-import React, { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import Image from "next/image";
+import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+import { ShieldCheck, EnvelopeSimple, WhatsappLogo, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ShieldCheckIcon, CheckCircleIcon, ArrowRightIcon } from "@/components/Icons";
 
-function VerifyContent() {
-  const searchParams = useSearchParams();
-  const initialId = searchParams.get("id") || "";
-  const [certId, setCertId] = useState(initialId);
-  const [status, setStatus] = useState<"idle" | "verifying" | "found" | "not_found">(
-    initialId ? "found" : "idle"
-  );
+export const metadata: Metadata = {
+  title: "Credential Verification | Learners Track",
+  description:
+    "Certificate verification status and employer verification requests for Learners Track short courses and Manipur International University credentials.",
+};
 
-  useEffect(() => {
-    if (initialId) {
-      setStatus("found");
-    }
-  }, [initialId]);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!certId.trim()) return;
-    setStatus("verifying");
-    setTimeout(() => {
-      setStatus("found");
-    }, 400);
-  };
-
-  return (
-    <div className="max-w-4xl mx-auto py-16 px-4 sm:px-6">
-      <div className="text-center mb-10">
-        <div className="w-14 h-14 rounded-2xl bg-brand-navy/5 border border-brand-navy/10 flex items-center justify-center text-brand-primary mx-auto mb-4">
-          <ShieldCheckIcon className="w-7 h-7" />
-        </div>
-        <h1 className="heading-2 text-brand-navy">Official credential verification portal</h1>
-        <p className="body-2 text-neutral-600 mt-2 max-w-xl mx-auto">
-          Verify digital credentials, course completion awards, and degree transcripts issued by Learners Track in academic partnership with Manipur International University.
-        </p>
-      </div>
-
-      <form onSubmit={handleSearch} className="p-8 rounded-2xl bg-surface-light border border-line mb-10 shadow-sm">
-        <label htmlFor="cert-query" className="caption-2 uppercase text-neutral-600 font-semibold block mb-2">
-          Certificate number, student roll code or enrollment ID
-        </label>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <input
-            id="cert-query"
-            type="text"
-            placeholder="e.g. LT-2026-FSD-0419 or MIU-BVOC-DA-108"
-            value={certId}
-            onChange={(e) => setCertId(e.target.value)}
-            className="flex-1 px-4 py-3 rounded-xl bg-surface-subtle border border-line text-brand-navy placeholder:text-neutral-400 focus:outline-none focus:border-brand-primary focus:bg-white text-sm"
-          />
-          <button
-            type="submit"
-            className="btn-sun px-6 py-3 font-semibold text-sm whitespace-nowrap cursor-pointer"
-          >
-            {status === "verifying" ? "Searching records..." : "Verify credential"}
-          </button>
-        </div>
-        <p className="caption-3 text-neutral-500 mt-2">
-          Format: LT-YYYY-TRACK-ID or University Transcript Serial Number.
-        </p>
-      </form>
-
-      {status === "verifying" && (
-        <div className="p-12 text-center rounded-2xl bg-surface-light border border-line">
-          <div className="inline-block w-8 h-8 border-3 border-brand-primary border-t-transparent rounded-full animate-spin mb-4" />
-          <p className="body-3 text-neutral-600">Querying Learners Track verified registrar ledger...</p>
-        </div>
-      )}
-
-      {status === "found" && (
-        <div className="rounded-2xl bg-surface-light border border-emerald-200 p-8 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-line">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
-                <CheckCircleIcon className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="caption-3 font-bold uppercase tracking-wider text-emerald-700">
-                  Authentic credential verified
-                </span>
-                <h3 className="heading-3 text-brand-navy mt-0.5">Certificate of completion</h3>
-              </div>
-            </div>
-            <span className="caption-2 font-mono px-3 py-1.5 rounded-lg bg-surface-subtle border border-line text-neutral-700 self-start sm:self-auto">
-              ID: {certId || "LT-2026-FSD-0419"}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8">
-            <div className="space-y-4">
-              <div>
-                <span className="caption-3 text-neutral-500 uppercase">Candidate name</span>
-                <p className="body-2 font-semibold text-brand-navy">{"{{student_name}}"}</p>
-              </div>
-              <div>
-                <span className="caption-3 text-neutral-500 uppercase">Program title</span>
-                <p className="body-2 font-semibold text-brand-navy">Full Stack Web Development</p>
-              </div>
-              <div>
-                <span className="caption-3 text-neutral-500 uppercase">Academic curriculum</span>
-                <p className="body-2 text-neutral-700">HTML, CSS, JavaScript, React, Node.js, Express, MongoDB</p>
-              </div>
-              <div>
-                <span className="caption-3 text-neutral-500 uppercase">Issuing authority</span>
-                <p className="body-2 text-neutral-700">Learners Track Academic Board</p>
-              </div>
-            </div>
-
-            <div className="relative rounded-xl overflow-hidden border border-line bg-surface-subtle aspect-[4/3]">
-              <Image
-                src="/img/certificates/certificate-of-appreciation-1.webp"
-                alt="Verified Certificate Sample"
-                fill
-                className="object-contain p-2"
-              />
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="caption-2 text-neutral-500">
-              Tamper proof credential permanently archived in institutional registry.
-            </p>
-            <Link href="/courses" className="text-brand-primary text-sm font-semibold hover:underline flex items-center gap-1">
-              <span>Explore accredited programs</span>
-              <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+const samples = [
+  {
+    title: "Industry Skill Certificate",
+    issuer: "Learners Track Academic Board",
+    image: "/img/certificates/certificate-of-appreciation-1.webp",
+  },
+  {
+    title: "UGC Recognised B.Voc Degree",
+    issuer: "Manipur International University",
+    image: "/img/miu/sample-miu-certificate.webp",
+  },
+  {
+    title: "Academic Partner Appreciation",
+    issuer: "Partner Engineering Colleges",
+    image: "/img/certificates/certificate-of-appreciation-2.webp",
+  },
+];
 
 export default function VerifyPage() {
   return (
-    <main className="min-h-screen bg-surface-subtle text-text-on-light flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
       <Navbar />
 
-      <header className="bg-brand-navy text-white pt-32 pb-16 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <nav aria-label="Breadcrumb" className="caption-2 text-neutral-300 mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+      <header className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
+        <div className="max-w-4xl mx-auto space-y-4 text-center">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#CAD2E8] flex items-center justify-center gap-2">
+            <Link href="/" className="hover:text-white">Home</Link>
             <span>/</span>
-            <span className="text-brand-accent">Verification</span>
+            <span className="text-brand-accent font-semibold">Credential verification</span>
           </nav>
-          <h1 className="heading-1 max-w-3xl">
-            Institutional credential validation
+
+          <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-brand-accent mx-auto">
+            <ShieldCheck size={28} weight="bold" />
+          </div>
+
+          <h1 className="heading-1 hero-text-gradient font-bold">
+            Credential verification
           </h1>
-          <p className="body-1 text-neutral-300 mt-4 max-w-2xl">
-            Confirm the authenticity of course certificates, micro credentials, and university degree transcripts.
+
+          <p className="body-2 text-[#E6EAF5] max-w-xl mx-auto prose-justify">
+            Self service online certificate lookup is currently being set up. Employers and institutions can request immediate manual verification directly through our academic registrar team.
           </p>
         </div>
       </header>
 
-      <div className="flex-1 bg-surface-subtle">
-        <Suspense fallback={<div className="py-24 text-center text-neutral-500">Loading verification registry...</div>}>
-          <VerifyContent />
-        </Suspense>
-      </div>
+      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto w-full space-y-12">
+        <div className="p-6 sm:p-10 rounded-2xl bg-white border border-line shadow-xs max-w-3xl mx-auto space-y-5">
+          <span className="px-3 py-1 rounded-full bg-brand-tint border border-brand-primary/20 text-brand-primary text-xs font-bold inline-block">
+            Verification is being set up
+          </span>
+          <h2 className="heading-3 text-brand-navy">
+            Request employer or academic verification
+          </h2>
+          <p className="body-3 text-slate prose-justify">
+            Share the student full name, program title, and certificate roll number shown on the physical or digital credential. Our registrar team verifies completion records directly with the issuing academic board and responds within one business day.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <a
+              href="mailto:support@learnerstrack.com?subject=Certificate%20Verification%20Request"
+              className="btn-navy min-h-[48px] px-5 py-3 text-xs font-bold inline-flex items-center justify-center gap-2"
+            >
+              <EnvelopeSimple size={16} weight="bold" className="text-brand-accent" />
+              <span>Email support@learnerstrack.com</span>
+            </a>
+
+            <a
+              href="https://wa.me/919646362327?text=Hello%20Learners%20Track,%20I%20would%20like%20to%20verify%20a%20certificate%20number."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-sun min-h-[48px] px-5 py-3 text-xs font-bold inline-flex items-center justify-center gap-2"
+            >
+              <WhatsappLogo size={16} weight="fill" className="text-brand-navy" />
+              <span>Verify via WhatsApp (+91 9646362327)</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Authentic Certificate Sample Gallery */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-primary block mb-1">
+                Credential formats
+              </span>
+              <h2 className="heading-3 text-brand-navy">Sample certificates &amp; university transcripts</h2>
+            </div>
+            <Link href="/miu" className="text-xs font-bold text-brand-primary hover:underline inline-flex items-center gap-1">
+              <span>Inspect MIU B.Voc partnership</span>
+              <ArrowRight size={13} weight="bold" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {samples.map((s) => (
+              <div key={s.title} className="p-5 rounded-2xl bg-white border border-line space-y-3">
+                <div className="relative aspect-[4/3] w-full rounded-xl bg-surface-subtle border border-line overflow-hidden">
+                  <Image
+                    src={s.image}
+                    alt={`${s.title} sample`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-contain p-2"
+                  />
+                </div>
+                <div>
+                  <span className="text-[11px] uppercase font-bold text-brand-primary block">
+                    {s.issuer}
+                  </span>
+                  <h3 className="title-4 font-bold text-brand-navy mt-0.5">{s.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </main>

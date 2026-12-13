@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { safeJsonLd } from "@/lib/safeJsonLd";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -14,10 +16,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Learners Track | Future Ready Career Training Institute Hyderabad",
   description:
-    "Live mentor led programs in software, AI, data, security, engineering and business, with placement support from day one. UGC recognised B.Voc partnership with Manipur International University.",
+    "Live mentor led programs in software, AI, data, security, engineering and business, with placement support from day one. UGC recognised B.Voc and Advanced Diploma partnership with Manipur International University.",
   keywords: [
     "career training institute hyderabad",
     "b voc degree manipur international university",
+    "advanced diploma programs",
     "full stack web development",
     "data science course hyderabad",
     "generative ai certification",
@@ -62,19 +65,22 @@ export default function RootLayout({
     url: "https://www.learnerstrack.com",
     logo: "https://www.learnerstrack.com/img/brand/logo.png",
     description:
-      "Future ready career training institute providing live mentor led training in software development, AI, data science, engineering, security and business with placement support.",
+      "Future ready career training institute providing live mentor led training in software development, AI, data science, engineering, security, business and science, plus UGC recognised B.Voc degrees and Advanced Diplomas with Manipur International University.",
     address: [
       {
         "@type": "PostalAddress",
         addressLocality: "Hyderabad",
         addressRegion: "Telangana",
-        streetAddress: "Banjara Hills",
+        streetAddress: "Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Rd Number 3, VST Colony, Banjara Hills",
+        postalCode: "500082",
         addressCountry: "IN",
       },
       {
         "@type": "PostalAddress",
         addressLocality: "Weehawken",
         addressRegion: "New Jersey",
+        streetAddress: "231 Hackensack Plank Road",
+        postalCode: "07086",
         addressCountry: "US",
       },
     ],
@@ -87,23 +93,21 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(orgStructuredData) }}
         />
       </head>
-      <body
-        className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased bg-surface-subtle text-text-on-light min-h-screen selection:bg-brand-accent selection:text-brand-navy`}
-      >
+      <body className="font-sans antialiased bg-surface-light text-brand-navy min-h-screen selection:bg-brand-accent selection:text-brand-navy">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-accent focus:text-brand-navy focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
   );

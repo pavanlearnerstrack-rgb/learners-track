@@ -2,8 +2,9 @@ export interface RegionalCity {
   name: string;
   slug: string;
   state: string;
-  type: string;
+  type: "India Corporate Office" | "USA Office" | "Live Online & University Hub" | "Live Online Cohort City";
   address: string;
+  phone: string;
   hubs: string[];
   description: string;
 }
@@ -13,90 +14,143 @@ export const regionalCities: RegionalCity[] = [
     name: "Hyderabad",
     slug: "hyderabad",
     state: "Telangana",
-    type: "Headquarters & Primary Campus",
-    address: "Road No. 2, Banjara Hills, Hyderabad, Telangana 500034",
-    hubs: ["Banjara Hills Campus", "Hitec City Tech Lab", "Dilsukhnagar Center"],
+    type: "India Corporate Office",
+    address: "Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Rd Number 3, VST Colony, Banjara Hills, Hyderabad, Telangana 500082",
+    phone: "+91 9646362327",
+    hubs: ["Banjara Hills Corporate Office", "Live Online Cohorts", "Hyderabad Hybrid Support"],
     description:
-      "Our central campus and faculty headquarters in Banjara Hills hosting daily live in person batches, masterclasses, and corporate hiring drives.",
+      "Learners Track India headquarters in Banjara Hills, Hyderabad, coordinating live mentor led classes, academic counselling, college MOUs, and placement support across all 47 programs.",
+  },
+  {
+    name: "New Jersey",
+    slug: "new-jersey",
+    state: "New Jersey, USA",
+    type: "USA Office",
+    address: "231 Hackensack Plank Road, Weehawken, New Jersey 07086",
+    phone: "+1 518-416-4622",
+    hubs: ["Weehawken Office", "Global Outreach"],
+    description:
+      "Learners Track US office in Weehawken, New Jersey supporting international learners, employer coordination, and remote curriculum delivery.",
   },
   {
     name: "Secunderabad",
     slug: "secunderabad",
     state: "Telangana",
-    type: "Regional Study Center",
-    address: "MG Road, Secunderabad, Telangana 500003",
-    hubs: ["Paradise Circle Center", "Clock Tower Study Space"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "1 Year LMS Access", "Hyderabad Campus Counselling"],
     description:
-      "Dedicated cohort study spaces and high speed technical lab connectivity for students and working professionals in the twin cities.",
+      "Live online mentor led batches for learners in Secunderabad with full 1 year LMS access, capstone guidance, and access to our Banjara Hills counselling office.",
   },
   {
     name: "Warangal",
     slug: "warangal",
     state: "Telangana",
-    type: "Academic Outreach Hub",
-    address: "Hanamkonda, Warangal, Telangana 506001",
-    hubs: ["Kakatiya Academic Hub", "Hanamkonda Center"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "1 Year LMS Access", "Academic Counselling"],
     description:
-      "Regional outreach hub partnering with local engineering colleges for hands on vocational B.Voc degree labs and faculty led workshops.",
+      "Accessible live online cohorts, MIU B.Voc degree counselling, and placement preparation for students and graduates in Warangal.",
   },
   {
     name: "Vijayawada",
     slug: "vijayawada",
     state: "Andhra Pradesh",
-    type: "Regional Training Center",
-    address: "MG Road, Benz Circle, Vijayawada, Andhra Pradesh 520010",
-    hubs: ["Benz Circle Hub", "Governorpet Lab"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "Mock Interviews", "Career Placement Cell"],
     description:
-      "Serving Andhra Pradesh engineering graduates with live mentor led classes, placement counseling, and technical interview simulations.",
+      "Serving Vijayawada learners with live instructor led classes across software development, data science, AI, engineering, and business tracks.",
   },
   {
     name: "Visakhapatnam",
     slug: "visakhapatnam",
     state: "Andhra Pradesh",
-    type: "Coastal Tech Hub",
-    address: "Siripuram, Visakhapatnam, Andhra Pradesh 530003",
-    hubs: ["Siripuram Junction", "Dwaraka Nagar Center"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "Capstone Reviews", "Placement Support"],
     description:
-      "Comprehensive training support connecting students with IT, marine analytics, and corporate enterprise career pathways.",
+      "Live online career training and UGC recognised B.Voc and Advanced Diploma admissions guidance for students in Visakhapatnam.",
   },
   {
     name: "Bengaluru",
     slug: "bengaluru",
     state: "Karnataka",
-    type: "Corporate Placement Hub",
-    address: "Indiranagar / Koramangala, Bengaluru, Karnataka 560034",
-    hubs: ["Koramangala Tech Center", "Indiranagar Study Hub"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Online Software & AI Track", "ATS Resume Prep", "200+ Hiring Network"],
     description:
-      "Placement nerve center coordinating directly with tech enterprise hiring teams, unicorn startups, and global software engineering hubs.",
+      "Weekend and weekday evening live online batches tailored for Bengaluru students, fresh graduates, and working technology professionals.",
   },
   {
     name: "Chennai",
     slug: "chennai",
     state: "Tamil Nadu",
-    type: "Engineering Learning Hub",
-    address: "OMR IT Corridor, Chennai, Tamil Nadu 600096",
-    hubs: ["OMR Corridor Lab", "Guindy Study Center"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "Engineering & Software Tracks", "Career Support"],
     description:
-      "Focused on enterprise Java programming, full stack development, and embedded systems for software and automotive technology firms.",
+      "Practical live mentor led cohorts in Java, Full Stack Web Development, Embedded Systems, VLSI, and Data Science accessible online in Chennai.",
   },
   {
     name: "Pune",
     slug: "pune",
     state: "Maharashtra",
-    type: "Automotive & Software Hub",
-    address: "Hinjawadi IT Park, Pune, Maharashtra 411057",
-    hubs: ["Hinjawadi Hub", "Shivajinagar Learning Center"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "Project Portfolios", "Interview Preparation"],
     description:
-      "Bridging IT software architecture, IoT engineering, and mechanical CAD programs for Pune's manufacturing and software sectors.",
+      "Live online courses and 6 to 12 month Advanced Diplomas for engineering graduates and working professionals across Pune.",
   },
   {
     name: "Mumbai",
     slug: "mumbai",
     state: "Maharashtra",
-    type: "FinTech & Data Analytics Hub",
-    address: "Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051",
-    hubs: ["BKC Center", "Andheri East Study Space"],
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "Data, Finance & AI Tracks", "200+ Hiring Network"],
     description:
-      "Specialized cohorts in financial data science, investment banking analysis, and corporate machine learning algorithms.",
+      "Evening and weekend live online cohorts in Power BI, Data Analytics, Finance, BFSI, and Full Stack Development for Mumbai learners.",
+  },
+  {
+    name: "Delhi NCR",
+    slug: "delhi-ncr",
+    state: "Delhi",
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "1 Year LMS Access", "Career Placement Support"],
+    description:
+      "Live online technical certification, Advanced Diploma, and MIU B.Voc degree counselling for learners across Delhi, Gurugram, and Noida.",
+  },
+  {
+    name: "Kolkata",
+    slug: "kolkata",
+    state: "West Bengal",
+    type: "Live Online Cohort City",
+    address: "Live online classes · Supported from Banjara Hills, Hyderabad HQ",
+    phone: "+91 9646362327",
+    hubs: ["Live Interactive Cohorts", "Code & Lab Mentoring", "Placement Cell"],
+    description:
+      "Instructor led online cohorts with 1 year LMS access, 3 verified certificates per short program, and guided interview prep in Kolkata.",
+  },
+  {
+    name: "Imphal",
+    slug: "imphal",
+    state: "Manipur",
+    type: "Live Online & University Hub",
+    address: "Manipur International University region · Live online delivery via Learners Track",
+    phone: "+91 9646362327",
+    hubs: ["MIU Academic Partnership", "B.Voc & Advanced Diplomas", "NSQF Level 4 to 7"],
+    description:
+      "Home state of Manipur International University (Manipur Act No. 8 of 2018), awarding our UGC recognised 3 year B.Voc degrees and 6 to 12 month Advanced Diplomas.",
   },
 ];

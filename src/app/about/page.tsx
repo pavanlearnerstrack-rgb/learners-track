@@ -87,6 +87,7 @@ export default function AboutPage() {
                 231 Hackensack Plank Road, Weehawken, New Jersey 07086, USA
               </p>
               <div className="text-xs text-[#0A1540] space-y-1">
+                <div><strong>Telephone:</strong> +1 518-416-4622</div>
                 <div><strong>Inquiries:</strong> support@learnerstrack.com</div>
                 <div><strong>Operating entity:</strong> LT Supercom India Pvt Ltd</div>
               </div>
