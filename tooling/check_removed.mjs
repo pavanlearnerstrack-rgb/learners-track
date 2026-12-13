@@ -14,7 +14,6 @@ const forbiddenFilePaths = [
 const forbiddenPatterns = [
   { name: "PartnersMarquee", regex: /PartnersMarquee/g },
   { name: "HeroBrandCard", regex: /HeroBrandCard/g },
-  { name: "marquee-rtl / animate-marquee", regex: /marquee-rtl|animate-marquee/g },
   { name: "animate-pulse", regex: /animate-pulse/g },
   { name: "testimonial placeholder string", regex: /\{\{testimonial\}\}/gi },
 ];

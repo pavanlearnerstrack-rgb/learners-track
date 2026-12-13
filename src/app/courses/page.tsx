@@ -257,8 +257,8 @@ function CoursesCatalogContent() {
         </div>
       </section>
 
-      {/* Cards Grid */}
-      <section className="py-12 px-4 sm:px-6 max-w-[1200px] mx-auto w-full flex-1">
+      {/* Cards Grid — Shortlisted by Course Type */}
+      <section className="py-12 px-4 sm:px-6 max-w-[1200px] mx-auto w-full flex-1 space-y-14">
         {filteredPrograms.length === 0 ? (
           <div className="editorial-card p-12 text-center space-y-4">
             <GraduationCap size={36} className="mx-auto text-[#2855C5]" />
@@ -281,88 +281,174 @@ function CoursesCatalogContent() {
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPrograms.map((p) => {
-              const isCompared = compareList.some((c) => c.id === p.id);
-              const badgeColor = trackBadgeColors[p.track] || trackBadgeColors.Development;
-              return (
-                <div
-                  key={p.id}
-                  className="editorial-card overflow-hidden flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] w-full bg-[#EEF2FA] border-b border-[#E6EAF1] overflow-hidden">
-                      <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" />
-                      <div className="absolute top-3 left-3 flex gap-1.5">
-                        <span className="px-2.5 py-0.5 rounded-md bg-white/95 border border-[#E6EAF1] text-[#101B35] text-[10px] font-semibold">
-                          {p.levelLabel}
-                        </span>
-                      </div>
+          [
+            {
+              key: "short" as const,
+              id: "short-technical-programs",
+              title: "Short Technical Programs",
+              subtitle: "3 to 6 months · Smart & Advance learning formats",
+              hubHref: "/plans",
+              hubLabel: "Compare Smart vs Advance",
+            },
+            {
+              key: "diploma" as const,
+              id: "miu-advanced-diplomas",
+              title: "MIU Advanced Diplomas & Certifications",
+              subtitle: "6 to 12 months · Offered with Manipur International University",
+              hubHref: "/advanced-diploma",
+              hubLabel: "Advanced Diplomas Hub",
+            },
+            {
+              key: "bvoc" as const,
+              id: "miu-bvoc-degrees",
+              title: "MIU B.Voc Degrees",
+              subtitle: "3 years (6 semesters) · UGC recognised NSQF Level 4 to 7",
+              hubHref: "/bvoc",
+              hubLabel: "B.Voc Degrees Hub",
+            },
+          ]
+            .map((group) => ({
+              ...group,
+              items: filteredPrograms.filter((p) => p.kind === group.key),
+            }))
+            .filter((group) => group.items.length > 0)
+            .map((group) => (
+              <div key={group.key} id={group.id} className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#E5E9F0]">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2.5">
+                      <h2 className="heading-2 text-[#101B35]">{group.title}</h2>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FA] border border-[#DCE4F5] text-[#2855C5] text-xs font-semibold tabular-nums">
+                        {group.items.length}
+                      </span>
                     </div>
-
-                    <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className={cn("text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border", badgeColor.bg, badgeColor.text, badgeColor.border)}>
-                          {p.track}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-[#596579]">
-                          <Clock size={12} weight="bold" />
-                          <span>{p.duration}</span>
-                        </span>
-                      </div>
-
-                      <h2 className="title-3 text-[#101B35] leading-snug">
-                        <Link href={p.href} className="hover:text-[#2855C5] transition-colors">{p.name}</Link>
-                      </h2>
-
-                      <div className="flex flex-wrap gap-1">
-                        {p.tools.slice(0, 3).map((tool) => (
-                          <span key={tool} className="text-[10px] px-2 py-0.5 rounded bg-[#F6F8FC] border border-[#E6EAF1] text-[#101B35] font-medium">
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                    <p className="text-xs sm:text-sm text-[#596579]">{group.subtitle}</p>
                   </div>
 
-                  <div className="p-5 pt-3 border-t border-[#E6EAF1] bg-[#F6F8FC] space-y-3 tabular-nums">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div>
-                        <span className="text-[10px] uppercase text-[#596579] font-semibold block">
-                          {p.kind === "short" ? "Smart Fee" : "Programme Fee"}
-                        </span>
-                        <span className="text-base font-bold text-[#101B35]">{p.smartFee}</span>
-                      </div>
-                      {p.kind === "short" && (
-                        <div className="text-right">
-                          <span className="text-[10px] uppercase text-[#2855C5] font-semibold block">Advance</span>
-                          <span className="text-sm font-bold text-[#2855C5]">{p.advanceFee}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Link href={p.href} className="btn-primary min-h-[42px] flex-1 text-xs inline-flex items-center justify-center gap-1.5">
-                        <span>View program</span>
-                        <ArrowRight size={13} weight="bold" />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => toggleCompare(p)}
-                        className={cn(
-                          "min-h-[42px] px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition-colors",
-                          isCompared ? "bg-[#EEF2FA] border-[#2855C5] text-[#2855C5]" : "bg-white border-[#D8DFEC] text-[#101B35]"
-                        )}
-                      >
-                        {isCompared ? <CheckCircle size={14} weight="fill" /> : <Scales size={14} weight="bold" />}
-                        <span>{isCompared ? "Added" : "Compare"}</span>
-                      </button>
-                    </div>
-                  </div>
+                  <Link
+                    href={group.hubHref}
+                    className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1 self-start sm:self-auto"
+                  >
+                    <span>{group.hubLabel}</span>
+                    <ArrowRight size={13} weight="bold" />
+                  </Link>
                 </div>
-              );
-            })}
-          </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {group.items.map((p) => {
+                    const isCompared = compareList.some((c) => c.id === p.id);
+                    const badgeColor = trackBadgeColors[p.track] || trackBadgeColors.Development;
+                    return (
+                      <div
+                        key={p.id}
+                        className="editorial-card overflow-hidden flex flex-col justify-between group"
+                      >
+                        <div>
+                          <div className="relative aspect-[16/10] w-full bg-[#EEF2FA] border-b border-[#E6EAF1] overflow-hidden">
+                            <Image
+                              src={p.image}
+                              alt={p.name}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 380px"
+                              className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                            />
+                            <div className="absolute top-3 left-3 flex gap-1.5">
+                              <span className="px-2.5 py-0.5 rounded-md bg-white/95 border border-[#E6EAF1] text-[#101B35] text-[10px] font-semibold">
+                                {p.levelLabel}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="p-5 space-y-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className={cn(
+                                  "text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border",
+                                  badgeColor.bg,
+                                  badgeColor.text,
+                                  badgeColor.border
+                                )}
+                              >
+                                {p.track}
+                              </span>
+                              <span className="inline-flex items-center gap-1 text-[11px] text-[#596579]">
+                                <Clock size={12} weight="bold" />
+                                <span>{p.duration}</span>
+                              </span>
+                            </div>
+
+                            <h3 className="title-3 text-[#101B35] leading-snug">
+                              <Link href={p.href} className="hover:text-[#2855C5] transition-colors">
+                                {p.name}
+                              </Link>
+                            </h3>
+
+                            <div className="flex flex-wrap gap-1">
+                              {p.tools.slice(0, 3).map((tool) => (
+                                <span
+                                  key={tool}
+                                  className="text-[10px] px-2 py-0.5 rounded bg-[#F6F8FC] border border-[#E6EAF1] text-[#101B35] font-medium"
+                                >
+                                  {tool}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-5 pt-3 border-t border-[#E6EAF1] bg-[#F6F8FC] space-y-3 tabular-nums">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <div>
+                              <span className="text-[10px] uppercase text-[#596579] font-semibold block">
+                                {p.kind === "short" ? "Smart Fee" : "Programme Fee"}
+                              </span>
+                              <span className="text-base font-bold text-[#101B35]">{p.smartFee}</span>
+                            </div>
+                            {p.kind === "short" && (
+                              <div className="text-right">
+                                <span className="text-[10px] uppercase text-[#2855C5] font-semibold block">
+                                  Advance
+                                </span>
+                                <span className="text-sm font-bold text-[#2855C5]">
+                                  {p.advanceFee}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <Link
+                              href={p.href}
+                              className="btn-primary min-h-[42px] flex-1 text-xs inline-flex items-center justify-center gap-1.5"
+                            >
+                              <span>View program</span>
+                              <ArrowRight size={13} weight="bold" />
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => toggleCompare(p)}
+                              className={cn(
+                                "min-h-[42px] px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition-colors",
+                                isCompared
+                                  ? "bg-[#EEF2FA] border-[#2855C5] text-[#2855C5]"
+                                  : "bg-white border-[#D8DFEC] text-[#101B35]"
+                              )}
+                            >
+                              {isCompared ? (
+                                <CheckCircle size={14} weight="fill" />
+                              ) : (
+                                <Scales size={14} weight="bold" />
+                              )}
+                              <span>{isCompared ? "Added" : "Compare"}</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
         )}
       </section>
 

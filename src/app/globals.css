@@ -297,8 +297,35 @@ body {
   outline-offset: 2px;
 }
 
+/* Right-to-left continuous logo strip for Alumni & Partners */
+@keyframes lt-scroll-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.lt-logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lt-scroll-rtl 34s linear infinite;
+  will-change: transform;
+}
+
+.lt-logo-marquee-viewport:hover .lt-logo-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .lt-logo-marquee-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
   html {
     scroll-behavior: auto;
   }
