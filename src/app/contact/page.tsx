@@ -5,6 +5,7 @@ import { PhoneCall, EnvelopeSimple, MapPin } from "@phosphor-icons/react/dist/ss
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import { EyebrowTag } from "@/components/ui/GlassPanel";
 
 export const metadata: Metadata = {
   title: "Contact Admissions & Support | Learners Track",
@@ -14,27 +15,30 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
       <Navbar />
 
-      <header className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#CAD2E8] flex items-center gap-2">
-            <Link href="/" className="hover:text-white">Home</Link>
+      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
+        <div className="ambient-glow-hero" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto space-y-4 relative z-10">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex items-center gap-2">
+            <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
+              Home
+            </Link>
             <span>/</span>
-            <span className="text-brand-accent font-semibold">Contact</span>
+            <span className="text-[#38CFEA] font-semibold">Contact</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-accent text-xs font-bold">
-            <PhoneCall size={15} weight="bold" />
+          <EyebrowTag>
+            <PhoneCall size={14} weight="bold" className="mr-1.5" />
             <span>Admissions &amp; Student Support</span>
-          </div>
+          </EyebrowTag>
 
-          <h1 className="heading-1 hero-text-gradient font-bold max-w-3xl">
-            Get in touch with our team
+          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
+            Get in touch with <span className="hero-text-gradient">our team</span>
           </h1>
 
-          <p className="body-2 text-[#E6EAF5] max-w-2xl prose-justify">
+          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
             Questions about our 22 short programs, 13 MIU Advanced Diplomas, 12 UGC recognised B.Voc degrees, or fee schedules? Reach our academic offices directly.
           </p>
         </div>
@@ -46,20 +50,20 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
               href="tel:+919646362327"
-              className="p-5 rounded-2xl bg-white border border-line hover:border-brand-primary transition-colors space-y-1.5"
+              className="glass-card p-5 hover:border-[#38CFEA]/50 transition-colors space-y-1.5"
             >
-              <span className="text-[11px] uppercase font-bold text-slate block">India Phone</span>
-              <p className="text-base font-mono font-bold text-brand-navy tabular-nums">
+              <span className="text-[11px] uppercase font-semibold text-[#9CB0DE] block">India Phone</span>
+              <p className="text-base font-mono font-semibold text-white tabular-nums">
                 +91 9646362327
               </p>
             </a>
 
             <a
               href="tel:+15184164622"
-              className="p-5 rounded-2xl bg-white border border-line hover:border-brand-primary transition-colors space-y-1.5"
+              className="glass-card p-5 hover:border-[#38CFEA]/50 transition-colors space-y-1.5"
             >
-              <span className="text-[11px] uppercase font-bold text-slate block">USA Phone</span>
-              <p className="text-base font-mono font-bold text-brand-navy tabular-nums">
+              <span className="text-[11px] uppercase font-semibold text-[#9CB0DE] block">USA Phone</span>
+              <p className="text-base font-mono font-semibold text-white tabular-nums">
                 +1 518-416-4622
               </p>
             </a>
@@ -67,36 +71,36 @@ export default function ContactPage() {
 
           <a
             href="mailto:support@learnerstrack.com"
-            className="p-5 rounded-2xl bg-white border border-line hover:border-brand-primary transition-colors flex items-center gap-4"
+            className="glass-card p-5 hover:border-[#38CFEA]/50 transition-colors flex items-center gap-4"
           >
-            <div className="w-11 h-11 rounded-xl bg-brand-tint text-brand-primary flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#2F6BFF]/20 border border-[#2F6BFF]/35 text-[#38CFEA] flex items-center justify-center shrink-0">
               <EnvelopeSimple size={22} weight="bold" />
             </div>
             <div>
-              <span className="text-[11px] uppercase font-bold text-slate block">Email Support</span>
-              <p className="text-sm font-bold text-brand-navy">support@learnerstrack.com</p>
+              <span className="text-[11px] uppercase font-semibold text-[#9CB0DE] block">Email Support</span>
+              <p className="text-sm font-semibold text-white">support@learnerstrack.com</p>
             </div>
           </a>
 
           <div className="space-y-4">
-            <div className="p-6 rounded-2xl bg-white border border-line space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary">
+            <div className="glass-card p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#38CFEA]">
                 <MapPin size={15} weight="bold" />
                 <span>India Headquarters (LT Supercom India Pvt Ltd)</span>
               </div>
-              <p className="text-sm font-bold text-brand-navy">Banjara Hills, Hyderabad</p>
-              <p className="text-xs text-slate leading-relaxed prose-justify">
+              <p className="text-sm font-semibold text-white">Banjara Hills, Hyderabad</p>
+              <p className="text-xs text-[#C7D4F2] leading-relaxed prose-justify">
                 Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Road Number 3, VST Colony, Banjara Hills, Hyderabad, Telangana 500082.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-line space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary">
+            <div className="glass-card p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#38CFEA]">
                 <MapPin size={15} weight="bold" />
                 <span>United States Office</span>
               </div>
-              <p className="text-sm font-bold text-brand-navy">Weehawken, New Jersey</p>
-              <p className="text-xs text-slate leading-relaxed">
+              <p className="text-sm font-semibold text-white">Weehawken, New Jersey</p>
+              <p className="text-xs text-[#C7D4F2] leading-relaxed">
                 231 Hackensack Plank Road, Weehawken, New Jersey 07086, USA · +1 518-416-4622
               </p>
             </div>

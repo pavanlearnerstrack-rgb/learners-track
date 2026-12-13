@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { blogArticles } from "@/data/blog";
 import BlogCatalogClient from "@/components/blog/BlogCatalogClient";
+import { EyebrowTag } from "@/components/ui/GlassPanel";
 
 export const metadata: Metadata = {
   title: "Career Guides, B.Voc Insights & Course Roadmaps (31 Articles) | Learners Track",
@@ -15,33 +16,36 @@ export const metadata: Metadata = {
 
 export default function BlogIndexPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
       <Navbar />
 
-      <header className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#CAD2E8] flex items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
+        <div className="ambient-glow-hero" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto space-y-5 relative z-10">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex items-center gap-2">
+            <Link href="/" className="hover:text-white transition-colors min-h-[44px] inline-flex items-center">
+              Home
+            </Link>
             <span>/</span>
-            <span className="text-brand-accent font-semibold">Blog &amp; career guides</span>
+            <span className="text-[#38CFEA] font-semibold">Blog and career guides</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-accent text-xs font-bold">
-            <BookOpen size={15} weight="bold" />
+          <EyebrowTag>
+            <BookOpen size={14} weight="bold" className="mr-1.5" />
             <span>31 Verified Career Guides &amp; Playbooks</span>
-          </div>
+          </EyebrowTag>
 
-          <h1 className="heading-1 hero-text-gradient font-bold max-w-3xl">
-            Career guides and course roadmaps
+          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
+            Career guides and <span className="hero-text-gradient">course roadmaps</span>
           </h1>
 
-          <p className="body-2 text-[#E6EAF5] max-w-2xl prose-justify">
+          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
             Practical guides covering UGC recognised B.Voc degrees, Manipur International University Advanced Diplomas, NSQF levels, and technical career transitions.
           </p>
         </div>
       </header>
 
-      <section aria-label="Blog catalog" className="py-12 px-4 sm:px-6 max-w-7xl mx-auto w-full flex-1">
+      <section aria-label="Blog catalog" className="py-14 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full flex-1">
         <BlogCatalogClient articles={blogArticles} />
       </section>
 

@@ -6,250 +6,170 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   MagnifyingGlass,
+  SlidersHorizontal,
   ArrowRight,
   Clock,
   Scales,
-  SlidersHorizontal,
-  X,
+  CheckCircle,
   GraduationCap,
 } from "@phosphor-icons/react";
 import { allPrograms, Program, ProgramKind, trackBadgeColors } from "@/lib/programs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { EyebrowTag } from "@/components/ui/GlassPanel";
 import { cn } from "@/lib/utils";
 
-const tracksList = [
-  "All",
-  "Development",
-  "Data & AI",
-  "Engineering",
-  "Security",
-  "Business",
-  "Science",
-] as const;
+const tracksList = ["All", "Development", "Data & AI", "Engineering", "Security", "Business", "Science"] as const;
 
 const durationOptions = [
   { value: "all", label: "All durations" },
-  { value: "short-3-4", label: "3 to 4 months" },
-  { value: "6-months", label: "6 months" },
-  { value: "9-months", label: "9 months" },
-  { value: "12-months", label: "12 months" },
-  { value: "3-years", label: "3 years (B.Voc)" },
+  { value: "short", label: "3 to 6 months" },
+  { value: "medium", label: "6 to 12 months" },
+  { value: "degree", label: "3 year B.Voc degrees" },
 ];
 
 const feeRangeOptions = [
   { value: "all", label: "All fee ranges" },
-  { value: "under-10k", label: "₹5,999 to ₹9,999" },
-  { value: "diploma-47-80", label: "₹47,000 to ₹80,000" },
-  { value: "bvoc-180", label: "₹1,80,000 (3 years)" },
-  { value: "call", label: "Fee on counselling call" },
+  { value: "under10k", label: "Under ₹10,000" },
+  { value: "40kto85k", label: "₹45,000 to ₹85,000" },
+  { value: "above100k", label: "₹1,00,000+" },
 ];
 
-function CoursesCatalogInner() {
+function CoursesCatalogContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const initialType = (searchParams.get("type") as "all" | ProgramKind) || "all";
   const initialTrack = searchParams.get("track") || "All";
-  const initialDuration = searchParams.get("duration") || "all";
-  const initialFee = searchParams.get("fee") || "all";
-  const initialQ = searchParams.get("q") || "";
-  const initialSort = (searchParams.get("sort") as "default" | "fee-asc" | "fee-desc" | "duration") || "default";
+  const initialQuery = searchParams.get("q") || "";
 
   const [programType, setProgramType] = useState<"all" | ProgramKind>(
     ["all", "short", "diploma", "bvoc"].includes(initialType) ? initialType : "all"
   );
   const [selectedTrack, setSelectedTrack] = useState<string>(initialTrack);
-  const [durationFilter, setDurationFilter] = useState<string>(initialDuration);
-  const [feeFilter, setFeeFilter] = useState<string>(initialFee);
-  const [searchQuery, setSearchQuery] = useState<string>(initialQ);
-  const [sortBy, setSortBy] = useState<"default" | "fee-asc" | "fee-desc" | "duration">(initialSort);
+  const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
+  const [durationFilter, setDurationFilter] = useState<string>("all");
+  const [feeFilter, setFeeFilter] = useState<string>("all");
+  const [sortBy, setSortBy] = useState<"default" | "fee-asc" | "fee-desc" | "duration">("default");
   const [compareList, setCompareList] = useState<Program[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
-  // Sync state changes to URL parameters cleanly
   useEffect(() => {
     const params = new URLSearchParams();
     if (programType !== "all") params.set("type", programType);
     if (selectedTrack !== "All") params.set("track", selectedTrack);
-    if (durationFilter !== "all") params.set("duration", durationFilter);
-    if (feeFilter !== "all") params.set("fee", feeFilter);
     if (searchQuery.trim()) params.set("q", searchQuery.trim());
-    if (sortBy !== "default") params.set("sort", sortBy);
     const qs = params.toString();
     router.replace(qs ? `/courses?${qs}` : "/courses", { scroll: false });
-  }, [programType, selectedTrack, durationFilter, feeFilter, searchQuery, sortBy, router]);
-
-  const toggleCompare = (p: Program) => {
-    if (compareList.some((c) => c.id === p.id)) {
-      setCompareList(compareList.filter((c) => c.id !== p.id));
-    } else if (compareList.length < 3) {
-      setCompareList([...compareList, p]);
-      setCompareOpen(true);
-    }
-  };
-
-  const resetFilters = () => {
-    setProgramType("all");
-    setSelectedTrack("All");
-    setDurationFilter("all");
-    setFeeFilter("all");
-    setSearchQuery("");
-    setSortBy("default");
-  };
-
-  const parseDurationMonths = (dur: string): number => {
-    const lower = dur.toLowerCase();
-    if (lower.includes("year")) return parseInt(dur, 10) * 12 || 36;
-    return parseInt(dur, 10) || 3;
-  };
+  }, [programType, selectedTrack, searchQuery, router]);
 
   const filteredPrograms = useMemo(() => {
-    const result = allPrograms.filter((p) => {
+    const q = searchQuery.trim().toLowerCase();
+    const res = allPrograms.filter((p) => {
       if (programType !== "all" && p.kind !== programType) return false;
       if (selectedTrack !== "All" && p.track !== selectedTrack) return false;
-
-      if (durationFilter !== "all") {
-        const months = parseDurationMonths(p.duration);
-        if (durationFilter === "short-3-4" && (months < 3 || months > 4)) return false;
-        if (durationFilter === "6-months" && months !== 6) return false;
-        if (durationFilter === "9-months" && months !== 9) return false;
-        if (durationFilter === "12-months" && months !== 12) return false;
-        if (durationFilter === "3-years" && months !== 36) return false;
+      if (durationFilter === "short" && p.kind !== "short") return false;
+      if (durationFilter === "medium" && p.kind !== "diploma") return false;
+      if (durationFilter === "degree" && p.kind !== "bvoc") return false;
+      if (feeFilter === "under10k" && p.feeNumber >= 10000) return false;
+      if (feeFilter === "40kto85k" && (p.feeNumber < 40000 || p.feeNumber > 85000)) return false;
+      if (feeFilter === "above100k" && p.feeNumber < 100000) return false;
+      if (
+        q &&
+        !p.name.toLowerCase().includes(q) &&
+        !p.toolsSummary.toLowerCase().includes(q) &&
+        !p.track.toLowerCase().includes(q)
+      ) {
+        return false;
       }
-
-      if (feeFilter !== "all") {
-        if (feeFilter === "under-10k" && (p.feeNumber === 0 || p.feeNumber > 10000)) return false;
-        if (feeFilter === "diploma-47-80" && (p.feeNumber < 45000 || p.feeNumber > 85000)) return false;
-        if (feeFilter === "bvoc-180" && p.feeNumber !== 180000) return false;
-        if (feeFilter === "call" && p.feeNumber !== 0) return false;
-      }
-
-      const q = searchQuery.toLowerCase().trim();
-      if (q) {
-        const match =
-          p.name.toLowerCase().includes(q) ||
-          p.track.toLowerCase().includes(q) ||
-          p.levelLabel.toLowerCase().includes(q) ||
-          p.tools.some((t) => t.toLowerCase().includes(q)) ||
-          p.description.toLowerCase().includes(q);
-        if (!match) return false;
-      }
-
       return true;
     });
 
-    if (sortBy === "fee-asc") {
-      return [...result].sort((a, b) => (a.feeNumber || 999999) - (b.feeNumber || 999999));
-    }
-    if (sortBy === "fee-desc") {
-      return [...result].sort((a, b) => b.feeNumber - a.feeNumber);
-    }
-    if (sortBy === "duration") {
-      return [...result].sort(
-        (a, b) => parseDurationMonths(a.duration) - parseDurationMonths(b.duration)
-      );
-    }
-    return result;
-  }, [programType, selectedTrack, durationFilter, feeFilter, searchQuery, sortBy]);
+    if (sortBy === "fee-asc") return [...res].sort((a, b) => a.feeNumber - b.feeNumber);
+    if (sortBy === "fee-desc") return [...res].sort((a, b) => b.feeNumber - a.feeNumber);
+    if (sortBy === "duration") return [...res].sort((a, b) => a.duration.localeCompare(b.duration));
+    return res;
+  }, [programType, selectedTrack, searchQuery, durationFilter, feeFilter, sortBy]);
+
+  const toggleCompare = (prog: Program) => {
+    setCompareList((prev) => {
+      const exists = prev.some((c) => c.id === prog.id);
+      if (exists) return prev.filter((c) => c.id !== prog.id);
+      if (prev.length >= 3) return [...prev.slice(1), prog];
+      return [...prev, prog];
+    });
+  };
 
   return (
-    <>
-      {/* Editorial Header */}
-      <section className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
-        <div className="max-w-7xl mx-auto">
-          <nav className="flex items-center gap-2 text-xs text-[#CAD2E8] mb-5" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-brand-accent font-semibold">Programs Catalogue</span>
-          </nav>
+    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
+      <Navbar />
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-xs uppercase font-bold text-brand-accent tracking-wider block">
-                01 · Complete Institute Catalogue
-              </span>
-              <h1 className="heading-1 text-white">
-                All <span className="text-brand-accent">47</span> career programs
-              </h1>
-              <p className="body-2 text-[#E6EAF5]">
-                Compare 22 short technical certifications, 13 Advanced Diplomas, and 12 UGC recognised B.Voc degrees with Manipur International University.
-              </p>
+      {/* Dark Header */}
+      <section className="relative pt-28 pb-12 sm:pt-36 sm:pb-14 px-4 sm:px-6 border-b border-white/[0.08] overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 ambient-glow-hero pointer-events-none" />
+        <div className="max-w-[1200px] mx-auto relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <nav className="flex items-center gap-2 text-xs text-[#94A3C4]" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <span>/</span>
+              <span className="text-[#38CFEA] font-semibold">47 Programs Catalogue</span>
+            </nav>
+            <EyebrowTag>Complete Academic Catalogue</EyebrowTag>
+            <h1 className="heading-1 font-semibold">
+              All <span className="hero-text-gradient">47 career programs</span>
+            </h1>
+            <p className="body-2 text-[#B6C3E0]">
+              Compare 22 short technical certifications, 13 MIU Advanced Diplomas, and 12 UGC recognised B.Voc degrees.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 text-center tabular-nums">
+            <div className="glass-panel p-3.5 rounded-2xl">
+              <span className="block text-xl font-mono font-semibold text-white">22</span>
+              <span className="text-[11px] text-[#94A3C4]">Short courses</span>
             </div>
-
-            <div className="grid grid-cols-3 gap-3 shrink-0">
-              <div className="p-3.5 rounded-xl bg-surface-dark-card border border-surface-dark-border text-center">
-                <span className="text-xl font-bold font-mono text-brand-accent tabular-nums block">22</span>
-                <span className="text-[11px] text-[#CAD2E8]">Short courses</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-surface-dark-card border border-surface-dark-border text-center">
-                <span className="text-xl font-bold font-mono text-brand-accent tabular-nums block">13</span>
-                <span className="text-[11px] text-[#CAD2E8]">Adv. diplomas</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-surface-dark-card border border-surface-dark-border text-center">
-                <span className="text-xl font-bold font-mono text-brand-accent tabular-nums block">12</span>
-                <span className="text-[11px] text-[#CAD2E8]">B.Voc degrees</span>
-              </div>
+            <div className="glass-panel p-3.5 rounded-2xl">
+              <span className="block text-xl font-mono font-semibold text-[#9DC0FF]">13</span>
+              <span className="text-[11px] text-[#94A3C4]">Adv. diplomas</span>
+            </div>
+            <div className="glass-panel p-3.5 rounded-2xl">
+              <span className="block text-xl font-mono font-semibold text-[#38CFEA]">12</span>
+              <span className="text-[11px] text-[#94A3C4]">B.Voc degrees</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filter & Segmented Controls Bar */}
-      <section className="bg-surface-subtle border-b border-line py-5 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto space-y-4">
-          {/* Segmented Control */}
+      {/* Filters & Segmented Tabs */}
+      <section className="bg-[#070D24] border-b border-white/[0.08] py-5 px-4 sm:px-6">
+        <div className="max-w-[1200px] mx-auto space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <Tabs
-              value={programType}
-              onValueChange={(val) => setProgramType(val as "all" | ProgramKind)}
-              className="w-full md:w-auto"
-            >
-              <TabsList className="bg-white border border-line p-1.5 !h-auto grid grid-cols-2 sm:inline-flex gap-1.5 !w-full sm:!w-auto rounded-xl">
-                <TabsTrigger
-                  value="all"
-                  className="min-h-[42px] px-3 text-xs font-bold data-active:bg-brand-navy data-active:text-white rounded-lg justify-center"
-                >
+            <Tabs value={programType} onValueChange={(v) => setProgramType(v as "all" | ProgramKind)} className="w-full md:w-auto">
+              <TabsList className="bg-white/[0.05] border border-white/[0.12] p-1 !h-auto grid grid-cols-2 sm:inline-flex gap-1 !w-full sm:!w-auto rounded-xl">
+                <TabsTrigger value="all" className="min-h-[40px] px-3 text-xs font-semibold text-[#B6C3E0] data-active:bg-[#215AEF] data-active:text-white rounded-lg">
                   All programs 47
                 </TabsTrigger>
-                <TabsTrigger
-                  value="short"
-                  className="min-h-[42px] px-3 text-xs font-bold data-active:bg-brand-navy data-active:text-white rounded-lg justify-center"
-                >
+                <TabsTrigger value="short" className="min-h-[40px] px-3 text-xs font-semibold text-[#B6C3E0] data-active:bg-[#215AEF] data-active:text-white rounded-lg">
                   Short programs 22
                 </TabsTrigger>
-                <TabsTrigger
-                  value="diploma"
-                  className="min-h-[42px] px-3 text-xs font-bold data-active:bg-brand-navy data-active:text-white rounded-lg justify-center"
-                >
+                <TabsTrigger value="diploma" className="min-h-[40px] px-3 text-xs font-semibold text-[#B6C3E0] data-active:bg-[#215AEF] data-active:text-white rounded-lg">
                   Adv. diplomas 13
                 </TabsTrigger>
-                <TabsTrigger
-                  value="bvoc"
-                  className="min-h-[42px] px-3 text-xs font-bold data-active:bg-brand-navy data-active:text-white rounded-lg justify-center"
-                >
+                <TabsTrigger value="bvoc" className="min-h-[40px] px-3 text-xs font-semibold text-[#B6C3E0] data-active:bg-[#215AEF] data-active:text-white rounded-lg">
                   B.Voc degrees 12
                 </TabsTrigger>
               </TabsList>
             </Tabs>
 
-            {/* Compare Button Trigger */}
             {compareList.length > 0 && (
               <Button
                 type="button"
                 onClick={() => setCompareOpen(true)}
-                className="btn-sun min-h-[44px] px-4 text-xs font-bold gap-2 self-start md:self-auto"
+                className="btn-electric min-h-[44px] px-4 text-xs gap-2 self-start md:self-auto"
               >
                 <Scales size={16} weight="bold" />
                 <span>Compare selected ({compareList.length}/3)</span>
@@ -257,20 +177,16 @@ function CoursesCatalogInner() {
             )}
           </div>
 
-          {/* Search, Track Chips, Duration, Fee & Sort */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
             <div className="relative lg:col-span-4">
-              <MagnifyingGlass
-                size={16}
-                className="text-slate absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              />
+              <MagnifyingGlass size={16} className="text-[#94A3C4] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Python, React, Data Analytics, MRI..."
-                aria-label="Search programs and tools"
-                className="pl-10 min-h-[44px] bg-white border-line text-base sm:text-sm text-brand-navy rounded-xl"
+                placeholder="Search Python, React, MRI..."
+                aria-label="Search programs"
+                className="pl-10 min-h-[44px] bg-[#040816] border-white/[0.14] text-base sm:text-sm text-white placeholder:text-[#94A3C4] rounded-xl"
               />
             </div>
 
@@ -279,12 +195,10 @@ function CoursesCatalogInner() {
                 value={durationFilter}
                 onChange={(e) => setDurationFilter(e.target.value)}
                 aria-label="Filter by duration"
-                className="w-full min-h-[44px] bg-white border border-line rounded-xl px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className="w-full min-h-[44px] bg-[#040816] border border-white/[0.14] rounded-xl px-3 text-base sm:text-xs font-semibold text-white"
               >
                 {durationOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
+                  <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>
             </div>
@@ -293,13 +207,11 @@ function CoursesCatalogInner() {
               <select
                 value={feeFilter}
                 onChange={(e) => setFeeFilter(e.target.value)}
-                aria-label="Filter by fee range"
-                className="w-full min-h-[44px] bg-white border border-line rounded-xl px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                aria-label="Filter by fee"
+                className="w-full min-h-[44px] bg-[#040816] border border-white/[0.14] rounded-xl px-3 text-base sm:text-xs font-semibold text-white"
               >
                 {feeRangeOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
+                  <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>
             </div>
@@ -307,11 +219,9 @@ function CoursesCatalogInner() {
             <div className="lg:col-span-2">
               <select
                 value={sortBy}
-                onChange={(e) =>
-                  setSortBy(e.target.value as "default" | "fee-asc" | "fee-desc" | "duration")
-                }
+                onChange={(e) => setSortBy(e.target.value as "default" | "fee-asc" | "fee-desc" | "duration")}
                 aria-label="Sort programs"
-                className="w-full min-h-[44px] bg-white border border-line rounded-xl px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className="w-full min-h-[44px] bg-[#040816] border border-white/[0.14] rounded-xl px-3 text-base sm:text-xs font-semibold text-white"
               >
                 <option value="default">Sort: Featured</option>
                 <option value="fee-asc">Fee: Low to High</option>
@@ -321,7 +231,6 @@ function CoursesCatalogInner() {
             </div>
           </div>
 
-          {/* Track Filter Pills */}
           <div className="flex items-center justify-between gap-3 pt-1">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
               {tracksList.map((track) => (
@@ -330,10 +239,10 @@ function CoursesCatalogInner() {
                   type="button"
                   onClick={() => setSelectedTrack(track)}
                   className={cn(
-                    "min-h-[40px] px-3.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors border",
+                    "min-h-[38px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors border",
                     selectedTrack === track
-                      ? "bg-brand-navy text-white border-brand-navy"
-                      : "bg-white text-slate hover:text-brand-navy border-line"
+                      ? "bg-[#38CFEA]/18 text-[#38CFEA] border-[#38CFEA]/45"
+                      : "bg-white/[0.04] text-[#B6C3E0] hover:text-white border-white/[0.1]"
                   )}
                 >
                   {track}
@@ -341,7 +250,7 @@ function CoursesCatalogInner() {
               ))}
             </div>
 
-            <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate shrink-0 tabular-nums">
+            <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3C4] shrink-0 tabular-nums">
               <SlidersHorizontal size={14} />
               <span>Showing {filteredPrograms.length} of 47</span>
             </span>
@@ -349,17 +258,27 @@ function CoursesCatalogInner() {
         </div>
       </section>
 
-      {/* Results Grid */}
-      <section className="py-12 px-4 sm:px-6 max-w-7xl mx-auto w-full flex-1">
+      {/* Cards Grid */}
+      <section className="py-12 px-4 sm:px-6 max-w-[1200px] mx-auto w-full flex-1">
         {filteredPrograms.length === 0 ? (
-          <div className="p-12 rounded-2xl bg-surface-subtle border border-line text-center space-y-4">
-            <GraduationCap size={36} className="mx-auto text-brand-primary" />
-            <h2 className="title-2 text-brand-navy">No matching programs found</h2>
-            <p className="body-4 text-slate max-w-md mx-auto">
-              Try clearing one of your track, duration, or search filters to view all 47 programs across certificates, diplomas, and B.Voc degrees.
+          <div className="glass-panel p-12 text-center space-y-4">
+            <GraduationCap size={36} className="mx-auto text-[#38CFEA]" />
+            <h2 className="title-2 text-white">No matching programs found</h2>
+            <p className="body-4 text-[#B6C3E0] max-w-md mx-auto">
+              Clear your filters to inspect all 47 programs.
             </p>
-            <Button type="button" onClick={resetFilters} className="btn-navy min-h-[44px] px-5 text-xs">
-              Reset all filters
+            <Button
+              type="button"
+              onClick={() => {
+                setProgramType("all");
+                setSelectedTrack("All");
+                setSearchQuery("");
+                setDurationFilter("all");
+                setFeeFilter("all");
+              }}
+              className="btn-electric min-h-[44px] px-5 text-xs"
+            >
+              Reset filters
             </Button>
           </div>
         ) : (
@@ -367,228 +286,120 @@ function CoursesCatalogInner() {
             {filteredPrograms.map((p) => {
               const isCompared = compareList.some((c) => c.id === p.id);
               const badgeColor = trackBadgeColors[p.track] || trackBadgeColors.Development;
-              const advanceDiff = p.advanceFeeNumber - p.smartFeeNumber;
-
               return (
-                <Card
+                <div
                   key={p.id}
-                  className="border border-line border-t-4 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden py-0 gap-0"
+                  className="glass-card border-t-2 overflow-hidden flex flex-col justify-between"
                   style={{ borderTopColor: badgeColor.bar }}
                 >
                   <div>
-                    <div className="relative aspect-[16/9] w-full bg-brand-tint overflow-hidden border-b border-line">
-                      <Image
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
-                      />
-                      <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                        <Badge className="bg-white/95 text-brand-navy border border-line text-[10px] font-bold">
+                    <div className="relative aspect-[16/9] w-full bg-[#070D24] border-b border-white/[0.08] overflow-hidden">
+                      <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" />
+                      <div className="absolute top-3 left-3 flex gap-1.5">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#040816]/85 border border-white/[0.14] text-white text-[10px] font-semibold">
                           {p.levelLabel}
-                        </Badge>
-                        {p.popular && (
-                          <Badge className="bg-brand-accent text-brand-navy text-[10px] font-bold">
-                            Popular
-                          </Badge>
-                        )}
+                        </span>
                       </div>
                     </div>
 
-                    <CardContent className="p-5 space-y-3">
+                    <div className="p-5 space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={cn(
-                            "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border",
-                            badgeColor.bg,
-                            badgeColor.text,
-                            badgeColor.border
-                          )}
-                        >
+                        <span className={cn("text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border", badgeColor.glassBg, badgeColor.glassText, badgeColor.glassBorder)}>
                           {p.track}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate font-medium">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#94A3C4]">
                           <Clock size={12} weight="bold" />
                           <span>{p.duration}</span>
                         </span>
                       </div>
 
-                      <h2 className="title-3 font-bold text-brand-navy leading-snug">
-                        <Link href={p.href} className="hover:text-brand-primary transition-colors">
-                          {p.name}
-                        </Link>
+                      <h2 className="title-3 text-white leading-snug">
+                        <Link href={p.href} className="hover:text-[#38CFEA] transition-colors">{p.name}</Link>
                       </h2>
 
-                      <p className="body-4 text-slate line-clamp-2">
-                        {p.description}
-                      </p>
-
-                      <div className="pt-2 border-t border-line/70">
-                        <span className="text-[10px] uppercase font-bold text-slate block mb-1">
-                          Tools and focus ({p.liveHours})
-                        </span>
-                        <p className="text-xs font-mono text-brand-navy line-clamp-1">
-                          {p.toolsSummary}
-                        </p>
+                      <div className="flex flex-wrap gap-1">
+                        {p.tools.slice(0, 3).map((tool) => (
+                          <span key={tool} className="text-[10px] px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.1] font-mono text-[#D4DFF7]">
+                            {tool}
+                          </span>
+                        ))}
                       </div>
-                    </CardContent>
+                    </div>
                   </div>
 
-                  {/* Card Footer */}
-                  <div className="p-5 pt-0 space-y-3">
-                    {p.kind === "short" ? (
-                      <div className="p-3 rounded-xl bg-surface-subtle border border-line flex items-center justify-between gap-2">
-                        <div>
-                          <span className="text-[10px] text-slate block">Smart</span>
-                          <span className="text-base font-bold font-mono text-brand-navy tabular-nums">
-                            {p.smartFee}
-                          </span>
-                        </div>
-                        <div className="text-center">
-                          <span className="text-[10px] text-ok font-bold bg-ok/10 px-2 py-0.5 rounded">
-                            +₹{advanceDiff.toLocaleString("en-IN")} interviews
-                          </span>
-                        </div>
-                        <div className="text-right">
-                          <span className="text-[10px] text-slate block">Advance</span>
-                          <span className="text-base font-bold font-mono text-brand-primary tabular-nums">
-                            {p.advanceFee}
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="p-3 rounded-xl bg-surface-subtle border border-line flex items-center justify-between">
-                        <div>
-                          <span className="text-[10px] text-slate block">
-                            {p.kind === "bvoc" ? "B.Voc Fee (3 years)" : "Programme Fee"}
-                          </span>
-                          <span className="text-base font-bold font-mono text-brand-navy tabular-nums">
-                            {p.smartFee}
-                          </span>
-                        </div>
-                        <span className="text-[11px] font-semibold text-ok">
-                          MIU UGC Partner
+                  <div className="p-5 pt-3 border-t border-white/[0.1] space-y-3 tabular-nums">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] uppercase text-[#94A3C4] font-semibold block">
+                          {p.kind === "short" ? "Smart Fee" : "Programme Fee"}
                         </span>
+                        <span className="font-mono text-base font-semibold text-white">{p.smartFee}</span>
                       </div>
-                    )}
+                      {p.kind === "short" && (
+                        <div className="text-right">
+                          <span className="text-[10px] uppercase text-[#38CFEA] font-semibold block">Advance</span>
+                          <span className="font-mono text-sm font-semibold text-[#38CFEA]">{p.advanceFee}</span>
+                        </div>
+                      )}
+                    </div>
 
                     <div className="flex items-center gap-2">
-                      <Link
-                        href={p.href}
-                        className="btn-navy flex-1 min-h-[44px] px-4 text-xs font-bold inline-flex items-center justify-center gap-1.5"
-                      >
+                      <Link href={p.href} className="btn-electric min-h-[42px] flex-1 text-xs inline-flex items-center justify-center gap-1.5">
                         <span>View program</span>
-                        <ArrowRight size={13} weight="bold" className="text-brand-accent" />
+                        <ArrowRight size={13} weight="bold" />
                       </Link>
                       <button
                         type="button"
                         onClick={() => toggleCompare(p)}
                         className={cn(
-                          "min-h-[44px] px-3.5 rounded-xl border text-xs font-bold transition-colors",
-                          isCompared
-                            ? "bg-brand-accent text-brand-navy border-brand-accent"
-                            : "bg-white text-brand-navy border-line hover:bg-brand-tint"
+                          "min-h-[42px] px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 transition-colors",
+                          isCompared ? "bg-[#38CFEA]/20 border-[#38CFEA] text-[#38CFEA]" : "bg-white/[0.05] border-white/[0.14] text-[#D4DFF7]"
                         )}
                       >
-                        {isCompared ? "Added" : "+ Compare"}
+                        {isCompared ? <CheckCircle size={14} weight="fill" /> : <Scales size={14} weight="bold" />}
+                        <span>{isCompared ? "Added" : "Compare"}</span>
                       </button>
                     </div>
                   </div>
-                </Card>
+                </div>
               );
             })}
           </div>
         )}
       </section>
 
-      {/* Compare Programs Sheet (up to 3) */}
-      <Sheet open={compareOpen && compareList.length > 0} onOpenChange={setCompareOpen}>
-        <SheetContent side="bottom" className="bg-white border-t-2 border-brand-navy max-h-[85dvh] overflow-y-auto">
-          <SheetHeader className="max-w-7xl mx-auto w-full pb-3 border-b border-line">
-            <div className="flex items-center justify-between pr-8">
-              <div>
-                <SheetTitle className="text-base font-bold text-brand-navy">
-                  Compare Programs ({compareList.length} of 3 selected)
-                </SheetTitle>
-                <p className="text-xs text-slate">
-                  Side by side comparison of tuition fee, duration, delivery mode, and tools.
-                </p>
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setCompareList([])}
-                className="min-h-[36px] text-xs"
-              >
-                Clear all
-              </Button>
-            </div>
+      <Sheet open={compareOpen} onOpenChange={setCompareOpen}>
+        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto bg-[#070D24] border-t border-white/[0.14] text-white p-6">
+          <SheetHeader className="pb-4 border-b border-white/[0.1] max-w-[1200px] mx-auto w-full text-left">
+            <SheetTitle className="title-2 text-white">Compare Selected Programs ({compareList.length}/3)</SheetTitle>
           </SheetHeader>
-
-          <div className="max-w-7xl mx-auto w-full py-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-            {compareList.map((p) => (
-              <div
-                key={p.id}
-                className="p-4 rounded-xl bg-surface-subtle border border-line relative flex flex-col justify-between gap-3"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleCompare(p)}
-                  aria-label={`Remove ${p.name}`}
-                  className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white border border-line inline-flex items-center justify-center text-slate hover:text-destructive"
-                >
-                  <X size={14} weight="bold" />
-                </button>
-
-                <div className="space-y-2 pr-8">
-                  <Badge variant="secondary" className="text-[10px]">
-                    {p.levelLabel} · {p.track}
-                  </Badge>
-                  <h3 className="text-sm font-bold text-brand-navy">{p.name}</h3>
+          <div className="max-w-[1200px] mx-auto w-full pt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {compareList.map((prog) => (
+              <div key={prog.id} className="glass-card p-5 space-y-3">
+                <h3 className="title-4 text-white">{prog.name}</h3>
+                <div className="text-xs text-[#B6C3E0] space-y-1.5 tabular-nums">
+                  <div>Duration: <strong className="text-white">{prog.duration}</strong></div>
+                  <div>Tuition: <strong className="font-mono text-[#38CFEA]">{prog.feeLabel}</strong></div>
+                  <div>Tools: <span className="text-[#D4DFF7]">{prog.tools.slice(0, 5).join(", ")}</span></div>
                 </div>
-
-                <div className="space-y-1.5 text-xs text-brand-navy border-t border-line pt-3">
-                  <div>
-                    <strong>Fee:</strong>{" "}
-                    <span className="font-mono tabular-nums">
-                      {p.kind === "short" ? `${p.smartFee} Smart / ${p.advanceFee} Advance` : p.smartFee}
-                    </span>
-                  </div>
-                  <div>
-                    <strong>Duration:</strong> {p.duration} ({p.liveHours})
-                  </div>
-                  <div className="text-slate">
-                    <strong>Tools:</strong> {p.tools.slice(0, 6).join(", ")}
-                  </div>
-                </div>
-
-                <Link
-                  href={p.href}
-                  onClick={() => setCompareOpen(false)}
-                  className="btn-navy min-h-[40px] w-full text-xs font-bold inline-flex items-center justify-center gap-1"
-                >
-                  <span>Open program page</span>
-                  <ArrowRight size={12} weight="bold" />
+                <Link href={prog.href} className="btn-electric min-h-[40px] w-full text-xs inline-flex items-center justify-center">
+                  Open program page
                 </Link>
               </div>
             ))}
           </div>
         </SheetContent>
       </Sheet>
-    </>
+
+      <Footer />
+    </main>
   );
 }
 
 export default function CoursesCatalogPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-white text-brand-navy flex flex-col justify-between">
-      <Navbar />
-      <Suspense fallback={<div className="max-w-7xl mx-auto py-20 px-4 text-sm text-slate">Loading 47 programs...</div>}>
-        <CoursesCatalogInner />
-      </Suspense>
-      <Footer />
-    </main>
+    <Suspense fallback={<div className="min-h-screen bg-[#040816]" />}>
+      <CoursesCatalogContent />
+    </Suspense>
   );
 }

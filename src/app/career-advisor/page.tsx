@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookOpen, ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { EyebrowTag } from "@/components/ui/GlassPanel";
 
 const guidedTopics = [
   {
@@ -37,7 +38,7 @@ const guidedTopics = [
     q: "What should a 12th pass student choose for a full university degree?",
     track: "UGC Recognised B.Voc Degree (MIU)",
     course: "B.Voc in Software Development, Data Analytics, or Health Sciences (3 years)",
-    href: "/miu",
+    href: "/bvoc",
     details:
       "Our 3 year Bachelor of Vocation programs with Manipur International University follow a 60% skills and 40% general education split aligned to NSQF levels 4 to 7 with yearly Diploma and Advanced Diploma exits.",
     outcomes: [
@@ -66,27 +67,30 @@ export default function CareerAdvisorPage() {
   const current = guidedTopics[selectedIdx];
 
   return (
-    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
       <Navbar />
 
-      <header className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
-        <div className="max-w-5xl mx-auto space-y-4">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#CAD2E8] flex items-center gap-2">
-            <Link href="/" className="hover:text-white">Home</Link>
+      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
+        <div className="ambient-glow-hero" aria-hidden="true" />
+        <div className="max-w-5xl mx-auto space-y-4 relative z-10">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex items-center gap-2">
+            <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
+              Home
+            </Link>
             <span>/</span>
-            <span className="text-brand-accent font-semibold">Guided pathway FAQ</span>
+            <span className="text-[#38CFEA] font-semibold">Guided pathway FAQ</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-accent text-xs font-bold">
-            <BookOpen size={15} weight="bold" />
+          <EyebrowTag>
+            <BookOpen size={14} weight="bold" className="mr-1.5" />
             <span>Guided FAQ &amp; Program Finder</span>
-          </div>
+          </EyebrowTag>
 
-          <h1 className="heading-1 hero-text-gradient font-bold max-w-3xl">
-            Guided career pathway FAQ
+          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
+            Guided <span className="hero-text-gradient">career pathway</span> FAQ
           </h1>
 
-          <p className="body-2 text-[#E6EAF5] max-w-2xl prose-justify">
+          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
             Select a learner background below to compare verified Learners Track short programs, MIU Advanced Diplomas, and UGC recognised B.Voc degrees. For bespoke counselling, connect directly with our academic advisors.
           </p>
         </div>
@@ -95,7 +99,7 @@ export default function CareerAdvisorPage() {
       <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto w-full flex-1 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Question List */}
-          <div className="lg:col-span-5 space-y-2.5" role="tablist" aria-label="Guided career questions">
+          <div className="lg:col-span-5 space-y-3" role="tablist" aria-label="Guided career questions">
             {guidedTopics.map((item, idx) => {
               const active = idx === selectedIdx;
               return (
@@ -105,10 +109,10 @@ export default function CareerAdvisorPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedIdx(idx)}
-                  className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-bold transition-colors min-h-[56px] ${
+                  className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition-colors min-h-[56px] ${
                     active
-                      ? "bg-brand-navy text-white border-brand-navy shadow-sm"
-                      : "bg-white text-brand-navy border-line hover:border-brand-primary/50"
+                      ? "bg-[#215AEF] text-white border-[#38CFEA]/55 shadow-sm"
+                      : "glass-card text-[#D4DFF7] hover:border-[#38CFEA]/45"
                   }`}
                 >
                   {item.q}
@@ -120,39 +124,39 @@ export default function CareerAdvisorPage() {
           {/* Detail Recommendation Panel */}
           <div
             role="tabpanel"
-            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white border border-line shadow-xs space-y-5"
+            className="lg:col-span-7 glass-panel p-6 sm:p-8 space-y-5"
           >
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-primary block mb-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38CFEA] block mb-1">
                 {current.track}
               </span>
-              <h2 className="title-2 font-bold text-brand-navy">{current.course}</h2>
+              <h2 className="title-2 font-semibold text-white">{current.course}</h2>
             </div>
 
-            <p className="body-3 text-slate leading-relaxed prose-justify">
+            <p className="body-3 text-[#C7D4F2] leading-relaxed prose-justify">
               {current.details}
             </p>
 
-            <ul className="space-y-2.5 pt-2 border-t border-line">
+            <ul className="space-y-2.5 pt-3 border-t border-white/10">
               {current.outcomes.map((o) => (
-                <li key={o} className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-navy">
-                  <CheckCircle size={17} weight="fill" className="text-[#0F7B57] shrink-0 mt-0.5" />
+                <li key={o} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#D9E3FA]">
+                  <CheckCircle size={17} weight="fill" className="text-[#4AE0AD] shrink-0 mt-0.5" />
                   <span>{o}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-4 border-t border-line flex flex-wrap gap-3">
+            <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
               <Link
                 href={current.href}
-                className="btn-navy min-h-[44px] px-5 py-2.5 text-xs font-bold inline-flex items-center gap-2"
+                className="btn-glass min-h-[44px] px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2 rounded-xl"
               >
                 <span>Inspect program details</span>
-                <ArrowRight size={14} weight="bold" className="text-brand-accent" />
+                <ArrowRight size={14} weight="bold" className="text-[#38CFEA]" />
               </Link>
               <Link
                 href="/book-demo"
-                className="btn-sun min-h-[44px] px-5 py-2.5 text-xs font-bold inline-flex items-center gap-2"
+                className="btn-electric min-h-[44px] px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2 rounded-xl"
               >
                 <span>Speak with a human counsellor</span>
               </Link>

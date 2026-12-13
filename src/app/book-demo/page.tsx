@@ -7,6 +7,7 @@ import { allPrograms } from "@/lib/programs";
 import { submitLead, getLeadLinks } from "@/lib/submitLead";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { EyebrowTag } from "@/components/ui/GlassPanel";
 
 const demoTimeSlots = ["11:00", "15:00", "18:00", "20:00"] as const;
 
@@ -91,23 +92,24 @@ export default function BookDemoPage() {
   }).mailtoUrl;
 
   return (
-    <main id="main-content" className="min-h-screen bg-surface-subtle text-brand-navy flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
       <Navbar />
 
-      <header className="bg-brand-navy text-white py-12 sm:py-16 px-4 sm:px-6 border-b border-surface-dark-border">
-        <div className="max-w-5xl mx-auto text-center space-y-3">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#CAD2E8] flex items-center justify-center gap-2">
-            <Link href="/" className="hover:text-white">Home</Link>
+      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
+        <div className="ambient-glow-hero" aria-hidden="true" />
+        <div className="max-w-5xl mx-auto text-center space-y-4 relative z-10">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex items-center justify-center gap-2">
+            <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
+              Home
+            </Link>
             <span>/</span>
-            <span className="text-brand-accent font-semibold">Book free demo</span>
+            <span className="text-[#38CFEA] font-semibold">Book free demo</span>
           </nav>
-          <span className="text-xs uppercase font-bold text-brand-accent tracking-wider block">
-            45 Minute Live Mentor Session · Daily Slots in IST
-          </span>
-          <h1 className="heading-1 hero-text-gradient font-bold">
-            Book a free live demo class
+          <EyebrowTag>45 Minute Live Mentor Session · Daily Slots in IST</EyebrowTag>
+          <h1 className="heading-1 font-semibold text-balance">
+            Book a <span className="hero-text-gradient">free live demo class</span>
           </h1>
-          <p className="body-2 text-[#E6EAF5] max-w-xl mx-auto prose-justify">
+          <p className="body-2 text-[#C7D4F2] max-w-xl mx-auto prose-justify">
             Pick an upcoming date and time slot (11:00, 15:00, 18:00, or 20:00 IST) to experience a live class and academic counselling across any of our 47 programs.
           </p>
         </div>
@@ -116,25 +118,25 @@ export default function BookDemoPage() {
       <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Compact Admissions 4-Step Block (replaces old /admissions) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-6 rounded-2xl bg-white border border-line space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-primary block">
+          <div className="glass-panel p-6 sm:p-7 space-y-4">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38CFEA] block">
               Admissions process
             </span>
-            <h2 className="heading-3 text-brand-navy">How admissions work</h2>
+            <h2 className="heading-3 text-white font-semibold">How admissions work</h2>
             <div className="space-y-3">
               {admissionsSteps.map((s) => (
-                <div key={s.step} className="p-3.5 rounded-xl bg-surface-subtle border border-line flex items-start gap-3">
-                  <span className="font-mono text-sm font-bold text-brand-primary shrink-0 mt-0.5 tabular-nums">
+                <div key={s.step} className="glass-card p-4 flex items-start gap-3">
+                  <span className="font-mono text-sm font-semibold text-[#38CFEA] shrink-0 mt-0.5 tabular-nums">
                     {s.step}
                   </span>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-brand-navy">{s.title}</h3>
-                    <p className="text-xs text-slate mt-0.5">{s.desc}</p>
+                    <h3 className="text-xs sm:text-sm font-semibold text-white">{s.title}</h3>
+                    <p className="text-xs text-[#C7D4F2] mt-0.5 leading-relaxed">{s.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="pt-2 border-t border-line flex items-center gap-2 text-xs text-[#0F7B57] font-semibold">
+            <div className="pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-[#4AE0AD] font-semibold">
               <CheckCircle size={15} weight="fill" />
               <span>EMI available across programs · No upfront payment for demo</span>
             </div>
@@ -142,24 +144,24 @@ export default function BookDemoPage() {
         </div>
 
         {/* Right: Real Slot Picker + WhatsApp Submission */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white border border-line shadow-sm">
+        <div className="lg:col-span-7 glass-panel p-6 sm:p-8">
           <form onSubmit={handleBooking} noValidate className="space-y-6">
             {/* Day Selection */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase font-bold text-brand-navy flex items-center gap-1.5">
-                  <Calendar size={14} weight="bold" className="text-brand-primary" />
+                <span className="text-xs uppercase font-semibold text-[#D4DFF7] flex items-center gap-1.5">
+                  <Calendar size={14} weight="bold" className="text-[#38CFEA]" />
                   <span>1. Select session day (IST)</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowMoreDays((v) => !v)}
-                  className="text-xs font-bold text-brand-primary hover:underline"
+                  className="text-xs font-semibold text-[#38CFEA] hover:text-white min-h-[44px] px-2"
                 >
                   {showMoreDays ? "Show next 3 days" : "More days"}
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {days.map((d) => {
                   const active = selectedDay === d.label;
                   return (
@@ -167,10 +169,10 @@ export default function BookDemoPage() {
                       key={d.id}
                       type="button"
                       onClick={() => setSelectedDay(d.label)}
-                      className={`min-h-[44px] px-3 py-2 rounded-xl border text-left text-xs font-bold transition-colors ${
+                      className={`min-h-[46px] px-3.5 py-2.5 rounded-xl border text-left text-xs font-semibold transition-colors ${
                         active
-                          ? "bg-brand-navy text-white border-brand-navy"
-                          : "bg-surface-subtle text-brand-navy border-line hover:border-brand-primary"
+                          ? "bg-[#215AEF] text-white border-[#38CFEA]/50"
+                          : "bg-[#070D24]/80 text-[#C7D4F2] border-white/15 hover:border-[#38CFEA]/50"
                       }`}
                     >
                       {d.label}
@@ -182,11 +184,11 @@ export default function BookDemoPage() {
 
             {/* Time Slots */}
             <div className="space-y-2">
-              <span className="text-xs uppercase font-bold text-brand-navy flex items-center gap-1.5">
-                <Clock size={14} weight="bold" className="text-brand-primary" />
+              <span className="text-xs uppercase font-semibold text-[#D4DFF7] flex items-center gap-1.5">
+                <Clock size={14} weight="bold" className="text-[#38CFEA]" />
                 <span>2. Select demo time (45 mins · IST)</span>
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {demoTimeSlots.map((slot) => {
                   const active = selectedTime === slot;
                   return (
@@ -194,10 +196,10 @@ export default function BookDemoPage() {
                       key={slot}
                       type="button"
                       onClick={() => setSelectedTime(slot)}
-                      className={`min-h-[44px] rounded-xl font-mono text-xs font-bold border transition-colors tabular-nums ${
+                      className={`min-h-[46px] rounded-xl font-mono text-xs font-semibold border transition-colors tabular-nums ${
                         active
-                          ? "bg-brand-primary text-white border-brand-primary"
-                          : "bg-surface-subtle text-brand-navy border-line hover:border-brand-primary"
+                          ? "bg-[#215AEF] text-white border-[#38CFEA]/50"
+                          : "bg-[#070D24]/80 text-[#C7D4F2] border-white/15 hover:border-[#38CFEA]/50"
                       }`}
                     >
                       {slot} IST
@@ -209,38 +211,38 @@ export default function BookDemoPage() {
 
             {/* Grouped 47-Program Selector */}
             <div className="space-y-1.5">
-              <label htmlFor="book-demo-program" className="text-xs uppercase font-bold text-brand-navy block">
+              <label htmlFor="book-demo-program" className="text-xs uppercase font-semibold text-[#D4DFF7] block">
                 3. Select program (all 47)
               </label>
               <select
                 id="book-demo-program"
                 value={program}
                 onChange={(e) => setProgram(e.target.value)}
-                className="w-full min-h-[48px] px-3.5 rounded-xl bg-surface-subtle border border-line text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className="w-full min-h-[48px] px-3.5 rounded-xl bg-[#070D24] border border-white/15 text-base sm:text-xs font-medium text-white focus:outline-none focus:border-[#38CFEA]"
               >
-                <optgroup label="Short Programs (22)">
+                <optgroup label="Short Programs (22)" className="bg-[#070D24] text-white">
                   {allPrograms
                     .filter((p) => p.kind === "short")
                     .map((p) => (
-                      <option key={p.id} value={p.slug}>
+                      <option key={p.id} value={p.slug} className="bg-[#070D24] text-white">
                         {p.name} ({p.smartFee})
                       </option>
                     ))}
                 </optgroup>
-                <optgroup label="Advanced Diplomas with MIU (13)">
+                <optgroup label="Advanced Diplomas with MIU (13)" className="bg-[#070D24] text-white">
                   {allPrograms
                     .filter((p) => p.kind === "diploma")
                     .map((p) => (
-                      <option key={p.id} value={p.slug}>
+                      <option key={p.id} value={p.slug} className="bg-[#070D24] text-white">
                         {p.name} ({p.smartFee})
                       </option>
                     ))}
                 </optgroup>
-                <optgroup label="UGC Recognised B.Voc Degrees with MIU (12)">
+                <optgroup label="UGC Recognised B.Voc Degrees with MIU (12)" className="bg-[#070D24] text-white">
                   {allPrograms
                     .filter((p) => p.kind === "bvoc")
                     .map((p) => (
-                      <option key={p.id} value={p.slug}>
+                      <option key={p.id} value={p.slug} className="bg-[#070D24] text-white">
                         {p.name}
                       </option>
                     ))}
@@ -248,10 +250,10 @@ export default function BookDemoPage() {
               </select>
             </div>
 
-            {/* Learner Inputs (16px height-safe) */}
+            {/* Learner Inputs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1">
-                <label htmlFor="demo-name" className="text-xs font-bold text-brand-navy block">
+              <div className="space-y-1.5">
+                <label htmlFor="demo-name" className="text-xs font-semibold text-[#D4DFF7] block">
                   Full name
                 </label>
                 <input
@@ -262,13 +264,13 @@ export default function BookDemoPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full min-h-[48px] px-3.5 rounded-xl bg-surface-subtle border border-line text-base text-brand-navy"
+                  className="w-full min-h-[48px] px-3.5 rounded-xl bg-[#070D24]/90 border border-white/15 text-base text-white placeholder:text-[#94A3C4] focus:outline-none focus:border-[#38CFEA]"
                 />
-                {errors.name && <p className="text-xs text-red-600 font-medium">{errors.name}</p>}
+                {errors.name && <p className="text-xs text-red-400 font-medium">{errors.name}</p>}
               </div>
 
-              <div className="space-y-1">
-                <label htmlFor="demo-mobile" className="text-xs font-bold text-brand-navy block">
+              <div className="space-y-1.5">
+                <label htmlFor="demo-mobile" className="text-xs font-semibold text-[#D4DFF7] block">
                   Mobile number (WhatsApp)
                 </label>
                 <input
@@ -279,14 +281,14 @@ export default function BookDemoPage() {
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="10 digit mobile"
-                  className="w-full min-h-[48px] px-3.5 rounded-xl bg-surface-subtle border border-line text-base font-mono text-brand-navy"
+                  className="w-full min-h-[48px] px-3.5 rounded-xl bg-[#070D24]/90 border border-white/15 text-base font-mono text-white placeholder:text-[#94A3C4] focus:outline-none focus:border-[#38CFEA]"
                 />
-                {errors.mobile && <p className="text-xs text-red-600 font-medium">{errors.mobile}</p>}
+                {errors.mobile && <p className="text-xs text-red-400 font-medium">{errors.mobile}</p>}
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label htmlFor="demo-email" className="text-xs font-bold text-brand-navy block">
+            <div className="space-y-1.5">
+              <label htmlFor="demo-email" className="text-xs font-semibold text-[#D4DFF7] block">
                 Email address (optional)
               </label>
               <input
@@ -296,23 +298,23 @@ export default function BookDemoPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[48px] px-3.5 rounded-xl bg-surface-subtle border border-line text-base text-brand-navy"
+                className="w-full min-h-[48px] px-3.5 rounded-xl bg-[#070D24]/90 border border-white/15 text-base text-white placeholder:text-[#94A3C4] focus:outline-none focus:border-[#38CFEA]"
               />
-              {errors.email && <p className="text-xs text-red-600 font-medium">{errors.email}</p>}
+              {errors.email && <p className="text-xs text-red-400 font-medium">{errors.email}</p>}
             </div>
 
             <div className="space-y-3">
               <button
                 type="submit"
-                className="btn-sun min-h-[48px] w-full text-sm font-bold inline-flex items-center justify-center gap-2"
+                className="btn-electric min-h-[48px] w-full text-sm font-semibold inline-flex items-center justify-center gap-2 rounded-xl"
               >
-                <WhatsappLogo size={18} weight="fill" className="text-brand-navy" />
+                <WhatsappLogo size={18} weight="fill" />
                 <span>Send on WhatsApp</span>
               </button>
 
               <a
                 href={mailFallback}
-                className="min-h-[40px] w-full text-xs font-semibold text-brand-primary hover:underline inline-flex items-center justify-center gap-1.5"
+                className="min-h-[44px] w-full text-xs font-semibold text-[#38CFEA] hover:text-white inline-flex items-center justify-center gap-1.5"
               >
                 <EnvelopeSimple size={14} weight="bold" />
                 <span>Or email slot request to support@learnerstrack.com</span>
@@ -320,7 +322,7 @@ export default function BookDemoPage() {
             </div>
 
             {sentNotice && (
-              <div className="p-3.5 rounded-xl bg-brand-tint border border-brand-primary/20 text-xs font-semibold text-brand-navy text-center">
+              <div className="p-3.5 rounded-xl bg-[#38CFEA]/12 border border-[#38CFEA]/30 text-xs font-semibold text-[#9EF0FF] text-center">
                 {sentNotice}
               </div>
             )}

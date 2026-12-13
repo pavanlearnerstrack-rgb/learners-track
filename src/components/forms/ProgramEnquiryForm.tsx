@@ -5,8 +5,7 @@ import Link from "next/link";
 import { WhatsappLogo, EnvelopeSimple, Phone } from "@phosphor-icons/react";
 import { shortPrograms, diplomaCatalog, bvocCatalog } from "@/lib/programs";
 import { getLeadLinks, LeadPayload } from "@/lib/submitLead";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 const qualificationOptions = [
   "10th / SSC",
@@ -50,6 +49,7 @@ interface ProgramEnquiryFormProps {
   heading?: string;
   subheading?: string;
   compact?: boolean;
+  variant?: "glass" | "paper";
 }
 
 export default function ProgramEnquiryForm({
@@ -58,6 +58,7 @@ export default function ProgramEnquiryForm({
   heading = "Get the full syllabus and counselling call",
   subheading = "Share your details and connect directly with our academic team on WhatsApp or email. We reply within one working day.",
   compact = false,
+  variant = "glass",
 }: ProgramEnquiryFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -68,6 +69,8 @@ export default function ProgramEnquiryForm({
   const [startTiming, setStartTiming] = useState("Immediately");
   const [consent, setConsent] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const isGlass = variant === "glass";
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -108,94 +111,125 @@ export default function ProgramEnquiryForm({
 
   const mailtoHref = getLeadLinks(buildPayload()).mailtoUrl;
 
+  const inputCls = cn(
+    "w-full h-12 rounded-xl border px-3.5 text-base sm:text-sm font-medium focus:outline-none transition-colors",
+    isGlass
+      ? "bg-[#070D24]/90 border-white/[0.15] text-white placeholder:text-[#94A3C4] focus:border-[#38CFEA]"
+      : "bg-white border-[#DCE3F1] text-[#070D24] placeholder:text-[#64748B] focus:border-[#215AEF]"
+  );
+
+  const labelCls = cn(
+    "text-xs font-semibold block",
+    isGlass ? "text-[#D4DFF7]" : "text-[#070D24]"
+  );
+
+  const optionCls = isGlass ? "bg-[#070D24] text-white" : "bg-white text-[#070D24]";
+
   return (
-    <div className="rounded-2xl bg-white border border-line p-6 sm:p-8 shadow-sm">
+    <div
+      className={cn(
+        isGlass
+          ? "glass-panel p-6 sm:p-8"
+          : "surface-paper rounded-3xl border border-[#DCE3F1] p-6 sm:p-8 shadow-sm"
+      )}
+    >
       <div className="mb-6">
-        <span className="text-[11px] uppercase tracking-wider font-bold text-brand-primary block mb-1">
+        <span
+          className={cn(
+            "text-[11px] uppercase tracking-[0.14em] font-semibold block mb-1.5",
+            isGlass ? "text-[#38CFEA]" : "text-[#215AEF]"
+          )}
+        >
           Admissions &amp; Counselling Desk
         </span>
-        <h3 className="title-1 font-bold text-brand-navy">{heading}</h3>
-        <p className="body-4 text-slate mt-1">{subheading}</p>
+        <h3 className={cn("title-1 font-semibold", isGlass ? "text-white" : "text-[#070D24]")}>
+          {heading}
+        </h3>
+        <p className={cn("body-4 mt-1.5", isGlass ? "text-[#B6C3E0]" : "text-[#334155]")}>
+          {subheading}
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label htmlFor={`enq-name-${source}`} className="text-xs font-bold text-brand-navy">
+            <label htmlFor={`enq-name-${source}`} className={labelCls}>
               Full name *
-            </Label>
-            <Input
+            </label>
+            <input
               id={`enq-name-${source}`}
               type="text"
               autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your full name"
-              className="h-12 text-base sm:text-sm bg-surface-subtle border-line text-brand-navy"
+              className={inputCls}
             />
-            {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+            {errors.name && <p className="text-xs text-red-400">{errors.name}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor={`enq-phone-${source}`} className="text-xs font-bold text-brand-navy">
+            <label htmlFor={`enq-phone-${source}`} className={labelCls}>
               Mobile number (WhatsApp) *
-            </Label>
-            <Input
+            </label>
+            <input
               id={`enq-phone-${source}`}
               type="tel"
               autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="10 digit mobile number"
-              className="h-12 text-base sm:text-sm bg-surface-subtle border-line text-brand-navy font-mono"
+              className={cn(inputCls, "font-mono")}
             />
-            {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+            {errors.phone && <p className="text-xs text-red-400">{errors.phone}</p>}
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label htmlFor={`enq-email-${source}`} className="text-xs font-bold text-brand-navy">
+            <label htmlFor={`enq-email-${source}`} className={labelCls}>
               Email address *
-            </Label>
-            <Input
+            </label>
+            <input
               id={`enq-email-${source}`}
               type="email"
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="h-12 text-base sm:text-sm bg-surface-subtle border-line text-brand-navy"
+              className={inputCls}
             />
-            {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+            {errors.email && <p className="text-xs text-red-400">{errors.email}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor={`enq-program-${source}`} className="text-xs font-bold text-brand-navy">
+            <label htmlFor={`enq-program-${source}`} className={labelCls}>
               Program of interest (47 total) *
-            </Label>
+            </label>
             <select
               id={`enq-program-${source}`}
               value={program}
               onChange={(e) => setProgram(e.target.value)}
-              className="w-full h-12 rounded-xl border border-line bg-surface-subtle px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+              className={inputCls}
             >
-              <option value="guidance">I need guidance choosing</option>
-              <optgroup label="Short Programs (22)">
+              <option value="guidance" className={optionCls}>
+                I need guidance choosing
+              </option>
+              <optgroup label="Short Programs (22)" className={optionCls}>
                 {shortPrograms.map((p) => (
                   <option key={p.id} value={p.slug}>
                     {p.name} ({p.smartFee})
                   </option>
                 ))}
               </optgroup>
-              <optgroup label="Advanced Diplomas & Certifications (13)">
+              <optgroup label="Advanced Diplomas & Certifications (13)" className={optionCls}>
                 {diplomaCatalog.map((d) => (
                   <option key={d.id} value={d.slug}>
                     {d.name} ({d.smartFee})
                   </option>
                 ))}
               </optgroup>
-              <optgroup label="B.Voc Degrees with MIU (12)">
+              <optgroup label="B.Voc Degrees with MIU (12)" className={optionCls}>
                 {bvocCatalog.map((b) => (
                   <option key={b.id} value={b.slug}>
                     {b.name} (B.Voc · ₹1,80,000)
@@ -209,76 +243,93 @@ export default function ProgramEnquiryForm({
         {!compact && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor={`enq-qual-${source}`} className="text-xs font-bold text-brand-navy">
+              <label htmlFor={`enq-qual-${source}`} className={labelCls}>
                 Qualification
-              </Label>
+              </label>
               <select
                 id={`enq-qual-${source}`}
                 value={qualification}
                 onChange={(e) => setQualification(e.target.value)}
-                className="w-full h-12 rounded-xl border border-line bg-surface-subtle px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className={inputCls}
               >
                 {qualificationOptions.map((q) => (
-                  <option key={q} value={q}>{q}</option>
+                  <option key={q} value={q} className={optionCls}>
+                    {q}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor={`enq-city-${source}`} className="text-xs font-bold text-brand-navy">
+              <label htmlFor={`enq-city-${source}`} className={labelCls}>
                 City
-              </Label>
+              </label>
               <select
                 id={`enq-city-${source}`}
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full h-12 rounded-xl border border-line bg-surface-subtle px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className={inputCls}
               >
                 {cityOptions.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c} className={optionCls}>
+                    {c}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor={`enq-start-${source}`} className="text-xs font-bold text-brand-navy">
+              <label htmlFor={`enq-start-${source}`} className={labelCls}>
                 When to start
-              </Label>
+              </label>
               <select
                 id={`enq-start-${source}`}
                 value={startTiming}
                 onChange={(e) => setStartTiming(e.target.value)}
-                className="w-full h-12 rounded-xl border border-line bg-surface-subtle px-3 text-base sm:text-xs font-semibold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                className={inputCls}
               >
                 {startOptions.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s} className={optionCls}>
+                    {s}
+                  </option>
                 ))}
               </select>
             </div>
           </div>
         )}
 
-        <label className="flex items-start gap-2.5 text-xs text-slate pt-1 cursor-pointer">
+        <label
+          className={cn(
+            "flex items-start gap-2.5 text-xs pt-1 cursor-pointer",
+            isGlass ? "text-[#B6C3E0]" : "text-[#334155]"
+          )}
+        >
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 w-4 h-4 accent-[#0A1540] rounded"
+            className="mt-0.5 w-4 h-4 accent-[#2F6BFF] rounded"
           />
           <span>
             I agree to share my enquiry details with Learners Track under our{" "}
-            <Link href="/privacy-policy" className="text-brand-primary font-semibold underline">
+            <Link
+              href="/privacy-policy"
+              className={cn(
+                "font-semibold underline",
+                isGlass ? "text-[#38CFEA]" : "text-[#215AEF]"
+              )}
+            >
               Privacy policy
             </Link>
             .
           </span>
         </label>
-        {errors.consent && <p className="text-xs text-destructive">{errors.consent}</p>}
+        {errors.consent && <p className="text-xs text-red-400">{errors.consent}</p>}
 
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <button
             type="submit"
-            className="btn-sun flex-1 min-h-[48px] px-5 text-sm font-bold inline-flex items-center justify-center gap-2"
+            className="btn-electric flex-1 min-h-[48px] px-5 text-sm inline-flex items-center justify-center gap-2"
           >
             <WhatsappLogo size={18} weight="fill" />
             <span>Send on WhatsApp</span>
@@ -286,16 +337,34 @@ export default function ProgramEnquiryForm({
 
           <a
             href={mailtoHref}
-            className="min-h-[48px] px-5 rounded-xl border border-line bg-surface-subtle hover:bg-brand-tint text-brand-navy text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors"
+            className={cn(
+              "min-h-[48px] px-5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors",
+              isGlass
+                ? "btn-glass"
+                : "border border-[#DCE3F1] bg-white hover:bg-[#E8EEF8] text-[#070D24]"
+            )}
           >
             <EnvelopeSimple size={16} weight="bold" />
             <span>Email support</span>
           </a>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate pt-2 border-t border-line">
-          <span>We reply within one working day. No fake automated submission.</span>
-          <a href="tel:+919646362327" className="inline-flex items-center gap-1 font-bold text-brand-navy hover:underline">
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-2 text-[11px] pt-3 border-t",
+            isGlass
+              ? "text-[#94A3C4] border-white/[0.1]"
+              : "text-[#475569] border-[#DCE3F1]"
+          )}
+        >
+          <span>Direct academic response within one working day.</span>
+          <a
+            href="tel:+919646362327"
+            className={cn(
+              "inline-flex items-center gap-1 font-semibold hover:underline font-mono tabular-nums",
+              isGlass ? "text-white" : "text-[#070D24]"
+            )}
+          >
             <Phone size={12} weight="bold" />
             <span>+91 9646362327</span>
           </a>
