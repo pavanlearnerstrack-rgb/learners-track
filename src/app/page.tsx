@@ -1,16 +1,15 @@
-import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ThreePathsSection from "@/components/home/ThreePathsSection";
-import ProgramsTeaser from "@/components/home/ProgramsTeaser";
-import TaglineReveal from "@/components/TaglineReveal";
-import WhyChooseSection from "@/components/home/WhyChooseSection";
-import PlansTeaser from "@/components/home/PlansTeaser";
-import BVocTeaser from "@/components/home/BVocTeaser";
+import TrackShowcaseSection from "@/components/home/TrackShowcaseSection";
+import FeaturedProgramsSection from "@/components/home/FeaturedProgramsSection";
+import StatsBandSection from "@/components/home/StatsBandSection";
+import UniversityPartnershipSection from "@/components/home/UniversityPartnershipSection";
 import JourneyTeaser from "@/components/home/JourneyTeaser";
+import PlansTeaser from "@/components/home/PlansTeaser";
 import CertificatesTeaser from "@/components/home/CertificatesTeaser";
 import MOUCollegesTeaser from "@/components/home/MOUCollegesTeaser";
-import BenefitsAndStatsSection from "@/components/home/BenefitsAndStatsSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
 import HomeBlogAndFAQSection from "@/components/home/HomeBlogAndFAQSection";
 import FinalCTA from "@/components/home/FinalCTA";
 import Footer from "@/components/Footer";
@@ -20,21 +19,20 @@ export default function Home() {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-white text-brand-navy flex flex-col selection:bg-brand-accent selection:text-brand-navy"
+      className="min-h-screen bg-[#040816] text-white flex flex-col selection:bg-[#2F6BFF] selection:text-white"
     >
-      <AnnouncementBar />
       <Navbar />
       <Hero />
       <ThreePathsSection />
-      <ProgramsTeaser />
-      <TaglineReveal />
-      <WhyChooseSection />
-      <PlansTeaser />
-      <BVocTeaser />
+      <TrackShowcaseSection />
+      <FeaturedProgramsSection />
+      <StatsBandSection />
+      <UniversityPartnershipSection />
       <JourneyTeaser />
+      <PlansTeaser />
       <CertificatesTeaser />
       <MOUCollegesTeaser />
-      <BenefitsAndStatsSection />
+      <TestimonialsSection />
       <HomeBlogAndFAQSection />
       <FinalCTA />
       <Footer />

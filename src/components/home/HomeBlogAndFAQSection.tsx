@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, PhoneCall, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { blogArticles } from "@/data/blog";
 import { safeJsonLd } from "@/lib/safeJsonLd";
+import { EyebrowTag } from "@/components/ui/GlassPanel";
 import {
   Accordion,
   AccordionContent,
@@ -17,11 +18,11 @@ const originalFaqs = [
   },
   {
     q: "Is there a free demo class?",
-    a: "Yes. Every program has a free live demo class with a mentor. Book a slot on the Book a demo page and you get instant WhatsApp or email confirmation.",
+    a: "Yes. Every program has a free live demo class with a mentor. Book a slot on the Book a demo page to confirm your 11:00, 15:00, 18:00, or 20:00 IST session.",
   },
   {
     q: "How much do the programs cost?",
-    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Data Science is ₹6,999 (Smart) or ₹8,999 (Advance). EMI support is available through the counselling team.",
+    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Data Science is ₹6,999 (Smart) or ₹8,999 (Advance). Advanced Diplomas run from ₹47,000 to ₹80,000, and MIU B.Voc degrees carry a ₹1,80,000 total programme fee. EMI support is available.",
   },
   {
     q: "What is the difference between Smart Learning and Advance Learning?",
@@ -37,7 +38,7 @@ const originalFaqs = [
   },
   {
     q: "Are the certificates verifiable?",
-    a: "Yes. Completion certificates carry a unique roll number that employers can review via our verification portal, and degree transcripts follow Manipur International University verification standards.",
+    a: "Yes. Completion certificates carry a unique identifier employers can inspect via our Verify portal, and degree transcripts follow Manipur International University verification standards.",
   },
 ];
 
@@ -67,31 +68,27 @@ export default function HomeBlogAndFAQSection() {
   return (
     <section
       aria-label="Career guides and frequently asked questions"
-      className="py-14 sm:py-20 px-4 sm:px-6 bg-surface-subtle border-b border-line"
+      className="py-20 sm:py-28 px-4 sm:px-6 bg-[#070D24] border-b border-white/[0.08]"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Blog 3 Latest Posts */}
+      <div className="max-w-[1200px] mx-auto space-y-20">
+        {/* Editorial Blog 3 Latest Posts */}
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-primary block mb-2">
-                Career guides and roadmaps
-              </span>
-              <h2 className="heading-2 text-brand-navy">
-                Practical reading for your next step
-              </h2>
+            <div className="space-y-2">
+              <EyebrowTag>Career Guides &amp; Roadmaps</EyebrowTag>
+              <h2 className="heading-2 text-white">Practical reading for your next step</h2>
             </div>
             <Link
               href="/blog"
-              className="btn-navy min-h-[44px] px-5 py-2.5 text-xs font-bold inline-flex items-center gap-2 self-start sm:self-auto"
+              className="btn-glass min-h-[44px] px-5 text-xs inline-flex items-center gap-2 self-start sm:self-auto"
             >
               <span>Visit the blog (31 guides)</span>
-              <ArrowRight size={14} weight="bold" className="text-brand-accent" />
+              <ArrowRight size={14} weight="bold" className="text-[#38CFEA]" />
             </Link>
           </div>
 
@@ -100,24 +97,24 @@ export default function HomeBlogAndFAQSection() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="p-6 rounded-2xl bg-white border border-line hover:border-brand-primary/50 shadow-xs flex flex-col justify-between gap-4 transition-colors group"
+                className="glass-card p-6 flex flex-col justify-between gap-4 group"
               >
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-brand-primary">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#38CFEA]">
                     <span className="inline-flex items-center gap-1.5">
                       <BookOpen size={13} weight="bold" />
                       <span>{post.category}</span>
                     </span>
-                    <span className="text-slate">{post.date}</span>
+                    <span className="text-[#94A3C4]">{post.date}</span>
                   </div>
-                  <h3 className="title-4 font-bold text-brand-navy group-hover:text-brand-primary transition-colors leading-snug">
+                  <h3 className="title-4 text-white group-hover:text-[#38CFEA] transition-colors leading-snug">
                     {post.title}
                   </h3>
-                  <p className="body-4 text-slate leading-relaxed prose-justify line-clamp-3">
+                  <p className="body-4 text-[#B6C3E0] prose-justify line-clamp-3">
                     {post.summary}
                   </p>
                 </div>
-                <span className="text-xs font-bold text-brand-primary inline-flex items-center gap-1">
+                <span className="text-xs font-semibold text-[#38CFEA] inline-flex items-center gap-1">
                   <span>Read guide</span>
                   <ArrowRight size={12} weight="bold" />
                 </span>
@@ -126,31 +123,27 @@ export default function HomeBlogAndFAQSection() {
           </div>
         </div>
 
-        {/* Original 7 FAQs */}
-        <div className="pt-8 border-t border-line max-w-4xl mx-auto">
-          <div className="text-center mb-8 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-primary block">
-              Questions, answered
-            </span>
-            <h2 className="heading-2 text-brand-navy">
-              Frequently asked questions
-            </h2>
-            <p className="text-xs sm:text-sm text-slate">
-              Still unsure? Call{" "}
-              <a href="tel:+919646362327" className="font-bold text-brand-primary hover:underline inline-flex items-center gap-1">
+        {/* Original 7 FAQs inside Glass Accordion */}
+        <div className="pt-8 border-t border-white/[0.1] max-w-4xl mx-auto">
+          <div className="text-center mb-10 space-y-3">
+            <EyebrowTag>Questions Answered</EyebrowTag>
+            <h2 className="heading-2 text-white">Frequently asked questions</h2>
+            <p className="text-xs sm:text-sm text-[#B6C3E0]">
+              Call{" "}
+              <a href="tel:+919646362327" className="font-semibold text-[#38CFEA] hover:underline inline-flex items-center gap-1">
                 <PhoneCall size={13} weight="bold" />
                 <span>+91 9646362327</span>
               </a>{" "}
               or write to{" "}
-              <a href="mailto:support@learnerstrack.com" className="font-bold text-brand-primary hover:underline inline-flex items-center gap-1">
+              <a href="mailto:support@learnerstrack.com" className="font-semibold text-[#38CFEA] hover:underline inline-flex items-center gap-1">
                 <EnvelopeSimple size={13} weight="bold" />
                 <span>support@learnerstrack.com</span>
               </a>
-              . Review our full{" "}
-              <Link href="/refund-policy" className="font-bold text-brand-navy underline">
+              . View our{" "}
+              <Link href="/refund-policy" className="font-semibold text-white underline">
                 refund policy
-              </Link>{" "}
-              anytime.
+              </Link>
+              .
             </p>
           </div>
 
@@ -159,12 +152,12 @@ export default function HomeBlogAndFAQSection() {
               <AccordionItem
                 key={item.q}
                 value={idx}
-                className="rounded-2xl bg-white border border-line px-5"
+                className="rounded-2xl bg-white/[0.05] border border-white/[0.12] px-5 sm:px-6"
               >
-                <AccordionTrigger className="py-5 text-sm sm:text-base font-bold text-brand-navy hover:text-brand-primary hover:no-underline text-left">
+                <AccordionTrigger className="py-5 text-sm sm:text-base font-semibold text-white hover:text-[#38CFEA] hover:no-underline text-left">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 pt-1 text-xs sm:text-sm text-slate leading-relaxed border-t border-line prose-justify">
+                <AccordionContent className="pb-5 pt-1 text-xs sm:text-sm text-[#B6C3E0] leading-relaxed border-t border-white/[0.1] prose-justify">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>
