@@ -8,13 +8,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DiplomaCatalogClient from "@/components/diploma/DiplomaCatalogClient";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import CompactFaqAccordion from "@/components/shared/CompactFaqAccordion";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
   title: "Advanced Diploma Programs with MIU (13 Programs) | Learners Track",
@@ -64,12 +59,11 @@ export default function AdvancedDiplomaHubPage() {
               </span>
 
               <h1 className="display-hero text-white">
-                Advance Your Expertise.{" "}
-                <span className="hero-text-gradient block">Build Your Future.</span>
+                Advanced Diploma Programs
               </h1>
 
               <p className="body-1 text-[#B9C6DF] max-w-2xl">
-                Explore specialised university-linked diploma programs designed to develop practical skills, industry knowledge and professional capabilities.
+                Explore specialised programs in technology, analytics, engineering and business, offered in collaboration with Manipur International University.
               </p>
 
               {/* Three Concise Information Indicators */}
@@ -93,14 +87,14 @@ export default function AdvancedDiplomaHubPage() {
                   href="#diploma-catalog"
                   className="min-h-[48px] px-7 py-3 rounded-xl bg-[#2F6BFF] hover:bg-[#4178FF] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                 >
-                  <span>Explore Diplomas</span>
+                  <span>Explore All Diplomas</span>
                   <ArrowRight size={15} weight="bold" />
                 </a>
                 <Link
                   href="/book-demo"
                   className="min-h-[48px] px-6 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white text-sm font-semibold inline-flex items-center justify-center transition-colors"
                 >
-                  Speak to an Advisor
+                  Speak to Admissions
                 </Link>
               </div>
             </div>
@@ -193,37 +187,20 @@ export default function AdvancedDiplomaHubPage() {
 
       {/* 4. FAQ + Diploma-Filtered Enquiry */}
       <section className="py-16 px-4 sm:px-6 bg-white border-t border-[#E5E9F0]">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-6 space-y-5">
+        <div className="max-w-[1200px] mx-auto space-y-14">
+          <div className="max-w-3xl space-y-5">
             <h2 className="heading-3 text-[#101B35]">Advanced Diploma FAQ</h2>
-            <Accordion defaultValue={[0]} className="space-y-3">
-              {diplomaFaqs.map((f, idx) => (
-                <AccordionItem
-                  key={f.q}
-                  value={idx}
-                  className="rounded-xl bg-[#F5F7FB] border border-[#E5E9F0] px-5"
-                >
-                  <AccordionTrigger className="py-4 text-sm font-semibold text-[#101B35] hover:text-[#2855C5] hover:no-underline text-left">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 pt-1 text-xs sm:text-sm text-[#596579] border-t border-[#E5E9F0]">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <CompactFaqAccordion faqs={diplomaFaqs} initialCount={4} />
           </div>
 
-          <div className="lg:col-span-6">
-            <ProgramEnquiryForm
-              variant="paper"
-              programFilter="diploma"
-              defaultProgramSlug="advanced-diploma-data-analytics"
-              source="counselling"
-              heading="Request syllabus & fee details"
-              subheading="Speak directly on WhatsApp with our admissions team about intake schedules and eligibility."
-            />
-          </div>
+          <ProgramEnquiryForm
+            variant="paper"
+            programFilter="diploma"
+            defaultProgramSlug="advanced-diploma-data-analytics"
+            source="counselling"
+            heading="Speak With Our Admissions Team"
+            subheading="Speak with our admissions team about eligibility, course details, fees and upcoming intakes."
+          />
         </div>
       </section>
 

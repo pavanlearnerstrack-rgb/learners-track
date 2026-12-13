@@ -111,7 +111,10 @@ export default function DiplomaCatalogClient({ diplomas }: Props) {
                 className="editorial-card flex flex-col justify-between overflow-hidden group"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full bg-[#EEF2FA] border-b border-[#E5E9F0] overflow-hidden">
+                  <Link
+                    href={`/advanced-diploma/${d.slug}`}
+                    className="block relative aspect-[16/10] w-full bg-[#EEF2FA] border-b border-[#E5E9F0] overflow-hidden"
+                  >
                     <Image
                       src={d.image}
                       alt={d.name}
@@ -127,7 +130,7 @@ export default function DiplomaCatalogClient({ diplomas }: Props) {
                         {d.duration}
                       </span>
                     </div>
-                  </div>
+                  </Link>
 
                   <div className="p-5 space-y-3">
                     <div className="flex items-center justify-between gap-2">

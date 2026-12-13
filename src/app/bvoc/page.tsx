@@ -8,14 +8,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MiuSpecialisationCatalog from "@/components/miu/MiuSpecialisationCatalog";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import CompactFaqAccordion from "@/components/shared/CompactFaqAccordion";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
   title: "B.Voc Degrees Catalogue (12 Specialisations) | UGC Recognised with MIU",
@@ -66,11 +61,11 @@ export default function BvocCatalogPage() {
               </EyebrowTag>
 
               <h1 className="heading-1 text-white">
-                UGC Recognised B.Voc Degrees (12)
+                Bachelor of Vocation Degree Programs
               </h1>
 
               <p className="body-2 text-[#D8E1F0] max-w-2xl">
-                Undergraduate Bachelor of Vocation degrees awarded by Manipur International University combining 60% workplace skill labs with 40% general education. Explore all 12 specialisations grouped by field below.
+                Explore career-oriented undergraduate degree pathways combining academic learning with practical, industry-focused training across 12 specialisations.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
@@ -160,34 +155,20 @@ export default function BvocCatalogPage() {
 
       {/* FAQ + Application */}
       <section className="py-16 px-4 sm:px-6 bg-white border-t border-[#E6EAF1]">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-6 space-y-5">
+        <div className="max-w-[1200px] mx-auto space-y-14">
+          <div className="max-w-3xl space-y-5">
             <h2 className="heading-3 text-[#101B35]">B.Voc Admissions FAQ</h2>
-            <Accordion defaultValue={[0]} className="space-y-3">
-              {bvocFaqs.map((f, idx) => (
-                <AccordionItem
-                  key={f.q}
-                  value={idx}
-                  className="rounded-xl bg-[#F6F8FC] border border-[#E6EAF1] px-5"
-                >
-                  <AccordionTrigger className="py-4 text-sm font-semibold text-[#101B35] hover:text-[#2855C5] hover:no-underline text-left">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 pt-1 text-xs sm:text-sm text-[#596579] border-t border-[#E6EAF1]">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <CompactFaqAccordion faqs={bvocFaqs} initialCount={4} />
           </div>
-          <div className="lg:col-span-6">
-            <ProgramEnquiryForm
-              variant="paper"
-              source="counselling"
-              heading="Apply for B.Voc counselling"
-              subheading="Discuss eligibility, semesters, and the ₹1,80,000 fee schedule directly on WhatsApp."
-            />
-          </div>
+
+          <ProgramEnquiryForm
+            variant="paper"
+            programFilter="bvoc"
+            defaultProgramSlug="medical-imaging-technology"
+            source="counselling"
+            heading="Speak With Our Admissions Team"
+            subheading="Discuss eligibility, semesters, and the ₹1,80,000 fee schedule directly on WhatsApp or email."
+          />
         </div>
       </section>
 

@@ -11,11 +11,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TwoPartCurriculum from "@/components/curriculum/TwoPartCurriculum";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import CompactFaqAccordion from "@/components/shared/CompactFaqAccordion";
 import CareerOpportunitiesCard from "@/components/diploma/CareerOpportunitiesCard";
 import { MIU_ADVANCED_DIPLOMA_BENEFITS } from "@/lib/benefits";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -280,34 +280,21 @@ export default async function AdvancedDiplomaDetailPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4 border-t border-[#E6EAF1]">
-          <div className="lg:col-span-5 space-y-5">
+        <div className="space-y-14 pt-6 border-t border-[#E6EAF1]">
+          <div className="max-w-3xl space-y-5">
             <EyebrowTag>Questions Answered</EyebrowTag>
             <h2 className="heading-3 text-[#101B35]">Frequently asked questions</h2>
-            <Accordion defaultValue={[0]} className="space-y-2.5">
-              {d.faq.map((f, idx) => (
-                <AccordionItem key={f.q} value={idx} className="rounded-xl bg-white border border-[#E6EAF1] px-4">
-                  <AccordionTrigger className="py-3.5 text-sm font-semibold text-[#101B35] text-left hover:no-underline min-h-[48px]">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 pt-2 text-xs sm:text-sm text-[#596579] leading-relaxed border-t border-[#E6EAF1]">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <CompactFaqAccordion faqs={d.faq} initialCount={4} />
           </div>
 
-          <div className="lg:col-span-7">
-            <ProgramEnquiryForm
-              variant="paper"
-              programFilter="diploma"
-              defaultProgramSlug={d.slug}
-              source="course-enquiry"
-              heading={`Enquire about ${d.name}`}
-              subheading={`Programme fee: ${d.fee}. Confirm eligibility, upcoming intake dates, and EMI options via WhatsApp.`}
-            />
-          </div>
+          <ProgramEnquiryForm
+            variant="paper"
+            programFilter="diploma"
+            defaultProgramSlug={d.slug}
+            source="course-enquiry"
+            heading="Enquire About This Advanced Diploma"
+            subheading="Speak with our admissions team about eligibility, course details, fees and upcoming intakes."
+          />
         </div>
 
         <div className="space-y-5 pt-6 border-t border-[#E6EAF1]">

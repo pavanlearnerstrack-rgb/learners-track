@@ -100,7 +100,10 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
               className="editorial-card overflow-hidden flex flex-col justify-between group"
             >
               <div>
-                <div className="relative aspect-[16/10] w-full bg-[#EEF2FA] border-b border-[#E6EAF1] overflow-hidden">
+                <Link
+                  href={`/miu/${spec.slug}`}
+                  className="block relative aspect-[16/10] w-full bg-[#EEF2FA] border-b border-[#E6EAF1] overflow-hidden"
+                >
                   <Image
                     src={`/img/bvoc/${spec.slug}.webp`}
                     alt={`${spec.name} — B.Voc Degree`}
@@ -113,7 +116,7 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
                       UGC B.Voc Degree
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 <div className="p-6 pb-0 space-y-3">
                   <div className="flex items-center justify-between gap-2">

@@ -14,6 +14,7 @@ import { Program, trackBadgeColors } from "@/lib/programs";
 import { SMART_PLAN_BENEFITS, ADVANCED_PLAN_BENEFITS } from "@/lib/benefits";
 import { CourseDetailContent } from "@/content/programs/types";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import CompactFaqAccordion from "@/components/shared/CompactFaqAccordion";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
 import {
@@ -535,43 +536,30 @@ export default function CourseDetailView({
         </div>
       </section>
 
-      {/* 7. FAQ + Enquiry Form */}
+      {/* 7. FAQ + Admissions & Counselling Desk */}
       <section
         id="enquiry-form"
         aria-label={`FAQ and enquiry for ${program.name}`}
         className="py-16 px-4 sm:px-6 bg-[#F6F8FC] border-t border-[#E6EAF1]"
       >
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-5">
+        <div className="max-w-[1200px] mx-auto space-y-14">
+          <div className="max-w-3xl space-y-5">
             <EyebrowTag>Course Questions</EyebrowTag>
             <h2 className="heading-3 text-[#101B35]">Frequently asked questions</h2>
-            <Accordion defaultValue={[0]} className="space-y-3">
-              {faqs4.map((item, idx) => (
-                <AccordionItem
-                  key={idx}
-                  value={idx}
-                  className="rounded-xl bg-white border border-[#E6EAF1] px-5"
-                >
-                  <AccordionTrigger className="py-4 text-sm font-semibold text-[#101B35] hover:text-[#2855C5] hover:no-underline text-left">
-                    {item.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 pt-1 text-xs sm:text-sm text-[#596579] border-t border-[#E6EAF1]">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-
-          <div className="lg:col-span-7">
-            <ProgramEnquiryForm
-              variant="paper"
-              defaultProgramSlug={program.slug}
-              source="course-enquiry"
-              heading={`Request syllabus & demo for ${program.name}`}
-              subheading="Submit via WhatsApp directly with our admissions desk for schedule, tools, and fee details."
+            <CompactFaqAccordion
+              faqs={detail.faq.map((item) => ({ q: item.question, a: item.answer }))}
+              initialCount={4}
             />
           </div>
+
+          <ProgramEnquiryForm
+            variant="paper"
+            programFilter="short"
+            defaultProgramSlug={program.slug}
+            source="course-enquiry"
+            heading="Speak With Our Admissions Team"
+            subheading={`Get information about ${program.name}, eligibility, fees and upcoming batches.`}
+          />
         </div>
       </section>
 

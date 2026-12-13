@@ -10,9 +10,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MiuSemesterViewer from "@/components/miu/MiuSemesterViewer";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import CompactFaqAccordion from "@/components/shared/CompactFaqAccordion";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export function generateStaticParams() {
   return miuSpecialisations.map((spec) => ({ slug: spec.slug }));
@@ -249,32 +249,20 @@ export default async function MiuSpecialisationDetailPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4 border-t border-[#E6EAF1]">
-          <div className="lg:col-span-5 space-y-5">
+        <div className="space-y-14 pt-6 border-t border-[#E6EAF1]">
+          <div className="max-w-3xl space-y-5">
             <h2 className="heading-3 text-[#101B35]">Program FAQ</h2>
-            <Accordion defaultValue={[0]} className="space-y-2.5">
-              {degreeFaqs.map((faq, idx) => (
-                <AccordionItem key={faq.q} value={idx} className="rounded-xl bg-white border border-[#E6EAF1] px-4">
-                  <AccordionTrigger className="py-3.5 text-sm font-semibold text-[#101B35] text-left hover:no-underline min-h-[48px]">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 pt-2 text-xs sm:text-sm text-[#596579] leading-relaxed border-t border-[#E6EAF1]">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <CompactFaqAccordion faqs={degreeFaqs} initialCount={4} />
           </div>
 
-          <div className="lg:col-span-7">
-            <ProgramEnquiryForm
-              variant="paper"
-              defaultProgramSlug={spec.slug}
-              source="counselling"
-              heading={`Enquire about B.Voc in ${spec.name}`}
-              subheading="Check eligibility, batch schedules, and EMI guidance via WhatsApp."
-            />
-          </div>
+          <ProgramEnquiryForm
+            variant="paper"
+            programFilter="bvoc"
+            defaultProgramSlug={spec.slug}
+            source="counselling"
+            heading={`Enquire About B.Voc in ${spec.name}`}
+            subheading="Speak with our admissions team about eligibility, semester structure, fees and upcoming intakes."
+          />
         </div>
 
         {related.length > 0 && (
