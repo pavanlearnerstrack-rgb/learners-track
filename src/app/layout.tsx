@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MotionRoot } from "@/components/motion/MotionPrimitives";
 import { safeJsonLd } from "@/lib/safeJsonLd";
 import "./globals.css";
 
@@ -10,7 +11,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#0A1540",
+  themeColor: "#040816",
 };
 
 export const metadata: Metadata = {
@@ -100,14 +101,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: safeJsonLd(orgStructuredData) }}
         />
       </head>
-      <body className="font-sans antialiased bg-surface-light text-brand-navy min-h-screen selection:bg-brand-accent selection:text-brand-navy">
+      <body className="font-sans antialiased bg-[#040816] text-[#F8FAFC] min-h-screen selection:bg-[#2F6BFF] selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-accent focus:text-brand-navy focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#215AEF] focus:text-white focus:font-semibold focus:rounded-md focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>
-        <TooltipProvider>{children}</TooltipProvider>
+        <MotionRoot>
+          <TooltipProvider>{children}</TooltipProvider>
+        </MotionRoot>
       </body>
     </html>
   );
