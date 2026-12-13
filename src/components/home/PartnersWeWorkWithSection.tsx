@@ -35,7 +35,7 @@ export default function PartnersWeWorkWithSection() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2855C5] block">
               Institutional &amp; Industry Network
             </span>
-            <h2 className="heading-1 text-[#101B35]">Partners We Work With</h2>
+            <h2 className="heading-1 text-[#101B35]">Our Academic &amp; Industry Partners</h2>
             <p className="body-3 text-[#596579]">
               Hiring organisations and academic MOU collaborators supporting live project reviews and placement coordination.
             </p>

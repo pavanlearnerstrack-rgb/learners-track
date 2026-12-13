@@ -20,9 +20,9 @@ const pathways = [
   },
   {
     eyebrow: "13 Programs · 6–12 Months",
-    title: "Advanced Diplomas",
+    title: "Advanced Diploma Programs",
     description:
-      "Intensive career-track diplomas delivered with Manipur International University across AI, Analytics, BFSI, and DevOps.",
+      "Explore specialised diploma pathways offered in collaboration with Manipur International University, with structured learning and subject-focused training.",
     href: "/advanced-diploma",
     cta: "View Programs",
     image: "/img/courses/datascience.webp",
@@ -30,9 +30,9 @@ const pathways = [
   },
   {
     eyebrow: "12 Specialisations · 3 Years",
-    title: "B.Voc Degrees",
+    title: "Undergraduate Degree Programs",
     description:
-      "UGC-recognised Bachelor of Vocation undergraduate degrees with NSQF Level 4 to 7 multiple entry and exit pathways.",
+      "Explore vocational degree pathways combining academic study with practical, career-oriented learning.",
     href: "/bvoc",
     cta: "View Programs",
     image: "/img/miu/campus.webp",
@@ -49,13 +49,13 @@ export default function ThreePathsSection() {
       <div className="max-w-[1200px] mx-auto space-y-12">
         <Reveal className="max-w-2xl space-y-3">
           <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38CFEA] block">
-            Explore Learning Pathways
+            Learning Pathways
           </span>
           <h2 className="heading-1 text-white">
-            Three structured pathways to your career goal
+            Explore Our Programs
           </h2>
           <p className="body-2 text-[#9AA8C4]">
-            Choose a focused technical cohort, a university-aligned diploma, or a three-year vocational degree.
+            Find a learning pathway that matches your academic background, interests and career goals.
           </p>
         </Reveal>
 

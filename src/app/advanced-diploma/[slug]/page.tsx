@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { CheckCircle, ArrowRight, Clock, GraduationCap, Briefcase, Wrench } from "@phosphor-icons/react/dist/ssr";
+import { CheckCircle, ArrowRight, Clock, GraduationCap, Wrench } from "@phosphor-icons/react/dist/ssr";
 import { advancedDiplomas } from "@/data/diplomas";
 import { trackBadgeColors } from "@/lib/programs";
 import { safeJsonLd } from "@/lib/safeJsonLd";
@@ -252,32 +252,30 @@ export default async function AdvancedDiplomaDetailPage({ params }: Props) {
           </ul>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 editorial-card p-6 sm:p-8 space-y-5">
-            <div>
-              <EyebrowTag>Career Opportunities</EyebrowTag>
-              <h2 className="heading-3 text-[#101B35] mt-3">Target job roles</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {d.careerRoles.map((role) => (
-                <div key={role} className="p-3.5 rounded-xl bg-[#F6F8FC] border border-[#E6EAF1] flex items-center gap-2.5">
-                  <Briefcase size={16} weight="fill" className="text-[#2855C5] shrink-0" />
-                  <span className="text-xs font-semibold text-[#101B35]">{role}</span>
-                </div>
-              ))}
-            </div>
+        {/* Academic Credentials on Completion (Two-Column) */}
+        <div className="editorial-card p-6 sm:p-8 space-y-6">
+          <div className="space-y-1.5">
+            <EyebrowTag>Credentials on Completion</EyebrowTag>
+            <h2 className="heading-3 text-[#101B35]">
+              Advanced Diploma Certificate &amp; Course Marksheet
+            </h2>
+            <p className="text-xs sm:text-sm text-[#596579] max-w-2xl">
+              Graduates receive the official Manipur International University Advanced Diploma Certificate and Course Marksheet upon completing all assessments.
+            </p>
           </div>
 
-          <div className="lg:col-span-6 editorial-card p-6 sm:p-8 space-y-4">
-            <EyebrowTag>Certificate on Completion</EyebrowTag>
-            <h3 className="title-2 text-[#101B35]">MIU Diploma &amp; Statement of Marks</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#E6EAF1] bg-[#F6F8FC]">
-                <Image src="/img/miu/degree-sample.webp" alt="MIU diploma sample" fill className="object-contain p-2" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-4 rounded-xl bg-[#F5F7FB] border border-[#E5E9F0] space-y-3">
+              <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-white border border-[#E5E9F0]">
+                <Image src="/img/miu/degree-sample.webp" alt="MIU Advanced Diploma Certificate sample" fill className="object-contain p-2" />
               </div>
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#E6EAF1] bg-[#F6F8FC]">
-                <Image src="/img/miu/sample-miu-certificate.webp" alt="MIU certificate sample" fill className="object-contain p-2" />
+              <p className="text-xs font-semibold text-[#101B35]">Advanced Diploma Certificate</p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#F5F7FB] border border-[#E5E9F0] space-y-3">
+              <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-white border border-[#E5E9F0]">
+                <Image src="/img/miu/sample-miu-certificate.webp" alt="MIU Course Marksheet sample" fill className="object-contain p-2" />
               </div>
+              <p className="text-xs font-semibold text-[#101B35]">Course Marksheet</p>
             </div>
           </div>
         </div>
@@ -303,6 +301,7 @@ export default async function AdvancedDiplomaDetailPage({ params }: Props) {
           <div className="lg:col-span-7">
             <ProgramEnquiryForm
               variant="paper"
+              programFilter="diploma"
               defaultProgramSlug={d.slug}
               source="course-enquiry"
               heading={`Enquire about ${d.name}`}

@@ -52,11 +52,11 @@ export default function UniversityPartnershipSection() {
             </div>
 
             <h2 className="heading-1 text-white">
-              Recognised university degrees &amp; vocational pathways
+              Academic Partnerships
             </h2>
 
             <p className="body-2 text-[#B9C6DF]">
-              In academic partnership with Manipur International University (established under Manipur Act No. 8 of 2018 and recognised under Section 2(f) of the UGC Act, 1956), combining 60% practical skills training with 40% general education across NSQF Level 4 to 7.
+              We work with academic institutions and organisations to support structured learning opportunities and professional development. In collaboration with Manipur International University (established under Manipur Act No. 8 of 2018 and recognised under Section 2(f) of the UGC Act, 1956), students gain practical workplace training alongside university-linked credentials.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

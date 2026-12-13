@@ -55,7 +55,7 @@ export default function Hero() {
 
           <h1 className="display-hero text-white">
             <SplitText
-              text="Learn Today."
+              text="Education That Moves"
               tag="span"
               className="block text-white"
               splitType="words"
@@ -66,7 +66,7 @@ export default function Hero() {
               textAlign="left"
             />
             <SplitText
-              text="Lead Tomorrow."
+              text="Your Career Forward."
               tag="span"
               className="block hero-text-gradient"
               splitType="words"
@@ -79,13 +79,13 @@ export default function Hero() {
           </h1>
 
           <BlurText
-            text="Industry-focused education, practical learning and career development for the next generation."
+            text="Explore professional programs, practical learning opportunities and university-linked academic pathways designed to help you develop relevant skills for today's workplace."
             animateBy="words"
             trigger="load"
             delay={22}
             stepDuration={0.28}
             distance={10}
-            className="body-1 text-[#B9C6DF] max-w-[540px]"
+            className="body-1 text-[#B9C6DF] max-w-[560px]"
           />
 
           {/* Primary & Secondary Actions */}
@@ -99,7 +99,7 @@ export default function Hero() {
 
             <Dialog open={advisorOpen} onOpenChange={setAdvisorOpen}>
               <DialogTrigger className="min-h-[48px] px-6 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
-                <span>Talk to an Advisor</span>
+                <span>Speak to Our Team</span>
               </DialogTrigger>
               <DialogContent className="bg-[#070D24] border border-white/15 text-white sm:max-w-md rounded-2xl p-6 shadow-2xl">
                 <DialogHeader>

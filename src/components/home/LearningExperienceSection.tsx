@@ -39,8 +39,11 @@ export default function LearningExperienceSection() {
             Learning Experience
           </span>
           <h2 className="heading-1 text-white">
-            Engineered for practical mastery
+            Learn Skills That Matter in the Workplace
           </h2>
+          <p className="body-2 text-[#9AA8C4]">
+            Build practical knowledge through structured learning, guided training and project-based experience across technology, business and emerging professional fields.
+          </p>
         </Reveal>
 
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

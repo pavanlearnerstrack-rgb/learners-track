@@ -16,11 +16,15 @@ export default function FinalCTA() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(47,107,255,0.22),transparent_72%)]"
       />
 
-      <Reveal className="relative z-10 max-w-[760px] mx-auto text-center space-y-7">
+      <Reveal className="relative z-10 max-w-[760px] mx-auto text-center space-y-6">
         <h2 className="display-hero text-white">
-          Your Future Starts with the{" "}
-          <span className="hero-text-gradient">Right Learning Path.</span>
+          Let&apos;s Discuss Your{" "}
+          <span className="hero-text-gradient">Learning Goals</span>
         </h2>
+
+        <p className="body-2 text-[#B9C6DF] max-w-xl mx-auto">
+          Connect with our admissions team for information about programs, eligibility, fees and upcoming intakes.
+        </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link

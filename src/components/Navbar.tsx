@@ -124,7 +124,8 @@ export default function Navbar() {
               />
             </span>
             <span className="font-semibold text-xs sm:text-[13px] tracking-tight text-[#DCE6F8] group-hover:text-white transition-colors whitespace-nowrap">
-              MIU
+              <span className="hidden xl:inline">Manipur International University</span>
+              <span className="xl:hidden">MIU</span>
             </span>
           </Link>
         </div>

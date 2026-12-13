@@ -45,6 +45,7 @@ const startOptions = [
 
 interface ProgramEnquiryFormProps {
   defaultProgramSlug?: string;
+  programFilter?: "all" | "short" | "diploma" | "bvoc";
   source?: LeadPayload["source"];
   heading?: string;
   subheading?: string;
@@ -54,6 +55,7 @@ interface ProgramEnquiryFormProps {
 
 export default function ProgramEnquiryForm({
   defaultProgramSlug = "full-stack-web-development",
+  programFilter = "all",
   source = "course-enquiry",
   heading = "Get the full syllabus and counselling call",
   subheading = "Share your details and connect directly with our academic team on WhatsApp or email. We reply within one working day.",
@@ -182,7 +184,9 @@ export default function ProgramEnquiryForm({
 
           <div className="space-y-1.5">
             <label htmlFor={`enq-program-${source}`} className={labelCls}>
-              Program of interest (47 total) *
+              {programFilter === "diploma"
+                ? "Advanced Diploma Program (13) *"
+                : "Program of interest (47 total) *"}
             </label>
             <select
               id={`enq-program-${source}`}
@@ -193,27 +197,33 @@ export default function ProgramEnquiryForm({
               <option value="guidance" className={optionCls}>
                 I need guidance choosing
               </option>
-              <optgroup label="Short Programs (22)" className={optionCls}>
-                {shortPrograms.map((p) => (
-                  <option key={p.id} value={p.slug}>
-                    {p.name} ({p.smartFee})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="Advanced Diplomas & Certifications (13)" className={optionCls}>
-                {diplomaCatalog.map((d) => (
-                  <option key={d.id} value={d.slug}>
-                    {d.name} ({d.smartFee})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="B.Voc Degrees with MIU (12)" className={optionCls}>
-                {bvocCatalog.map((b) => (
-                  <option key={b.id} value={b.slug}>
-                    {b.name} (B.Voc · ₹1,80,000)
-                  </option>
-                ))}
-              </optgroup>
+              {(programFilter === "all" || programFilter === "short") && (
+                <optgroup label="Short Programs (22)" className={optionCls}>
+                  {shortPrograms.map((p) => (
+                    <option key={p.id} value={p.slug}>
+                      {p.name} ({p.smartFee})
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {(programFilter === "all" || programFilter === "diploma") && (
+                <optgroup label="Advanced Diplomas & Certifications (13)" className={optionCls}>
+                  {diplomaCatalog.map((d) => (
+                    <option key={d.id} value={d.slug}>
+                      {d.name} ({d.smartFee})
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {(programFilter === "all" || programFilter === "bvoc") && (
+                <optgroup label="B.Voc Degrees with MIU (12)" className={optionCls}>
+                  {bvocCatalog.map((b) => (
+                    <option key={b.id} value={b.slug}>
+                      {b.name} (B.Voc · ₹1,80,000)
+                    </option>
+                  ))}
+                </optgroup>
+              )}
             </select>
           </div>
         </div>
