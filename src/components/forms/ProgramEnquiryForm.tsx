@@ -58,7 +58,7 @@ export default function ProgramEnquiryForm({
   heading = "Get the full syllabus and counselling call",
   subheading = "Share your details and connect directly with our academic team on WhatsApp or email. We reply within one working day.",
   compact = false,
-  variant = "glass",
+  variant = "paper",
 }: ProgramEnquiryFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -71,6 +71,8 @@ export default function ProgramEnquiryForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const isGlass = variant === "glass";
+
+  const optionCls = "bg-white text-[#101B35]";
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -111,43 +113,19 @@ export default function ProgramEnquiryForm({
 
   const mailtoHref = getLeadLinks(buildPayload()).mailtoUrl;
 
-  const inputCls = cn(
-    "w-full h-12 rounded-xl border px-3.5 text-base sm:text-sm font-medium focus:outline-none transition-colors",
-    isGlass
-      ? "bg-[#070D24]/90 border-white/[0.15] text-white placeholder:text-[#94A3C4] focus:border-[#38CFEA]"
-      : "bg-white border-[#DCE3F1] text-[#070D24] placeholder:text-[#64748B] focus:border-[#215AEF]"
-  );
+  const inputCls =
+    "w-full h-12 rounded-xl border border-[#D8DFEC] bg-white px-3.5 text-base sm:text-sm font-medium text-[#101B35] placeholder:text-[#7A869B] focus:outline-none focus:border-[#2855C5] transition-colors";
 
-  const labelCls = cn(
-    "text-xs font-semibold block",
-    isGlass ? "text-[#D4DFF7]" : "text-[#070D24]"
-  );
-
-  const optionCls = isGlass ? "bg-[#070D24] text-white" : "bg-white text-[#070D24]";
+  const labelCls = "text-xs font-semibold block text-[#101B35]";
 
   return (
-    <div
-      className={cn(
-        isGlass
-          ? "glass-panel p-6 sm:p-8"
-          : "surface-paper rounded-3xl border border-[#DCE3F1] p-6 sm:p-8 shadow-sm"
-      )}
-    >
+    <div className="editorial-card p-6 sm:p-8">
       <div className="mb-6">
-        <span
-          className={cn(
-            "text-[11px] uppercase tracking-[0.14em] font-semibold block mb-1.5",
-            isGlass ? "text-[#38CFEA]" : "text-[#215AEF]"
-          )}
-        >
+        <span className="text-[11px] uppercase tracking-[0.12em] font-semibold block mb-1.5 text-[#2855C5]">
           Admissions &amp; Counselling Desk
         </span>
-        <h3 className={cn("title-1 font-semibold", isGlass ? "text-white" : "text-[#070D24]")}>
-          {heading}
-        </h3>
-        <p className={cn("body-4 mt-1.5", isGlass ? "text-[#B6C3E0]" : "text-[#334155]")}>
-          {subheading}
-        </p>
+        <h3 className="title-1 font-semibold text-[#101B35]">{heading}</h3>
+        <p className="body-4 mt-1.5 text-[#596579]">{subheading}</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -298,38 +276,27 @@ export default function ProgramEnquiryForm({
           </div>
         )}
 
-        <label
-          className={cn(
-            "flex items-start gap-2.5 text-xs pt-1 cursor-pointer",
-            isGlass ? "text-[#B6C3E0]" : "text-[#334155]"
-          )}
-        >
+        <label className="flex items-start gap-2.5 text-xs pt-1 cursor-pointer text-[#596579]">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 w-4 h-4 accent-[#2F6BFF] rounded"
+            className="mt-0.5 w-4 h-4 accent-[#2855C5] rounded"
           />
           <span>
             I agree to share my enquiry details with Learners Track under our{" "}
-            <Link
-              href="/privacy-policy"
-              className={cn(
-                "font-semibold underline",
-                isGlass ? "text-[#38CFEA]" : "text-[#215AEF]"
-              )}
-            >
+            <Link href="/privacy-policy" className="font-semibold underline text-[#2855C5]">
               Privacy policy
             </Link>
             .
           </span>
         </label>
-        {errors.consent && <p className="text-xs text-red-400">{errors.consent}</p>}
+        {errors.consent && <p className="text-xs text-red-600 font-medium">{errors.consent}</p>}
 
         <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <button
             type="submit"
-            className="btn-electric flex-1 min-h-[48px] px-5 text-sm inline-flex items-center justify-center gap-2"
+            className="btn-primary flex-1 min-h-[48px] px-5 text-sm inline-flex items-center justify-center gap-2"
           >
             <WhatsappLogo size={18} weight="fill" />
             <span>Send on WhatsApp</span>
@@ -337,35 +304,20 @@ export default function ProgramEnquiryForm({
 
           <a
             href={mailtoHref}
-            className={cn(
-              "min-h-[48px] px-5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors",
-              isGlass
-                ? "btn-glass"
-                : "border border-[#DCE3F1] bg-white hover:bg-[#E8EEF8] text-[#070D24]"
-            )}
+            className="btn-secondary min-h-[48px] px-5 text-xs inline-flex items-center justify-center gap-2"
           >
             <EnvelopeSimple size={16} weight="bold" />
             <span>Email support</span>
           </a>
         </div>
 
-        <div
-          className={cn(
-            "flex flex-wrap items-center justify-between gap-2 text-[11px] pt-3 border-t",
-            isGlass
-              ? "text-[#94A3C4] border-white/[0.1]"
-              : "text-[#475569] border-[#DCE3F1]"
-          )}
-        >
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-3 border-t border-[#E6EAF1] text-[#596579]">
           <span>Direct academic response within one working day.</span>
           <a
             href="tel:+919646362327"
-            className={cn(
-              "inline-flex items-center gap-1 font-semibold hover:underline font-mono tabular-nums",
-              isGlass ? "text-white" : "text-[#070D24]"
-            )}
+            className="inline-flex items-center gap-1 font-semibold hover:underline text-[#101B35] tabular-nums"
           >
-            <Phone size={12} weight="bold" />
+            <Phone size={12} weight="bold" className="text-[#2855C5]" />
             <span>+91 9646362327</span>
           </a>
         </div>

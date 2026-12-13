@@ -47,24 +47,24 @@ const mouColleges = [
 
 export default function MOUCollaborations() {
   return (
-    <section aria-label="Academic MOU institutional collaborations" className="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <section aria-label="Academic MOU institutional collaborations" className="py-16 sm:py-20 px-4 sm:px-6 max-w-[1200px] mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
         <div className="space-y-3">
           <EyebrowTag>
-            <GraduationCap size={15} weight="bold" className="mr-1.5" />
+            <GraduationCap size={15} weight="bold" />
             <span>Academic alliances</span>
           </EyebrowTag>
-          <h2 className="heading-2 text-white font-semibold">
+          <h2 className="heading-2 text-[#101B35]">
             Institutional memorandums of understanding
           </h2>
-          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
+          <p className="body-2 text-[#596579] max-w-2xl">
             Learners Track actively partners with leading universities and engineering colleges across India to embed live industry curriculum into campus academic tracks.
           </p>
         </div>
 
         <Link
           href="/book-demo"
-          className="btn-electric min-h-[46px] px-5 py-2.5 text-xs font-semibold self-start sm:self-auto inline-flex items-center gap-2 rounded-xl"
+          className="btn-primary min-h-[46px] px-5 py-2.5 text-xs font-semibold self-start sm:self-auto inline-flex items-center gap-2"
         >
           <span>Partner with our institute</span>
           <ArrowRight size={14} weight="bold" />
@@ -75,10 +75,10 @@ export default function MOUCollaborations() {
         {mouColleges.map((col) => (
           <article
             key={col.name}
-            className="glass-card p-6 hover:border-[#38CFEA]/45 transition-colors flex flex-col justify-between"
+            className="editorial-card p-6 flex flex-col justify-between"
           >
             <div>
-              <div className="relative w-full h-52 rounded-xl overflow-hidden mb-6 bg-[#070D24] border border-white/15">
+              <div className="relative w-full h-52 rounded-xl overflow-hidden mb-6 bg-[#F6F8FC] border border-[#E6EAF1]">
                 <Image
                   src={col.photo}
                   alt={`${col.name} MOU signing ceremony`}
@@ -90,11 +90,11 @@ export default function MOUCollaborations() {
 
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div>
-                  <h3 className="heading-3 text-white font-semibold">{col.name}</h3>
-                  <p className="caption-2 text-[#9CB0DE]">{col.fullTitle}</p>
+                  <h3 className="heading-3 text-[#101B35]">{col.name}</h3>
+                  <p className="caption-2 text-[#596579]">{col.fullTitle}</p>
                 </div>
                 {col.logo ? (
-                  <div className="relative w-12 h-12 shrink-0 rounded-xl overflow-hidden border border-white/15 bg-white/95 p-1">
+                  <div className="relative w-12 h-12 shrink-0 rounded-xl overflow-hidden border border-[#E6EAF1] bg-white p-1">
                     <Image
                       src={col.logo}
                       alt={`${col.name} logo`}
@@ -104,35 +104,35 @@ export default function MOUCollaborations() {
                     />
                   </div>
                 ) : (
-                  <div className="w-12 h-12 shrink-0 rounded-xl border border-[#2F6BFF]/35 bg-[#2F6BFF]/20 flex items-center justify-center text-[#38CFEA]">
+                  <div className="w-12 h-12 shrink-0 rounded-xl border border-[#DCE4F5] bg-[#EEF2FA] flex items-center justify-center text-[#2855C5]">
                     <GraduationCap size={22} weight="bold" />
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center gap-2 text-[#9CB0DE] caption-2 mb-4">
-                <Buildings size={15} weight="bold" className="text-[#38CFEA]" />
+              <div className="flex items-center gap-2 text-[#2855C5] caption-2 mb-4">
+                <Buildings size={15} weight="bold" />
                 <span>{col.city}</span>
               </div>
 
-              <p className="body-3 text-[#C7D4F2] mb-5 prose-justify">{col.scope}</p>
+              <p className="body-3 text-[#596579] mb-5">{col.scope}</p>
 
               <div className="flex flex-wrap gap-2 mb-6">
                 {col.badges.map((b) => (
                   <span
                     key={b}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/[0.06] text-[#D9E3FA] border border-white/12"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F6F8FC] text-[#101B35] border border-[#E6EAF1]"
                   >
-                    <CheckCircle size={13} weight="fill" className="text-[#38CFEA]" />
+                    <CheckCircle size={13} weight="fill" className="text-[#2855C5]" />
                     <span>{b}</span>
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="caption-2 text-[#9CB0DE] font-medium">Formal MOU signed</span>
-              <span className="caption-2 font-semibold text-[#4AE0AD]">Active cohort underway</span>
+            <div className="pt-4 border-t border-[#E6EAF1] flex items-center justify-between">
+              <span className="caption-2 text-[#596579] font-medium">Formal MOU signed</span>
+              <span className="caption-2 font-semibold text-[#0F6E4E]">Active cohort underway</span>
             </div>
           </article>
         ))}

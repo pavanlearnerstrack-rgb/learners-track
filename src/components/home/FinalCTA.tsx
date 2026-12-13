@@ -1,63 +1,59 @@
 import React from "react";
 import Link from "next/link";
-import { PhoneCall, WhatsappLogo, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { Phone, EnvelopeSimple, MapPin } from "@phosphor-icons/react/dist/ssr";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
 
 export default function FinalCTA() {
   return (
     <section
-      aria-label="Request full syllabus and fee plan"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#040816] border-b border-white/[0.08] overflow-hidden"
+      aria-label="Speak with an academic advisor"
+      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F6F8FC]"
     >
-      <div aria-hidden="true" className="absolute inset-0 ambient-glow-section pointer-events-none" />
+      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-3">
+            <EyebrowTag>Admissions &amp; Counselling</EyebrowTag>
+            <h2 className="heading-1 text-[#101B35]">
+              Start your program enquiry today
+            </h2>
+            <p className="body-3 text-[#596579]">
+              Request the complete syllabus, fee schedule, or demo session link directly on WhatsApp or email with our Banjara Hills counselling desk.
+            </p>
+          </div>
 
-      <div className="max-w-[1200px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-5 space-y-5">
-          <EyebrowTag>Begin Your Application</EyebrowTag>
-          <h2 className="heading-1 text-white font-semibold leading-tight">
-            Ready to build your{" "}
-            <span className="hero-text-gradient">career momentum?</span>
-          </h2>
-          <p className="body-2 text-[#B6C3E0] leading-relaxed prose-justify">
-            Connect directly with our Banjara Hills academic admissions team for full program syllabi, exact fees, MIU degree eligibility, and live demo slots at 11:00, 15:00, 18:00, or 20:00 IST.
-          </p>
-
-          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-start gap-3 pt-2">
-            <a
-              href="tel:+919646362327"
-              className="btn-glass min-h-[44px] px-4 text-xs inline-flex items-center gap-2"
-            >
-              <PhoneCall size={15} weight="bold" className="text-[#38CFEA]" />
-              <span className="font-mono">+91 9646362327 (Hyderabad HQ)</span>
-            </a>
-
-            <a
-              href="https://wa.me/919646362327"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] px-4 rounded-xl bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/40 text-[#6EE7B7] text-xs font-semibold inline-flex items-center gap-2 transition-colors"
-            >
-              <WhatsappLogo size={16} weight="fill" />
-              <span>Chat directly on WhatsApp</span>
-            </a>
-
-            <Link
-              href="/courses"
-              className="text-xs font-semibold text-[#38CFEA] hover:underline inline-flex items-center gap-1 pt-1"
-            >
-              <span>Browse all 47 programs</span>
-              <ArrowRight size={13} weight="bold" />
-            </Link>
+          <div className="editorial-card p-5 space-y-3 text-xs text-[#596579]">
+            <div className="flex items-start gap-2.5">
+              <MapPin size={16} weight="bold" className="text-[#2855C5] shrink-0 mt-0.5" />
+              <span>
+                Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, Banjara Hills, Hyderabad 500082
+              </span>
+            </div>
+            <div className="flex items-center gap-4 pt-2 border-t border-[#E6EAF1]">
+              <a
+                href="tel:+919646362327"
+                className="font-semibold text-[#101B35] hover:text-[#2855C5] inline-flex items-center gap-1.5 tabular-nums"
+              >
+                <Phone size={14} weight="bold" className="text-[#2855C5]" />
+                <span>+91 9646362327</span>
+              </a>
+              <Link
+                href="mailto:support@learnerstrack.com"
+                className="font-semibold text-[#101B35] hover:text-[#2855C5] inline-flex items-center gap-1.5"
+              >
+                <EnvelopeSimple size={14} weight="bold" className="text-[#2855C5]" />
+                <span>support@learnerstrack.com</span>
+              </Link>
+            </div>
           </div>
         </div>
 
         <div className="lg:col-span-7">
           <ProgramEnquiryForm
-            variant="glass"
-            source="syllabus-plan"
-            heading="Get the full syllabus and fee plan"
-            subheading="Select any short program, Advanced Diploma, or B.Voc degree and open WhatsApp directly with our academic counsellors."
+            variant="paper"
+            source="counselling"
+            heading="Get the syllabus and fee plan"
+            subheading="Select any of our 47 programs and continue on WhatsApp or email."
           />
         </div>
       </div>

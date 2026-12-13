@@ -2,37 +2,32 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { GraduationCap, X, ArrowRight } from "@phosphor-icons/react";
+import { X } from "@phosphor-icons/react";
 
 export default function AnnouncementBar() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
 
-  if (!isOpen) return null;
+  if (dismissed) return null;
 
   return (
-    <div className="relative z-40 bg-[#070D24] border-b border-white/[0.08] py-2 px-3 sm:px-6">
-      <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-2 text-xs text-white">
-        <div className="flex items-center gap-2 min-w-0 flex-1 sm:justify-center">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#2F6BFF]/20 text-[#38CFEA] text-[10px] font-semibold border border-[#38CFEA]/30 shrink-0">
-            <GraduationCap size={12} weight="bold" />
-            <span>UGC Recognised</span>
-          </span>
-          <span className="font-medium text-[#D4DFF7] truncate sm:whitespace-normal">
-            13 Advanced Diplomas &amp; 12 B.Voc Degrees with Manipur International University
-          </span>
-          <Link
-            href="/miu"
-            className="hidden sm:inline-flex items-center gap-1 text-[#38CFEA] hover:underline font-semibold shrink-0"
-          >
-            <span>Explore MIU partnership</span>
-            <ArrowRight size={12} weight="bold" />
+    <div
+      role="region"
+      aria-label="Admissions announcement"
+      className="bg-[#101B35] border-b border-[#1D2B50] text-white py-2 px-4 text-xs"
+    >
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+        <p className="flex-1 text-center font-medium text-[#E5ECF8]">
+          UGC recognised B.Voc degrees and Advanced Diplomas with{" "}
+          <strong className="font-semibold text-white">Manipur International University</strong> ·{" "}
+          <Link href="/book-demo" className="font-semibold text-[#9EB7F5] underline underline-offset-2 hover:text-white">
+            Book a free 45 min demo
           </Link>
-        </div>
+        </p>
         <button
           type="button"
-          onClick={() => setIsOpen(false)}
+          onClick={() => setDismissed(true)}
           aria-label="Dismiss announcement"
-          className="text-[#94A3C4] hover:text-white p-1 rounded-lg transition-colors shrink-0 min-w-[32px] min-h-[32px] inline-flex items-center justify-center"
+          className="w-8 h-8 rounded-md flex items-center justify-center text-[#B8C5DF] hover:text-white hover:bg-white/10 shrink-0"
         >
           <X size={14} weight="bold" />
         </button>

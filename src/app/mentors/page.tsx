@@ -32,46 +32,43 @@ const mentorPillars = [
 
 export default function MentorsPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#F6F8FC] text-[#101B35] flex flex-col justify-between">
       <Navbar />
 
-      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="ambient-glow-hero" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10">
-          <nav className="flex items-center gap-2 text-xs text-[#9CB0DE]" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
-              Home
-            </Link>
+      <header className="bg-white py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E6EAF1]">
+        <div className="max-w-[1200px] mx-auto space-y-4">
+          <nav className="flex items-center gap-2 text-xs text-[#596579]" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#101B35]">Home</Link>
             <span>/</span>
-            <span className="text-[#38CFEA] font-semibold">Mentors</span>
+            <span className="text-[#2855C5] font-semibold">Mentors</span>
           </nav>
           <EyebrowTag>Faculty &amp; instruction</EyebrowTag>
-          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
-            Learn from <span className="hero-text-gradient">industry practitioners</span>
+          <h1 className="heading-1 text-[#101B35] max-w-3xl">
+            Learn from industry practitioners
           </h1>
-          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
+          <p className="body-2 text-[#596579] max-w-2xl">
             Our instructors do not just teach syntax; they share architectural insights, workplace workflows, and production best practices.
           </p>
         </div>
       </header>
 
-      <section className="py-14 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full">
+      <section className="py-14 sm:py-16 px-4 sm:px-6 max-w-[1200px] mx-auto w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {mentorPillars.map((m) => (
-            <div key={m.title} className="glass-card p-8 space-y-3">
-              <span className="font-mono text-lg font-semibold text-[#38CFEA] block">{m.step}</span>
-              <h2 className="title-3 font-semibold text-white">{m.title}</h2>
-              <p className="body-4 text-[#C7D4F2] prose-justify">{m.desc}</p>
+            <div key={m.title} className="editorial-card p-8 space-y-3">
+              <span className="text-lg font-bold text-[#2855C5] block">{m.step}</span>
+              <h2 className="title-3 text-[#101B35]">{m.title}</h2>
+              <p className="body-4 text-[#596579]">{m.desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="glass-panel p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-5">
-          <h2 className="title-1 font-semibold text-white">Experience our teaching in a free demo class</h2>
-          <p className="body-3 text-[#C7D4F2]">
+        <div className="rounded-2xl bg-[#101B35] text-white p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-5">
+          <h2 className="title-1 text-white">Experience our teaching in a free demo class</h2>
+          <p className="body-3 text-[#D8E1F0]">
             Meet a senior instructor, ask technical questions, and see the interactive code lab in action.
           </p>
-          <Link href="/book-demo" className="btn-electric min-h-[48px] px-6 py-3 text-xs font-semibold inline-flex items-center gap-2 rounded-xl">
+          <Link href="/book-demo" className="btn-primary min-h-[48px] px-6 py-3 text-xs font-semibold inline-flex items-center gap-2">
             <span>Book free demo class</span>
             <ArrowRight size={14} weight="bold" />
           </Link>

@@ -13,24 +13,21 @@ export const metadata: Metadata = {
 
 export default function CollaborationsPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#F6F8FC] text-[#101B35] flex flex-col justify-between">
       <Navbar />
 
-      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="ambient-glow-hero" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10">
-          <nav aria-label="Breadcrumb" className="caption-2 text-[#9CB0DE] flex items-center gap-2">
-            <Link href="/" className="hover:text-white transition-colors min-h-[44px] inline-flex items-center">
-              Home
-            </Link>
+      <header className="bg-white py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E6EAF1]">
+        <div className="max-w-[1200px] mx-auto space-y-4">
+          <nav aria-label="Breadcrumb" className="caption-2 text-[#596579] flex items-center gap-2">
+            <Link href="/" className="hover:text-[#101B35]">Home</Link>
             <span>/</span>
-            <span className="text-[#38CFEA] font-semibold">Academic collaborations</span>
+            <span className="text-[#2855C5] font-semibold">Academic collaborations</span>
           </nav>
           <EyebrowTag>University &amp; College Network</EyebrowTag>
-          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
-            Institutional academic <span className="hero-text-gradient">partnerships and MOUs</span>
+          <h1 className="heading-1 text-[#101B35] max-w-3xl">
+            Institutional academic partnerships and MOUs
           </h1>
-          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
+          <p className="body-2 text-[#596579] max-w-2xl">
             Partnering with premier universities, autonomous institutes, and engineering colleges to deliver industry certified curriculum on campus.
           </p>
         </div>

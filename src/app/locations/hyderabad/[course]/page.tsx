@@ -60,7 +60,7 @@ export default async function HyderabadCoursePage({ params }: Props) {
   };
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between pb-20 md:pb-0">
+    <main id="main-content" className="min-h-screen bg-[#F6F8FC] text-[#101B35] flex flex-col justify-between pb-20 md:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
@@ -68,45 +68,38 @@ export default async function HyderabadCoursePage({ params }: Props) {
 
       <Navbar />
 
-      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="ambient-glow-hero" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+      <header className="bg-white py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E6EAF1]">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex flex-wrap items-center gap-2">
-              <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
-                Home
-              </Link>
+            <nav aria-label="Breadcrumb" className="text-xs text-[#596579] flex flex-wrap items-center gap-2">
+              <Link href="/" className="hover:text-[#101B35]">Home</Link>
               <span>/</span>
-              <Link href="/locations" className="hover:text-white min-h-[44px] inline-flex items-center">
-                Locations
-              </Link>
+              <Link href="/locations" className="hover:text-[#101B35]">Locations</Link>
               <span>/</span>
-              <Link href="/locations/hyderabad" className="hover:text-white min-h-[44px] inline-flex items-center">
-                Hyderabad
-              </Link>
+              <Link href="/locations/hyderabad" className="hover:text-[#101B35]">Hyderabad</Link>
               <span>/</span>
-              <span className="text-[#38CFEA] font-semibold">{program.name}</span>
+              <span className="text-[#2855C5] font-semibold">{program.name}</span>
             </nav>
 
             <EyebrowTag>
-              <MapPin size={14} weight="bold" className="mr-1.5" />
+              <MapPin size={14} weight="bold" />
               <span>Banjara Hills, Hyderabad · {program.track} Track</span>
             </EyebrowTag>
 
-            <h1 className="heading-1 font-semibold text-balance">
-              {program.name} <span className="hero-text-gradient">course in Hyderabad</span>
+            <h1 className="heading-1 text-[#101B35]">
+              {program.name} course in Hyderabad
             </h1>
 
-            <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
+            <p className="body-2 text-[#596579] max-w-2xl">
               {detail?.oneSentenceOutcome || program.description} Supported directly from our Hyderabad headquarters in Banjara Hills with live interactive mentor cohorts, 1 year LMS access, and placement assistance.
             </p>
 
-            <div className="flex flex-wrap gap-3 text-xs text-white tabular-nums">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl glass-card">
-                <Clock size={14} weight="bold" className="text-[#38CFEA]" />
+            <div className="flex flex-wrap gap-3 text-xs text-[#101B35] tabular-nums">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F6F8FC] border border-[#E6EAF1] font-medium">
+                <Clock size={14} weight="bold" className="text-[#2855C5]" />
                 <span>{program.duration} · {program.liveHours}</span>
               </span>
-              <span className="px-3.5 py-2 rounded-xl glass-card font-mono font-semibold text-[#38CFEA]">
+              <span className="px-3.5 py-2 rounded-lg bg-[#EEF2FA] border border-[#DCE4F5] font-semibold text-[#2855C5]">
                 Smart {program.smartFee} · Advance {program.advanceFee}
               </span>
             </div>
@@ -114,14 +107,14 @@ export default async function HyderabadCoursePage({ params }: Props) {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href={`/book-demo?course=${encodeURIComponent(program.slug)}`}
-                className="btn-electric min-h-[48px] px-5 py-3 text-xs font-semibold inline-flex items-center gap-2 rounded-xl"
+                className="btn-primary min-h-[48px] px-5 py-3 text-xs font-semibold inline-flex items-center gap-2"
               >
                 <span>Book free Hyderabad demo</span>
                 <ArrowRight size={14} weight="bold" />
               </Link>
               <Link
                 href={`/courses/${program.slug}`}
-                className="btn-glass min-h-[48px] px-5 py-3 text-xs font-semibold inline-flex items-center gap-2 rounded-xl"
+                className="btn-secondary min-h-[48px] px-5 py-3 text-xs font-semibold inline-flex items-center gap-2"
               >
                 <span>View full curriculum ({detail?.curriculum.length || 6} modules)</span>
               </Link>
@@ -129,7 +122,7 @@ export default async function HyderabadCoursePage({ params }: Props) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-[#070D24] shadow-2xl">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E6EAF1] bg-[#F6F8FC] shadow-sm">
               <Image
                 src={courseImage}
                 alt={`${program.name} in Hyderabad`}
@@ -142,16 +135,16 @@ export default async function HyderabadCoursePage({ params }: Props) {
         </div>
       </header>
 
-      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-[1200px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7 space-y-8">
-          <div className="glass-panel p-6 sm:p-8 space-y-4">
-            <h2 className="heading-3 text-white font-semibold">What Hyderabad learners master in {program.name}</h2>
-            <p className="body-3 text-[#C7D4F2] prose-justify">
+          <div className="editorial-card p-6 sm:p-8 space-y-4">
+            <h2 className="heading-3 text-[#101B35]">What Hyderabad learners master in {program.name}</h2>
+            <p className="body-3 text-[#596579]">
               Designed for students, fresh graduates, and working professionals across Hyderabad (Banjara Hills, Hitech City, Madhapur, Gachibowli, and Secunderabad) who want live mentor led instruction rather than passive pre recorded playlists.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
               {program.tools.map((t) => (
-                <span key={t} className="px-3 py-1 rounded-lg bg-white/[0.06] border border-white/12 text-xs font-mono font-semibold text-[#D9E3FA]">
+                <span key={t} className="px-3 py-1 rounded-md bg-[#F6F8FC] border border-[#E6EAF1] text-xs font-medium text-[#101B35]">
                   {t}
                 </span>
               ))}
@@ -159,25 +152,25 @@ export default async function HyderabadCoursePage({ params }: Props) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="title-3 font-semibold text-white">Key career outcomes</h3>
+            <h3 className="title-3 text-[#101B35]">Key career outcomes</h3>
             <ul className="space-y-2.5">
               {(detail?.outcomes || []).slice(0, 5).map((o, idx) => (
-                <li key={idx} className="glass-card flex items-start gap-2.5 p-4 text-xs sm:text-sm text-[#D9E3FA]">
-                  <CheckCircle size={17} weight="fill" className="text-[#4AE0AD] shrink-0 mt-0.5" />
-                  <span className="prose-justify">{o}</span>
+                <li key={idx} className="editorial-card flex items-start gap-2.5 p-4 text-xs sm:text-sm text-[#101B35]">
+                  <CheckCircle size={17} weight="fill" className="text-[#0F6E4E] shrink-0 mt-0.5" />
+                  <span>{o}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="glass-panel p-6 space-y-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38CFEA] block">
+          <div className="editorial-card p-6 space-y-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2855C5] block">
               Hyderabad Academic Office
             </span>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-[#101B35]">
               Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Rd Number 3, VST Colony, Banjara Hills, Hyderabad 500082
             </p>
-            <a href="tel:+919646362327" className="text-xs font-mono font-semibold text-[#38CFEA] hover:text-white inline-flex items-center gap-1.5 pt-1 min-h-[44px]">
+            <a href="tel:+919646362327" className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1.5 pt-1 tabular-nums">
               <PhoneCall size={14} weight="bold" />
               <span>+91 9646362327</span>
             </a>
@@ -186,6 +179,7 @@ export default async function HyderabadCoursePage({ params }: Props) {
 
         <div className="lg:col-span-5 space-y-6">
           <ProgramEnquiryForm
+            variant="paper"
             defaultProgramSlug={program.slug}
             source="course-enquiry"
             heading={`Enquire for ${program.name} in Hyderabad`}
@@ -193,8 +187,8 @@ export default async function HyderabadCoursePage({ params }: Props) {
           />
 
           {otherCourses.length > 0 && (
-            <div className="glass-panel p-5 space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#38CFEA]">
+            <div className="editorial-card p-5 space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2855C5]">
                 Other {program.track} courses in Hyderabad
               </h3>
               <div className="space-y-2">
@@ -202,10 +196,10 @@ export default async function HyderabadCoursePage({ params }: Props) {
                   <Link
                     key={c.slug}
                     href={`/locations/hyderabad/${c.slug}`}
-                    className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/12 hover:border-[#38CFEA]/45 text-xs font-semibold text-white min-h-[44px]"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#F6F8FC] border border-[#E6EAF1] hover:border-[#2855C5] text-xs font-semibold text-[#101B35] min-h-[44px]"
                   >
                     <span>{c.name}</span>
-                    <span className="font-mono text-[#38CFEA] tabular-nums">{c.smartFee}</span>
+                    <span className="font-bold text-[#2855C5] tabular-nums">{c.smartFee}</span>
                   </Link>
                 ))}
               </div>

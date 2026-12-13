@@ -1,3 +1,5 @@
+import React from "react";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ThreePathsSection from "@/components/home/ThreePathsSection";
@@ -13,14 +15,11 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import HomeBlogAndFAQSection from "@/components/home/HomeBlogAndFAQSection";
 import FinalCTA from "@/components/home/FinalCTA";
 import Footer from "@/components/Footer";
-import FloatingHelpers from "@/components/FloatingHelpers";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main
-      id="main-content"
-      className="min-h-screen bg-[#040816] text-white flex flex-col selection:bg-[#2F6BFF] selection:text-white"
-    >
+    <main id="main-content" className="min-h-screen bg-white text-[#101B35] flex flex-col">
+      <AnnouncementBar />
       <Navbar />
       <Hero />
       <ThreePathsSection />
@@ -36,7 +35,6 @@ export default function Home() {
       <HomeBlogAndFAQSection />
       <FinalCTA />
       <Footer />
-      <FloatingHelpers />
     </main>
   );
 }

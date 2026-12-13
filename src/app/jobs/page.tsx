@@ -66,59 +66,55 @@ const placementStages = [
 
 export default function JobsPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#F6F8FC] text-[#101B35] flex flex-col justify-between">
       <Navbar />
 
-      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="ambient-glow-hero" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto space-y-5 relative z-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex items-center gap-2">
-            <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
-              Home
-            </Link>
+      <header className="bg-white py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E6EAF1]">
+        <div className="max-w-[1200px] mx-auto space-y-5">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#596579] flex items-center gap-2">
+            <Link href="/" className="hover:text-[#101B35]">Home</Link>
             <span>/</span>
-            <span className="text-[#38CFEA] font-semibold">Jobs &amp; Hiring Network</span>
+            <span className="text-[#2855C5] font-semibold">Jobs &amp; Hiring Network</span>
           </nav>
 
           <EyebrowTag>
-            <Briefcase size={14} weight="bold" className="mr-1.5" />
+            <Briefcase size={14} weight="bold" />
             <span>Career Advancement &amp; Placements</span>
           </EyebrowTag>
 
-          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
-            Bridging training with <span className="hero-text-gradient">corporate hiring</span>
+          <h1 className="heading-1 text-[#101B35] max-w-3xl">
+            Bridging training with corporate hiring
           </h1>
 
-          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
+          <p className="body-2 text-[#596579] max-w-2xl">
             Our career support team works across 200+ hiring partner organizations with ATS resume tuning, mock technical interviews, and placement coordination.
           </p>
 
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/12 max-w-2xl tabular-nums">
+          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E6EAF1] max-w-2xl tabular-nums">
             <div>
-              <p className="font-mono text-2xl sm:text-3xl font-semibold text-[#38CFEA]">200+</p>
-              <p className="text-xs text-[#9CB0DE] mt-0.5">Hiring partners</p>
+              <p className="text-2xl sm:text-3xl font-bold text-[#2855C5]">200+</p>
+              <p className="text-xs text-[#596579] mt-0.5">Hiring partners</p>
             </div>
             <div>
-              <p className="font-mono text-2xl sm:text-3xl font-semibold text-white">85%</p>
-              <p className="text-xs text-[#9CB0DE] mt-0.5">Success rate</p>
+              <p className="text-2xl sm:text-3xl font-bold text-[#101B35]">85%</p>
+              <p className="text-xs text-[#596579] mt-0.5">Career transition success</p>
             </div>
             <div>
-              <p className="font-mono text-2xl sm:text-3xl font-semibold text-[#FFDD00]">4.9 / 5</p>
-              <p className="text-xs text-[#9CB0DE] mt-0.5">From 1,000+ students</p>
+              <p className="text-2xl sm:text-3xl font-bold text-[#101B35]">4.9 / 5</p>
+              <p className="text-xs text-[#596579] mt-0.5">From 1,000+ students</p>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Partners We Work With (Static 14-logo grid) */}
-      <section aria-label="Partners we work with" className="py-14 px-4 sm:px-6 max-w-7xl mx-auto w-full space-y-14">
+      <section aria-label="Partners we work with" className="py-14 px-4 sm:px-6 max-w-[1200px] mx-auto w-full space-y-14">
         <div className="space-y-6">
           <div className="max-w-2xl">
-            <span className="text-[11px] uppercase text-[#38CFEA] font-semibold tracking-[0.14em] block mb-1">
+            <span className="text-[11px] uppercase text-[#2855C5] font-semibold tracking-[0.12em] block mb-1">
               Partner Organisations
             </span>
-            <h2 className="heading-2 text-white font-semibold">Partners we work with</h2>
-            <p className="body-3 text-[#C7D4F2] mt-2 prose-justify">
+            <h2 className="heading-2 text-[#101B35]">Partners we work with</h2>
+            <p className="body-3 text-[#596579] mt-2">
               Corporate organizations and technology partners collaborating with Learners Track across training, internships, and placement support.
             </p>
           </div>
@@ -127,9 +123,9 @@ export default function JobsPage() {
             {partnersWeWorkWith.map((partner) => (
               <div
                 key={partner.name}
-                className="glass-card p-4 flex flex-col items-center justify-center gap-2.5 min-h-[112px]"
+                className="editorial-card p-4 flex flex-col items-center justify-center gap-2.5 min-h-[112px]"
               >
-                <div className="relative w-24 h-11 rounded-lg bg-white/95 px-2 py-1">
+                <div className="relative w-24 h-11">
                   <Image
                     src={partner.logo}
                     alt={`${partner.name} logo`}
@@ -138,7 +134,7 @@ export default function JobsPage() {
                     className="object-contain p-1"
                   />
                 </div>
-                <span className="text-[11px] font-semibold text-[#C7D4F2] text-center">
+                <span className="text-[11px] font-semibold text-[#596579] text-center">
                   {partner.name}
                 </span>
               </div>
@@ -146,22 +142,21 @@ export default function JobsPage() {
           </div>
         </div>
 
-        {/* Alumni Companies Static Grid */}
-        <div className="pt-8 border-t border-white/10 space-y-6">
+        <div className="pt-8 border-t border-[#E6EAF1] space-y-6">
           <div className="max-w-2xl">
-            <span className="text-[11px] uppercase text-[#38CFEA] font-semibold tracking-[0.14em] block mb-1">
+            <span className="text-[11px] uppercase text-[#2855C5] font-semibold tracking-[0.12em] block mb-1">
               Alumni Network
             </span>
-            <h2 className="heading-3 text-white font-semibold">Where our alumni work</h2>
+            <h2 className="heading-3 text-[#101B35]">Where our alumni work</h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
             {alumniLogos.map((item) => (
               <div
                 key={item.name}
-                className="glass-card p-4 flex flex-col items-center justify-center gap-2.5 min-h-[104px]"
+                className="editorial-card p-4 flex flex-col items-center justify-center gap-2.5 min-h-[104px]"
               >
-                <div className="relative w-20 h-10 rounded-lg bg-white/95 px-2 py-1">
+                <div className="relative w-20 h-10">
                   <Image
                     src={item.logo}
                     alt={`${item.name} logo`}
@@ -170,37 +165,36 @@ export default function JobsPage() {
                     className="object-contain p-1"
                   />
                 </div>
-                <span className="text-[11px] font-semibold text-white">{item.name}</span>
+                <span className="text-[11px] font-semibold text-[#101B35]">{item.name}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4 Stage Placement Process */}
-      <section className="py-14 bg-[#070D24] border-y border-white/10 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto space-y-8">
+      <section className="py-14 bg-white border-y border-[#E6EAF1] px-4 sm:px-6">
+        <div className="max-w-[1200px] mx-auto space-y-8">
           <div className="max-w-2xl">
-            <span className="text-[11px] uppercase text-[#38CFEA] font-semibold tracking-[0.14em] block mb-1">
+            <span className="text-[11px] uppercase text-[#2855C5] font-semibold tracking-[0.12em] block mb-1">
               Placement methodology
             </span>
-            <h2 className="heading-2 text-white font-semibold">How career support works</h2>
+            <h2 className="heading-2 text-[#101B35]">How career support works</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {placementStages.map((stage) => (
               <div
                 key={stage.step}
-                className="glass-card p-6 flex flex-col justify-between gap-4"
+                className="editorial-panel p-6 flex flex-col justify-between gap-4"
               >
                 <div>
-                  <span className="font-mono text-2xl font-semibold text-[#38CFEA] block mb-2 tabular-nums">
+                  <span className="text-2xl font-bold text-[#2855C5] block mb-2 tabular-nums">
                     {stage.step}
                   </span>
-                  <h3 className="title-4 font-semibold text-white mb-2">{stage.title}</h3>
-                  <p className="body-4 text-[#C7D4F2] prose-justify">{stage.desc}</p>
+                  <h3 className="title-4 text-[#101B35] mb-2">{stage.title}</h3>
+                  <p className="body-4 text-[#596579]">{stage.desc}</p>
                 </div>
-                <div className="pt-3 border-t border-white/10 flex items-center gap-1.5 text-xs text-[#4AE0AD] font-semibold">
+                <div className="pt-3 border-t border-[#E6EAF1] flex items-center gap-1.5 text-xs text-[#0F6E4E] font-semibold">
                   <CheckCircle size={15} weight="fill" />
                   <span>Included in training</span>
                 </div>
@@ -211,19 +205,19 @@ export default function JobsPage() {
       </section>
 
       <section className="py-16 px-4 sm:px-6 text-center">
-        <div className="max-w-3xl mx-auto glass-panel p-8 sm:p-12 space-y-5">
-          <h2 className="heading-2 text-white font-semibold">Ready to start your career roadmap?</h2>
-          <p className="body-3 text-[#C7D4F2]">
+        <div className="max-w-3xl mx-auto rounded-2xl bg-[#101B35] text-white p-8 sm:p-12 space-y-5">
+          <h2 className="heading-2 text-white">Ready to start your career roadmap?</h2>
+          <p className="body-3 text-[#D8E1F0]">
             Speak with an academic advisor about Smart vs Advance placement support and upcoming demo slots.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <Link href="/book-demo" className="btn-electric min-h-[48px] px-6 py-3 text-xs font-semibold inline-flex items-center gap-2 rounded-xl">
+            <Link href="/book-demo" className="btn-primary min-h-[48px] px-6 py-3 text-xs font-semibold inline-flex items-center gap-2">
               <span>Book a free demo class</span>
               <ArrowRight size={14} weight="bold" />
             </Link>
             <Link
               href="/courses"
-              className="btn-glass min-h-[48px] px-5 py-3 text-xs font-semibold inline-flex items-center rounded-xl"
+              className="btn-outline-light min-h-[48px] px-5 py-3 text-xs font-semibold inline-flex items-center"
             >
               Browse all 47 programs
             </Link>

@@ -1,131 +1,106 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { GraduationCap, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
+import { ArrowRight, Buildings, GraduationCap } from "@phosphor-icons/react/dist/ssr";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
-import { Reveal } from "@/components/motion/MotionPrimitives";
 
-const collegeMous = [
+const mous = [
   {
-    name: "Visvesvaraya College of Engineering & Technology (VCET)",
+    name: "VCET Hyderabad",
     city: "Hyderabad, Telangana",
-    scope: "Campus skill workshops in full stack development, generative AI labs, and student placement drives.",
+    focus: "Centers of excellence in full stack engineering and generative AI",
     photo: "/uploads/2026-11/vcet-mou-mou18.webp",
     logo: "/uploads/2026-11/vcet-logo-mou18.webp",
-    badges: ["Full Stack Lab", "Generative AI", "Campus Placement Drives"],
   },
   {
     name: "Narayana Engineering College",
     city: "Nellore, Andhra Pradesh",
-    scope: "Technical skill acceleration, cloud and data science workshops, and industrial project mentoring.",
+    focus: "Technical internships and industry skill labs",
     photo: "/uploads/2026-11/narayana-mou-mou18.webp",
     logo: null,
-    badges: ["Skill Acceleration", "Project Labs", "Technical Internships"],
   },
   {
     name: "AIMS Degree College for Women",
     city: "Hyderabad, Telangana",
-    scope: "Dedicated Women in Tech career readiness, corporate interview preparation, and software engineering cohorts.",
+    focus: "Women in technology career launch and corporate placement",
     photo: "/uploads/2026-11/aims-mou-mou18.webp",
     logo: "/uploads/2026-11/aims-logo-mou18.webp",
-    badges: ["Women in Tech", "Corporate Hiring", "Placement Mentorship"],
   },
   {
     name: "Anaya Degree College",
     city: "Hyderabad Region",
-    scope: "Vocational degree integration (B.Voc), National Skills Qualifications Framework pathways, and dual credentials.",
+    focus: "B.Voc degree integration and vocational credential stacks",
     photo: "/uploads/2026-11/anaya-mou-mou18.webp",
     logo: "/uploads/2026-11/anaya-logo-mou18.webp",
-    badges: ["B.Voc Integration", "NSQF Pathways", "Dual Certification"],
   },
 ];
 
 export default function MOUCollegesTeaser() {
   return (
     <section
-      aria-label="College MOUs and Academic Alliances"
-      className="py-20 sm:py-28 px-4 sm:px-6 bg-[#040816] border-b border-white/[0.08]"
+      aria-label="Institutional academic MOUs"
+      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F6F8FC] border-b border-[#E6EAF1]"
     >
-      <div className="max-w-[1200px] mx-auto space-y-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <Reveal className="max-w-2xl space-y-3">
-            <EyebrowTag>
-              <GraduationCap size={14} weight="bold" />
-              <span>College MOUs &amp; Alliances</span>
-            </EyebrowTag>
-            <h2 className="heading-2 text-white">
-              Signed MOUs with{" "}
-              <span className="hero-text-gradient">four engineering &amp; degree colleges</span>
+      <div className="max-w-[1200px] mx-auto space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-3 max-w-2xl">
+            <EyebrowTag>Academic Collaborations</EyebrowTag>
+            <h2 className="heading-1 text-[#101B35]">
+              College Memorandums of Understanding
             </h2>
-            <p className="body-3 text-[#B6C3E0] prose-justify">
-              Inspect our academic collaborations across Hyderabad and Nellore with photography from each formal MOU signing ceremony.
+            <p className="body-3 text-[#596579]">
+              Formal partnerships across four regional colleges to deliver live technical workshops and campus vocational tracks.
             </p>
-          </Reveal>
+          </div>
 
           <Link
             href="/collaborations"
-            className="btn-glass min-h-[44px] px-5 text-xs inline-flex items-center gap-2 self-start md:self-auto"
+            className="btn-secondary min-h-[44px] px-4 py-2 text-xs self-start sm:self-auto inline-flex items-center gap-2"
           >
-            <span>See all collaborations</span>
-            <ArrowRight size={14} weight="bold" className="text-[#38CFEA]" />
+            <span>Explore collaborations</span>
+            <ArrowRight size={14} weight="bold" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {collegeMous.map((col) => (
-            <div key={col.name} className="glass-card p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div>
-                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden mb-5 bg-[#070D24] border border-white/[0.1]">
-                  <Image
-                    src={col.photo}
-                    alt={`${col.name} MOU signing ceremony`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    className="object-cover"
-                  />
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#040816]/90 border border-white/[0.14] text-[10px] font-semibold text-[#38CFEA]">
-                    Official MOU Signed
-                  </span>
+          {mous.map((m) => (
+            <article key={m.name} className="editorial-card overflow-hidden">
+              <div className="relative h-52 w-full bg-[#EEF2FA] border-b border-[#E6EAF1]">
+                <Image
+                  src={m.photo}
+                  alt={`${m.name} MOU signing ceremony`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-6 flex items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <h3 className="title-3 text-[#101B35]">{m.name}</h3>
+                  <p className="text-xs text-[#2855C5] font-medium flex items-center gap-1.5">
+                    <Buildings size={13} weight="bold" />
+                    <span>{m.city}</span>
+                  </p>
+                  <p className="text-xs text-[#596579] leading-relaxed pt-1">{m.focus}</p>
                 </div>
 
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div>
-                    <h3 className="title-3 text-white leading-snug">{col.name}</h3>
-                    <p className="text-xs text-[#94A3C4] mt-0.5">{col.city}</p>
+                {m.logo ? (
+                  <div className="relative w-12 h-12 rounded-lg bg-white border border-[#E6EAF1] p-1 shrink-0">
+                    <Image
+                      src={m.logo}
+                      alt={`${m.name} logo`}
+                      fill
+                      sizes="48px"
+                      className="object-contain p-1"
+                    />
                   </div>
-                  {col.logo ? (
-                    <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-                      <Image
-                        src={col.logo}
-                        alt={`${col.name} logo`}
-                        width={40}
-                        height={40}
-                        className="object-contain w-full h-full"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/[0.14] flex items-center justify-center shrink-0 text-[#38CFEA]">
-                      <GraduationCap size={20} weight="bold" />
-                    </div>
-                  )}
-                </div>
-
-                <p className="text-xs text-[#B6C3E0] leading-relaxed prose-justify">
-                  {col.scope}
-                </p>
+                ) : (
+                  <div className="w-12 h-12 rounded-lg bg-[#EEF2FA] border border-[#DCE4F5] flex items-center justify-center text-[#2855C5] shrink-0">
+                    <GraduationCap size={20} weight="bold" />
+                  </div>
+                )}
               </div>
-
-              <div className="pt-4 border-t border-white/[0.08] flex flex-wrap gap-1.5">
-                {col.badges.map((b) => (
-                  <span
-                    key={b}
-                    className="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-[#D4DFF7]"
-                  >
-                    {b}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

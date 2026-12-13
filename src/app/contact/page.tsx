@@ -15,55 +15,51 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#040816] text-white flex flex-col justify-between">
+    <main id="main-content" className="min-h-screen bg-[#F6F8FC] text-[#101B35] flex flex-col justify-between">
       <Navbar />
 
-      <header className="relative overflow-hidden pt-28 sm:pt-32 pb-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="ambient-glow-hero" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-[#9CB0DE] flex items-center gap-2">
-            <Link href="/" className="hover:text-white min-h-[44px] inline-flex items-center">
-              Home
-            </Link>
+      <header className="bg-white py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E6EAF1]">
+        <div className="max-w-[1200px] mx-auto space-y-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#596579] flex items-center gap-2">
+            <Link href="/" className="hover:text-[#101B35]">Home</Link>
             <span>/</span>
-            <span className="text-[#38CFEA] font-semibold">Contact</span>
+            <span className="text-[#2855C5] font-semibold">Contact</span>
           </nav>
 
           <EyebrowTag>
-            <PhoneCall size={14} weight="bold" className="mr-1.5" />
+            <PhoneCall size={14} weight="bold" />
             <span>Admissions &amp; Student Support</span>
           </EyebrowTag>
 
-          <h1 className="heading-1 font-semibold max-w-3xl text-balance">
-            Get in touch with <span className="hero-text-gradient">our team</span>
+          <h1 className="heading-1 text-[#101B35] max-w-3xl">
+            Get in touch with our team
           </h1>
 
-          <p className="body-2 text-[#C7D4F2] max-w-2xl prose-justify">
+          <p className="body-2 text-[#596579] max-w-2xl">
             Questions about our 22 short programs, 13 MIU Advanced Diplomas, 12 UGC recognised B.Voc degrees, or fee schedules? Reach our academic offices directly.
           </p>
         </div>
       </header>
 
-      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Direct Channels & Offices */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-[1200px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-6 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
               href="tel:+919646362327"
-              className="glass-card p-5 hover:border-[#38CFEA]/50 transition-colors space-y-1.5"
+              className="editorial-card p-5 space-y-1.5"
             >
-              <span className="text-[11px] uppercase font-semibold text-[#9CB0DE] block">India Phone</span>
-              <p className="text-base font-mono font-semibold text-white tabular-nums">
+              <span className="text-[11px] uppercase font-semibold text-[#596579] block">India Phone</span>
+              <p className="text-base font-bold text-[#101B35] tabular-nums">
                 +91 9646362327
               </p>
             </a>
 
             <a
               href="tel:+15184164622"
-              className="glass-card p-5 hover:border-[#38CFEA]/50 transition-colors space-y-1.5"
+              className="editorial-card p-5 space-y-1.5"
             >
-              <span className="text-[11px] uppercase font-semibold text-[#9CB0DE] block">USA Phone</span>
-              <p className="text-base font-mono font-semibold text-white tabular-nums">
+              <span className="text-[11px] uppercase font-semibold text-[#596579] block">USA Phone</span>
+              <p className="text-base font-bold text-[#101B35] tabular-nums">
                 +1 518-416-4622
               </p>
             </a>
@@ -71,45 +67,45 @@ export default function ContactPage() {
 
           <a
             href="mailto:support@learnerstrack.com"
-            className="glass-card p-5 hover:border-[#38CFEA]/50 transition-colors flex items-center gap-4"
+            className="editorial-card p-5 flex items-center gap-4"
           >
-            <div className="w-11 h-11 rounded-xl bg-[#2F6BFF]/20 border border-[#2F6BFF]/35 text-[#38CFEA] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[#EEF2FA] border border-[#DCE4F5] text-[#2855C5] flex items-center justify-center shrink-0">
               <EnvelopeSimple size={22} weight="bold" />
             </div>
             <div>
-              <span className="text-[11px] uppercase font-semibold text-[#9CB0DE] block">Email Support</span>
-              <p className="text-sm font-semibold text-white">support@learnerstrack.com</p>
+              <span className="text-[11px] uppercase font-semibold text-[#596579] block">Email Support</span>
+              <p className="text-sm font-semibold text-[#101B35]">support@learnerstrack.com</p>
             </div>
           </a>
 
           <div className="space-y-4">
-            <div className="glass-card p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#38CFEA]">
+            <div className="editorial-card p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2855C5]">
                 <MapPin size={15} weight="bold" />
                 <span>India Headquarters (LT Supercom India Pvt Ltd)</span>
               </div>
-              <p className="text-sm font-semibold text-white">Banjara Hills, Hyderabad</p>
-              <p className="text-xs text-[#C7D4F2] leading-relaxed prose-justify">
+              <p className="text-sm font-semibold text-[#101B35]">Banjara Hills, Hyderabad</p>
+              <p className="text-xs text-[#596579] leading-relaxed">
                 Flat No. 202, 2nd Floor, Lumbini Amrutha Chambers, 8-2-248/B, Road Number 3, VST Colony, Banjara Hills, Hyderabad, Telangana 500082.
               </p>
             </div>
 
-            <div className="glass-card p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#38CFEA]">
+            <div className="editorial-card p-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2855C5]">
                 <MapPin size={15} weight="bold" />
                 <span>United States Office</span>
               </div>
-              <p className="text-sm font-semibold text-white">Weehawken, New Jersey</p>
-              <p className="text-xs text-[#C7D4F2] leading-relaxed">
+              <p className="text-sm font-semibold text-[#101B35]">Weehawken, New Jersey</p>
+              <p className="text-xs text-[#596579] leading-relaxed">
                 231 Hackensack Plank Road, Weehawken, New Jersey 07086, USA · +1 518-416-4622
               </p>
             </div>
           </div>
         </div>
 
-        {/* Form */}
         <div className="lg:col-span-6">
           <ProgramEnquiryForm
+            variant="paper"
             source="contact"
             heading="Send an academic enquiry"
             subheading="Choose any program from our 47 program catalog and open WhatsApp or email directly with our counsellors."

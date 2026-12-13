@@ -1,8 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, PhoneCall, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Clock } from "@phosphor-icons/react/dist/ssr";
 import { blogArticles } from "@/data/blog";
-import { safeJsonLd } from "@/lib/safeJsonLd";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
 import {
   Accordion,
@@ -11,158 +10,126 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const originalFaqs = [
+const faqs = [
   {
-    q: "Who are Learners Track programs for?",
-    a: "Students, fresh graduates and working professionals who want practical, job ready skills with guided career support. No prior experience is needed for most programs; the counselling team checks the right starting point with you.",
-  },
-  {
-    q: "Is there a free demo class?",
-    a: "Yes. Every program has a free live demo class with a mentor. Book a slot on the Book a demo page to confirm your 11:00, 15:00, 18:00, or 20:00 IST session.",
-  },
-  {
-    q: "How much do the programs cost?",
-    a: "Each course page shows the Smart Learning and Advance Learning fee for that program, for example Data Science is ₹6,999 (Smart) or ₹8,999 (Advance). Advanced Diplomas run from ₹47,000 to ₹80,000, and MIU B.Voc degrees carry a ₹1,80,000 total programme fee. EMI support is available.",
+    q: "How do I join a free live demo class?",
+    a: "Choose any upcoming date and IST slot (11:00, 15:00, 18:00, or 20:00 IST) on our demo booking page to attend a 45 minute practical session with a senior instructor.",
   },
   {
     q: "What is the difference between Smart Learning and Advance Learning?",
-    a: "Smart Learning includes mentored sessions, LMS access for a year, capstone project support, three industry verified certificates, mock interviews, resume and LinkedIn help and soft skill training. Advance Learning adds live interactive sessions, recordings, study material, 100% placement support with three guaranteed interviews and lifetime community access.",
+    a: "Both formats include live mentor led classes, 1 year of LMS access, 3 industry verified certificates, and mock technical interviews. Advance adds interactive live doubt rooms, session archives, study material, and 3 guaranteed interviews.",
   },
   {
-    q: "Do I get placement support?",
-    a: "Yes. Every program includes resume building, LinkedIn strategy, mock interviews and soft skill sessions, and the placement team works with 200+ hiring partners. The Advance Learning plan includes three guaranteed interviews.",
+    q: "Are Manipur International University B.Voc degrees UGC recognised?",
+    a: "Yes. Manipur International University was established under Manipur Act No. 8 of 2018 and is recognised under Section 2(f) of the UGC Act, 1956, with NSQF Level 4 to 7 exit pathways.",
   },
   {
-    q: "What are the B.Voc programs with Manipur International University?",
-    a: "Three year undergraduate degrees (six semesters) from Manipur International University, a UGC recognised university, with 60% skills training and 40% general education. You can exit with a Diploma after year one, an Advanced Diploma after year two or the B.Voc degree after year three.",
-  },
-  {
-    q: "Are the certificates verifiable?",
-    a: "Yes. Completion certificates carry a unique identifier employers can inspect via our Verify portal, and degree transcripts follow Manipur International University verification standards.",
+    q: "What is Learners Track's refund policy?",
+    a: "Because our courses involve digital content and live cohort services, purchases are non refundable once enrolled. Review our full refund policy for complete details.",
+    href: "/refund-policy",
+    linkLabel: "Read refund policy",
   },
 ];
 
 export default function HomeBlogAndFAQSection() {
-  const featuredSlugs = [
-    "short-term-certificate-courses-online-list",
-    "how-to-choose-the-right-course-for-your-career",
-    "upskilling-courses-for-working-professionals",
-  ];
-  const latestPosts = featuredSlugs
-    .map((s) => blogArticles.find((b) => b.slug === s))
-    .filter((b): b is NonNullable<typeof b> => Boolean(b));
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: originalFaqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
+  const latestPosts = blogArticles.slice(0, 3);
 
   return (
     <section
       aria-label="Career guides and frequently asked questions"
-      className="py-20 sm:py-28 px-4 sm:px-6 bg-[#070D24] border-b border-white/[0.08]"
+      className="py-16 sm:py-24 px-4 sm:px-6 bg-white border-b border-[#E6EAF1]"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
-      />
-
       <div className="max-w-[1200px] mx-auto space-y-20">
-        {/* Editorial Blog 3 Latest Posts */}
+        {/* 3 Latest Blog Guides */}
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <EyebrowTag>Career Guides &amp; Roadmaps</EyebrowTag>
-              <h2 className="heading-2 text-white">Practical reading for your next step</h2>
+            <div className="space-y-3">
+              <EyebrowTag>Career Library · 31 Guides</EyebrowTag>
+              <h2 className="heading-1 text-[#101B35]">
+                Practical roadmaps and degree explainers
+              </h2>
             </div>
+
             <Link
               href="/blog"
-              className="btn-glass min-h-[44px] px-5 text-xs inline-flex items-center gap-2 self-start sm:self-auto"
+              className="btn-secondary min-h-[44px] px-4 py-2 text-xs self-start sm:self-auto inline-flex items-center gap-2"
             >
-              <span>Visit the blog (31 guides)</span>
-              <ArrowRight size={14} weight="bold" className="text-[#38CFEA]" />
+              <span>View all 31 articles</span>
+              <ArrowRight size={14} weight="bold" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {latestPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="glass-card p-6 flex flex-col justify-between gap-4 group"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#38CFEA]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <BookOpen size={13} weight="bold" />
-                      <span>{post.category}</span>
+              <article key={post.slug} className="editorial-card p-6 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#2855C5]">{post.category}</span>
+                    <span className="inline-flex items-center gap-1 text-[#596579]">
+                      <Clock size={12} weight="bold" />
+                      <span>{post.readTime}</span>
                     </span>
-                    <span className="text-[#94A3C4]">{post.date}</span>
                   </div>
-                  <h3 className="title-4 text-white group-hover:text-[#38CFEA] transition-colors leading-snug">
-                    {post.title}
+                  <h3 className="title-3 text-[#101B35] hover:text-[#2855C5] transition-colors leading-snug">
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
-                  <p className="body-4 text-[#B6C3E0] prose-justify line-clamp-3">
+                  <p className="text-xs text-[#596579] line-clamp-3 leading-relaxed">
                     {post.summary}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#38CFEA] inline-flex items-center gap-1">
+
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1 pt-2 border-t border-[#E6EAF1]"
+                >
                   <span>Read guide</span>
                   <ArrowRight size={12} weight="bold" />
-                </span>
-              </Link>
+                </Link>
+              </article>
             ))}
           </div>
         </div>
 
-        {/* Original 7 FAQs inside Glass Accordion */}
-        <div className="pt-8 border-t border-white/[0.1] max-w-4xl mx-auto">
-          <div className="text-center mb-10 space-y-3">
-            <EyebrowTag>Questions Answered</EyebrowTag>
-            <h2 className="heading-2 text-white">Frequently asked questions</h2>
-            <p className="text-xs sm:text-sm text-[#B6C3E0]">
-              Call{" "}
-              <a href="tel:+919646362327" className="font-semibold text-[#38CFEA] hover:underline inline-flex items-center gap-1">
-                <PhoneCall size={13} weight="bold" />
-                <span>+91 9646362327</span>
-              </a>{" "}
-              or write to{" "}
-              <a href="mailto:support@learnerstrack.com" className="font-semibold text-[#38CFEA] hover:underline inline-flex items-center gap-1">
-                <EnvelopeSimple size={13} weight="bold" />
-                <span>support@learnerstrack.com</span>
-              </a>
-              . View our{" "}
-              <Link href="/refund-policy" className="font-semibold text-white underline">
-                refund policy
-              </Link>
-              .
+        {/* Accessible FAQ Accordion */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-8 border-t border-[#E6EAF1]">
+          <div className="lg:col-span-4 space-y-3">
+            <EyebrowTag>Frequently Asked Questions</EyebrowTag>
+            <h2 className="heading-2 text-[#101B35]">Clear answers before you enrol</h2>
+            <p className="body-4 text-[#596579]">
+              Need deeper program comparisons? Open our guided career pathway FAQ.
             </p>
+            <Link
+              href="/career-advisor"
+              className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1.5 pt-1"
+            >
+              <span>Open Track Advisor FAQ</span>
+              <ArrowRight size={13} weight="bold" />
+            </Link>
           </div>
 
-          <Accordion defaultValue={[0]} className="space-y-3">
-            {originalFaqs.map((item, idx) => (
-              <AccordionItem
-                key={item.q}
-                value={idx}
-                className="rounded-2xl bg-white/[0.05] border border-white/[0.12] px-5 sm:px-6"
-              >
-                <AccordionTrigger className="py-5 text-sm sm:text-base font-semibold text-white hover:text-[#38CFEA] hover:no-underline text-left">
-                  {item.q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 pt-1 text-xs sm:text-sm text-[#B6C3E0] leading-relaxed border-t border-white/[0.1] prose-justify">
-                  {item.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div className="lg:col-span-8 rounded-2xl border border-[#E6EAF1] bg-[#F6F8FC] px-6 py-2">
+            <Accordion className="divide-y divide-[#E6EAF1]">
+              {faqs.map((item, idx) => (
+                <AccordionItem key={item.q} value={`faq-${idx}`} className="border-none py-1">
+                  <AccordionTrigger className="py-4 text-sm font-semibold text-[#101B35] hover:text-[#2855C5] hover:no-underline">
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4 text-xs sm:text-sm text-[#596579] leading-relaxed">
+                    <p>{item.a}</p>
+                    {item.href && (
+                      <Link
+                        href={item.href}
+                        className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1 mt-2"
+                      >
+                        <span>{item.linkLabel}</span>
+                        <ArrowRight size={12} weight="bold" />
+                      </Link>
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </div>
     </section>

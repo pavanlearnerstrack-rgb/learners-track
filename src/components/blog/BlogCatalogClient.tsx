@@ -45,14 +45,13 @@ export default function BlogCatalogClient({ articles }: Props) {
 
   return (
     <div className="space-y-8">
-      {/* Filter & Search Bar */}
-      <div className="glass-panel p-5 sm:p-6 space-y-4">
+      <div className="editorial-card p-5 sm:p-6 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div className="md:col-span-5 relative">
             <MagnifyingGlass
               size={16}
               weight="bold"
-              className="text-[#9CB0DE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="text-[#596579] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             />
             <Input
               type="search"
@@ -60,7 +59,7 @@ export default function BlogCatalogClient({ articles }: Props) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search B.Voc, NSQF, Data Science, Python..."
               aria-label="Search blog guides"
-              className="pl-10 min-h-[48px] bg-[#070D24]/85 border-white/15 text-base sm:text-sm text-white placeholder:text-[#9CB0DE] rounded-xl focus:border-[#38CFEA]"
+              className="pl-10 min-h-[46px] bg-[#F6F8FC] border-[#D8DFEC] text-base sm:text-sm text-[#101B35] placeholder:text-[#596579] rounded-xl focus:border-[#2855C5]"
             />
           </div>
           <div className="md:col-span-7 flex flex-wrap gap-2">
@@ -70,10 +69,10 @@ export default function BlogCatalogClient({ articles }: Props) {
                 type="button"
                 onClick={() => setSelectedCategory(cat.name)}
                 className={cn(
-                  "min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold border transition-colors",
+                  "min-h-[42px] px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors",
                   selectedCategory === cat.name
-                    ? "bg-[#215AEF] text-white border-[#38CFEA]/50 shadow-sm"
-                    : "bg-white/[0.05] text-[#C7D4F2] hover:text-white hover:bg-white/[0.1] border-white/12"
+                    ? "bg-[#101B35] text-white border-[#101B35]"
+                    : "bg-[#F6F8FC] text-[#596579] hover:text-[#101B35] border-[#E6EAF1]"
                 )}
               >
                 {cat.name} ({cat.count})
@@ -81,17 +80,16 @@ export default function BlogCatalogClient({ articles }: Props) {
             ))}
           </div>
         </div>
-        <div className="text-xs text-[#9CB0DE] font-medium tabular-nums">
+        <div className="text-xs text-[#596579] font-medium tabular-nums">
           Showing {filtered.length} of {articles.length} guides
         </div>
       </div>
 
-      {/* Articles Grid */}
       {filtered.length === 0 ? (
-        <div className="glass-panel p-12 text-center space-y-3">
-          <BookOpen size={32} className="mx-auto text-[#38CFEA]" />
-          <h2 className="title-3 text-white font-semibold">No matching guides found</h2>
-          <p className="body-4 text-[#C7D4F2]">
+        <div className="editorial-card p-12 text-center space-y-3">
+          <BookOpen size={32} className="mx-auto text-[#2855C5]" />
+          <h2 className="title-3 text-[#101B35]">No matching guides found</h2>
+          <p className="body-4 text-[#596579]">
             Clear your keyword filter or switch category tabs to view all 31 career guides.
           </p>
         </div>
@@ -100,33 +98,33 @@ export default function BlogCatalogClient({ articles }: Props) {
           {filtered.map((article) => (
             <article
               key={article.slug}
-              className="glass-card p-6 hover:border-[#38CFEA]/45 transition-colors flex flex-col justify-between"
+              className="editorial-card p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#2F6BFF]/18 text-[#9EC1FF] border border-[#2F6BFF]/35">
+                  <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#EEF2FA] text-[#2855C5]">
                     {article.category}
                   </span>
-                  <div className="flex items-center gap-1 text-[11px] text-[#9CB0DE] font-medium">
+                  <div className="flex items-center gap-1 text-[11px] text-[#596579] font-medium">
                     <Clock size={13} weight="bold" />
                     <span>{article.readTime}</span>
                   </div>
                 </div>
 
-                <h2 className="title-3 font-semibold text-white mb-2.5 hover:text-[#38CFEA] transition-colors leading-snug">
+                <h2 className="title-3 text-[#101B35] mb-2.5 hover:text-[#2855C5] transition-colors leading-snug">
                   <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                 </h2>
 
-                <p className="body-4 text-[#C7D4F2] line-clamp-3 mb-5 prose-justify">
+                <p className="body-4 text-[#596579] line-clamp-3 mb-5">
                   {article.summary}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-[11px] text-[#9CB0DE] font-medium">{article.date}</span>
+              <div className="pt-4 border-t border-[#E6EAF1] flex items-center justify-between">
+                <span className="text-[11px] text-[#596579] font-medium">{article.date}</span>
                 <Link
                   href={`/blog/${article.slug}`}
-                  className="text-xs font-semibold text-[#38CFEA] hover:text-white inline-flex items-center gap-1 min-h-[44px]"
+                  className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1 min-h-[36px]"
                 >
                   <span>Read article</span>
                   <ArrowRight size={13} weight="bold" />
