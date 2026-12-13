@@ -216,7 +216,7 @@ export default async function AdvancedDiplomaDetailPage({ params }: Props) {
               </div>
             </div>
 
-            <CareerOpportunitiesCard roles={d.careerRoles} />
+            <CareerOpportunitiesCard roles={d.careerRoles} programName={d.name} />
           </div>
         </div>
 

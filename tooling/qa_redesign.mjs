@@ -59,6 +59,15 @@ async function main() {
       await page.waitForTimeout(500);
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-top.png") });
 
+      report.statsBandZeroCheck = await page.evaluate(() => {
+        const sec = document.querySelector('section[aria-label="Verified Learner Outcomes"]');
+        const txt = sec?.textContent || "";
+        return {
+          hasZeroBug: /0\.0\/5|\b0\+|\b0%|\b0 Year/i.test(txt),
+          hasExpectedStats: txt.includes("4.9/5") && txt.includes("200+") && txt.includes("85%") && txt.includes("1 Year"),
+        };
+      });
+
       // Verify Programs mega menu contains ONLY short programs (no MIU/Diploma/B.Voc)
       await page.getByRole("button", { name: /^Programs$/i }).click();
       await page.waitForTimeout(250);
@@ -209,6 +218,63 @@ async function main() {
         } catch (err) {
           report.linkAudit.failures.push({ link, error: String(err) });
         }
+      }
+
+      // Audit Career Opportunities Dialog (zero layout shift) + Program Selectors
+      report.careerModalAudit = {};
+      for (const width of [1440, 390]) {
+        const mctx = await browser.newContext({ viewport: { width, height: 844 } });
+        const mpage = await mctx.newPage();
+        await mpage.goto(`${BASE}/advanced-diploma/advanced-diploma-data-analytics`, { waitUntil: "networkidle" });
+        await mpage.waitForTimeout(200);
+        const btn = mpage.getByRole("button", { name: /View Career Opportunities/i });
+        const card = mpage.locator("div.editorial-card", { hasText: "Career Opportunities" }).first();
+        const beforeRect = await card.boundingBox();
+        const beforeScrollHeight = await mpage.evaluate(() => document.documentElement.scrollHeight);
+
+        await btn.click();
+        await mpage.waitForTimeout(250);
+        const dialog = mpage.getByRole("dialog");
+        const dialogVisible = await dialog.isVisible();
+        const roleCount = await dialog.locator("ul li").count();
+        if (width === 1440) {
+          await mpage.screenshot({ path: path.join(OUT_DIR, "redesign-career-modal-1440.png") });
+        }
+        const afterRect = await card.boundingBox();
+        const afterScrollHeight = await mpage.evaluate(() => document.documentElement.scrollHeight);
+
+        await mpage.keyboard.press("Escape");
+        await mpage.waitForTimeout(200);
+        const closedAfterEscape = !(await dialog.isVisible());
+
+        report.careerModalAudit[`w${width}`] = {
+          dialogVisible,
+          roleCount,
+          closedAfterEscape,
+          scrollHeightDiff: afterScrollHeight - beforeScrollHeight,
+          cardHeightDiff: beforeRect && afterRect ? Math.round((afterRect.height - beforeRect.height) * 10) / 10 : null,
+          cardTopDiff: beforeRect && afterRect ? Math.round((afterRect.y - beforeRect.y) * 10) / 10 : null,
+        };
+        await mctx.close();
+      }
+
+      report.programSelectorAudit = {};
+      for (const [label, routePath] of [
+        ["short", "/courses/full-stack-web-development"],
+        ["diploma", "/advanced-diploma/advanced-diploma-data-analytics"],
+        ["bvoc", "/miu/medical-imaging-technology"],
+      ]) {
+        await page.goto(`${BASE}${routePath}`, { waitUntil: "networkidle" });
+        report.programSelectorAudit[label] = await page.evaluate(() => {
+          const selects = Array.from(document.querySelectorAll("select"));
+          const progSel = selects.find((s) => Array.from(s.options).length >= 10);
+          if (!progSel) return { found: false };
+          return {
+            found: true,
+            optionCount: progSel.options.length,
+            selectedValue: progSel.value,
+          };
+        });
       }
 
       // 2. Overflow checks across 1440, 1280, 768, 390, 360
