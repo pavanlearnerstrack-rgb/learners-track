@@ -35,10 +35,10 @@ export function Reveal({
 
   return (
     <m.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.45, delay, ease: EDITORIAL_EASE }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.55, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -67,7 +67,7 @@ export function StaggerGroup({
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.05,
+            staggerChildren: 0.06,
           },
         },
       }}

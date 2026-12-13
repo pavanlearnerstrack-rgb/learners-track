@@ -60,6 +60,18 @@ async function main() {
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-top.png") });
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-full.png"), fullPage: true });
 
+      report.headerLogoOrderDesktop = await page.evaluate(() => {
+        const imgs = Array.from(document.querySelectorAll("header img"));
+        const srcs = imgs.map((i) => i.getAttribute("src") || "");
+        const headerText = document.querySelector("header")?.innerText || "";
+        return {
+          count: imgs.length,
+          firstIsLT: srcs[0]?.includes("logo.png"),
+          secondIsMIU: srcs[1]?.includes("miu-seal.png"),
+          hasUgcBadgeInHeader: /UGC\s*·\s*MIU/i.test(headerText),
+        };
+      });
+
       // Check rupee glyph presence on /courses
       await page.goto(`${BASE}/courses`, { waitUntil: "networkidle" });
       await page.waitForTimeout(400);

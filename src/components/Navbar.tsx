@@ -67,9 +67,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#E6EAF1]">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
-        {/* Left: Real Brand Logo + MIU Seal Badge on Clean Light Surface */}
-        <div className="flex items-center gap-2.5 min-w-0 shrink-0">
-          <Link href="/" className="min-h-[44px] flex items-center gap-2.5 group shrink-0">
+        {/* Left: Official Learners Track Logo + Official MIU Logo */}
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0 shrink-0">
+          <Link href="/" className="min-h-[44px] flex items-center gap-2 sm:gap-2.5 group shrink-0">
             <Image
               src="/brand/logo.png"
               alt="Learners Track official logo"
@@ -83,19 +83,25 @@ export default function Navbar() {
             </span>
           </Link>
 
+          <span aria-hidden="true" className="h-5 sm:h-6 w-px bg-[#E5E9F0] shrink-0" />
+
           <Link
             href="/miu"
-            className="hidden min-[400px]:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F6F8FC] border border-[#E6EAF1] text-[11px] font-medium text-[#101B35] hover:border-[#2855C5] transition-colors shrink-0"
-            title="UGC Recognised Partner — Manipur International University"
+            className="min-h-[44px] inline-flex items-center gap-2 group shrink-0"
+            title="Manipur International University"
+            aria-label="Manipur International University"
           >
             <Image
               src="/brand/miu-seal.png"
-              alt="Manipur International University seal"
-              width={18}
-              height={18}
-              className="w-4 h-4 object-contain rounded-full"
+              alt="Manipur International University official logo"
+              width={36}
+              height={36}
+              priority
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
             />
-            <span className="whitespace-nowrap">UGC · MIU</span>
+            <span className="font-semibold text-xs sm:text-[13px] tracking-tight text-[#101B35] group-hover:text-[#2855C5] transition-colors whitespace-nowrap">
+              MIU
+            </span>
           </Link>
         </div>
 
@@ -146,7 +152,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/book-demo"
-            className="btn-primary min-h-[40px] px-3.5 sm:px-4 py-2 text-xs whitespace-nowrap inline-flex items-center justify-center"
+            className="btn-primary min-h-[40px] px-3.5 sm:px-4 py-2 text-xs whitespace-nowrap hidden sm:inline-flex items-center justify-center"
           >
             Book free demo
           </Link>
@@ -164,15 +170,28 @@ export default function Navbar() {
                 className="w-full sm:max-w-md bg-white border-l border-[#E6EAF1] p-0 flex flex-col h-dvh text-[#101B35]"
               >
                 <SheetHeader className="px-5 py-4 border-b border-[#E6EAF1] flex flex-row items-center justify-between">
-                  <SheetTitle className="flex items-center gap-2.5 text-left">
-                    <Image
-                      src="/brand/logo.png"
-                      alt="Learners Track logo"
-                      width={30}
-                      height={30}
-                      className="w-7 h-7 object-contain"
-                    />
-                    <span className="font-semibold text-base text-[#101B35]">Learners Track</span>
+                  <SheetTitle className="flex items-center gap-3 text-left">
+                    <span className="inline-flex items-center gap-2">
+                      <Image
+                        src="/brand/logo.png"
+                        alt="Learners Track official logo"
+                        width={28}
+                        height={28}
+                        className="w-7 h-7 object-contain"
+                      />
+                      <span className="font-semibold text-sm text-[#101B35]">Learners Track</span>
+                    </span>
+                    <span aria-hidden="true" className="h-5 w-px bg-[#E5E9F0]" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <Image
+                        src="/brand/miu-seal.png"
+                        alt="Manipur International University official logo"
+                        width={28}
+                        height={28}
+                        className="w-7 h-7 object-contain"
+                      />
+                      <span className="font-semibold text-xs text-[#101B35]">MIU</span>
+                    </span>
                   </SheetTitle>
                 </SheetHeader>
 

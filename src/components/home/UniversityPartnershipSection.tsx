@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, GraduationCap, Certificate, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const exitSteps = [
   {
@@ -32,7 +33,7 @@ export default function UniversityPartnershipSection() {
     >
       <div className="max-w-[1200px] mx-auto space-y-14">
         {/* Top University Lockup + Campus Photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/20 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
               <ShieldCheck size={14} weight="fill" />
@@ -75,7 +76,7 @@ export default function UniversityPartnershipSection() {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Two Separated MIU Pathways */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

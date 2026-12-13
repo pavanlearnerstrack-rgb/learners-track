@@ -6,6 +6,7 @@ import { Calendar, Clock, WhatsappLogo, ArrowRight } from "@phosphor-icons/react
 import { allPrograms } from "@/lib/programs";
 import { submitLead } from "@/lib/submitLead";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const steps = [
@@ -81,7 +82,7 @@ export default function JourneyTeaser() {
     >
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left: Numbered 4-Step Editorial Sequence */}
-        <div className="lg:col-span-5 space-y-6">
+        <Reveal className="lg:col-span-5 space-y-6">
           <div className="space-y-3">
             <EyebrowTag>How Admissions Work</EyebrowTag>
             <h2 className="heading-1 text-[#101B35]">
@@ -105,7 +106,7 @@ export default function JourneyTeaser() {
               </li>
             ))}
           </ol>
-        </div>
+        </Reveal>
 
         {/* Right: Clean Compact Demo Slot Scheduler */}
         <div className="lg:col-span-7 editorial-card p-6 sm:p-8 space-y-6">

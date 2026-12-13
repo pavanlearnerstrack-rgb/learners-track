@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Buildings, GraduationCap } from "@phosphor-icons/react/dist/ssr";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const mous = [
   {
@@ -42,7 +43,7 @@ export default function MOUCollegesTeaser() {
       className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F6F8FC] border-b border-[#E6EAF1]"
     >
       <div className="max-w-[1200px] mx-auto space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
             <EyebrowTag>Academic Collaborations</EyebrowTag>
             <h2 className="heading-1 text-[#101B35]">
@@ -60,7 +61,7 @@ export default function MOUCollegesTeaser() {
             <span>Explore collaborations</span>
             <ArrowRight size={14} weight="bold" />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {mous.map((m) => (

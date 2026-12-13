@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const samples = [
   {
@@ -29,7 +30,7 @@ export default function CertificatesTeaser() {
       className="py-16 sm:py-24 px-4 sm:px-6 bg-white border-b border-[#E6EAF1]"
     >
       <div className="max-w-[1200px] mx-auto space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
             <EyebrowTag>
               <ShieldCheck size={14} weight="bold" />
@@ -50,7 +51,7 @@ export default function CertificatesTeaser() {
             <span>Open verification portal</span>
             <ArrowRight size={14} weight="bold" />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {samples.map((item) => (

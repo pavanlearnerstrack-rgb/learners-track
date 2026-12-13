@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "@phosphor-icons/react/dist/ssr";
 import { blogArticles } from "@/data/blog";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import {
   Accordion,
   AccordionContent,
@@ -42,7 +43,7 @@ export default function HomeBlogAndFAQSection() {
       <div className="max-w-[1200px] mx-auto space-y-20">
         {/* 3 Latest Blog Guides */}
         <div className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-3">
               <EyebrowTag>Career Library · 31 Guides</EyebrowTag>
               <h2 className="heading-1 text-[#101B35]">
@@ -57,7 +58,7 @@ export default function HomeBlogAndFAQSection() {
               <span>View all 31 articles</span>
               <ArrowRight size={14} weight="bold" />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {latestPosts.map((post) => (

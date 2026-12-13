@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import { programs } from "@/lib/programs";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const trackConfigs = [
@@ -45,7 +46,7 @@ export default function TrackShowcaseSection() {
       className="py-16 sm:py-24 px-4 sm:px-6 bg-white border-b border-[#E6EAF1]"
     >
       <div className="max-w-[1200px] mx-auto space-y-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
             <EyebrowTag>Six Discipline Tracks</EyebrowTag>
             <h2 className="heading-1 text-[#101B35]">
@@ -59,7 +60,7 @@ export default function TrackShowcaseSection() {
             <span>Filter catalogue by {current.track}</span>
             <ArrowRight size={15} weight="bold" />
           </Link>
-        </div>
+        </Reveal>
 
         {/* Left Index Tabs + Right Structured Table */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

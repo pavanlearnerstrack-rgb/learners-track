@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { CheckCircle, ArrowRight } from "@phosphor-icons/react";
 import { programs } from "@/lib/programs";
-import { AnimatedPrice } from "@/components/motion/MotionPrimitives";
+import { AnimatedPrice, Reveal } from "@/components/motion/MotionPrimitives";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
 
 const smartHighlights = [
@@ -31,7 +31,7 @@ export default function PlansTeaser() {
       className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F6F8FC] border-b border-[#E6EAF1]"
     >
       <div className="max-w-[1200px] mx-auto space-y-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <EyebrowTag>Smart vs Advance Pricing</EyebrowTag>
             <h2 className="heading-1 text-[#101B35]">
@@ -62,7 +62,7 @@ export default function PlansTeaser() {
               ))}
             </select>
           </div>
-        </div>
+        </Reveal>
 
         {/* Comparison Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

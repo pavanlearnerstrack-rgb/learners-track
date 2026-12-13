@@ -20,6 +20,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import SplitText from "@/components/SplitText";
+import BlurText from "@/components/BlurText";
+import AnimatedContent from "@/components/AnimatedContent";
+import SlideTextButton from "@/components/kokonutui/slide-text-button";
 
 export default function Hero() {
   const [advisorOpen, setAdvisorOpen] = useState(false);
@@ -38,23 +42,48 @@ export default function Hero() {
           </div>
 
           <h1 className="display-hero text-[#101B35]">
-            Learn Today.{" "}
-            <span className="text-[#2855C5] block">Lead Tomorrow.</span>
+            <SplitText
+              text="Learn Today."
+              tag="span"
+              className="block"
+              splitType="words"
+              effect="rise"
+              trigger="load"
+              delay={40}
+              duration={0.65}
+              textAlign="left"
+            />
+            <SplitText
+              text="Lead Tomorrow."
+              tag="span"
+              className="block text-[#2855C5]"
+              splitType="words"
+              effect="rise"
+              trigger="load"
+              delay={55}
+              duration={0.7}
+              textAlign="left"
+            />
           </h1>
 
-          <p className="body-1 text-[#596579] max-w-[540px]">
-            Industry focused education, practical learning and career development for the next generation.
-          </p>
+          <BlurText
+            text="Industry focused education, practical learning and career development for the next generation."
+            animateBy="words"
+            trigger="load"
+            delay={25}
+            stepDuration={0.28}
+            distance={10}
+            className="body-1 text-[#596579] max-w-[540px]"
+          />
 
           {/* Primary & Secondary Actions */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            <Link
+            <SlideTextButton
               href="/courses"
-              className="btn-primary min-h-[48px] px-6 py-3 text-sm inline-flex items-center justify-center gap-2"
-            >
-              <span>Explore Programs</span>
-              <ArrowRight size={16} weight="bold" />
-            </Link>
+              text="Explore Programs"
+              hoverText="Browse 47 Programs"
+              className="min-h-[48px] px-6 py-3 rounded-xl shadow-sm"
+            />
 
             <Dialog open={advisorOpen} onOpenChange={setAdvisorOpen}>
               <DialogTrigger className="btn-secondary min-h-[48px] px-6 py-3 text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
@@ -140,8 +169,14 @@ export default function Hero() {
         </div>
 
         {/* Right Editorial Photography */}
-        <div className="lg:col-span-6">
-          <div className="rounded-2xl overflow-hidden border border-[#E6EAF1] bg-[#F6F8FC] shadow-[0_14px_40px_-14px_rgba(16,27,53,0.14)]">
+        <AnimatedContent
+          trigger="mount"
+          distance={24}
+          duration={0.7}
+          delay={0.1}
+          className="lg:col-span-6"
+        >
+          <div className="rounded-2xl overflow-hidden border border-[#E5E9F0] bg-[#F5F7FB] shadow-[0_14px_40px_-14px_rgba(16,27,53,0.14)]">
             <div className="relative aspect-[16/10] w-full">
               <Image
                 src="/img/site/hero-classroom.webp"
@@ -152,14 +187,14 @@ export default function Hero() {
                 className="object-cover"
               />
             </div>
-            <div className="px-5 py-3.5 bg-white border-t border-[#E6EAF1] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="px-5 py-3.5 bg-white border-t border-[#E5E9F0] flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-[#101B35]">
                 Live mentor led cohorts · 1 year LMS access
               </span>
               <span className="text-[#596579]">Hyderabad &amp; Online</span>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Phone, EnvelopeSimple, MapPin } from "@phosphor-icons/react/dist/ssr";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export default function FinalCTA() {
   return (
@@ -10,7 +11,7 @@ export default function FinalCTA() {
       aria-label="Speak with an academic advisor"
       className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F6F8FC]"
     >
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <Reveal className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-3">
             <EyebrowTag>Admissions &amp; Counselling</EyebrowTag>
@@ -56,7 +57,7 @@ export default function FinalCTA() {
             subheading="Select any of our 47 programs and continue on WhatsApp or email."
           />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
