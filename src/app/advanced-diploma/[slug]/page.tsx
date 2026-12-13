@@ -11,6 +11,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TwoPartCurriculum from "@/components/curriculum/TwoPartCurriculum";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
+import CareerOpportunitiesCard from "@/components/diploma/CareerOpportunitiesCard";
+import { MIU_ADVANCED_DIPLOMA_BENEFITS } from "@/lib/benefits";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { EyebrowTag } from "@/components/ui/GlassPanel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -213,6 +215,8 @@ export default async function AdvancedDiplomaDetailPage({ params }: Props) {
                 ))}
               </div>
             </div>
+
+            <CareerOpportunitiesCard roles={d.careerRoles} />
           </div>
         </div>
 
@@ -224,6 +228,28 @@ export default async function AdvancedDiplomaDetailPage({ params }: Props) {
             modules={curriculumModules}
             unitLabel="Month"
           />
+        </div>
+
+        {/* Complete Advanced Learning Benefits (16) */}
+        <div className="editorial-card p-6 sm:p-8 space-y-6">
+          <div className="space-y-1.5">
+            <EyebrowTag>Complete Program Deliverables</EyebrowTag>
+            <h2 className="heading-3 text-[#101B35]">
+              All {MIU_ADVANCED_DIPLOMA_BENEFITS.length} Advanced Learning Benefits Included
+            </h2>
+            <p className="text-xs sm:text-sm text-[#596579]">
+              Every MIU Advanced Diploma includes the full Advanced learning experience, Advanced Diploma Certificate, and Course Marksheet.
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-left">
+            {MIU_ADVANCED_DIPLOMA_BENEFITS.map((benefit) => (
+              <li key={benefit} className="flex items-start gap-2.5 text-sm text-[#101B35]">
+                <CheckCircle size={18} weight="fill" className="text-[#0F6E4E] shrink-0 mt-0.5" />
+                <span className="leading-snug">{benefit}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

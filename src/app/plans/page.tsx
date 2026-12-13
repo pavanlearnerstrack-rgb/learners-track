@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import FeeBarChart from "@/components/charts/FeeBarChart";
 import { EyebrowTag, PaperPanel } from "@/components/ui/GlassPanel";
 import { AnimatedPrice } from "@/components/motion/MotionPrimitives";
+import { SMART_PLAN_BENEFITS, ADVANCED_PLAN_BENEFITS } from "@/lib/benefits";
 
 const tickMatrix = [
   { feature: "Live mentor led sessions", smart: true, advance: true },
@@ -107,24 +108,35 @@ export default function PlansPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           <div className="editorial-card p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div>
-              <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#596579] block mb-1">
-                Format 01
-              </span>
-              <h3 className="title-2 text-[#101B35] mb-3">Smart Learning</h3>
-              <div className="mb-4 tabular-nums">
-                <div className="text-4xl font-bold tracking-tight text-[#101B35]">
-                  <AnimatedPrice value={currentProgram.smartFee} />
-                </div>
-                <span className="text-xs text-[#0F6E4E] font-semibold block mt-1">
-                  EMI available
+            <div className="space-y-5">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#596579] block mb-1">
+                  Format 01
                 </span>
+                <h3 className="title-2 text-[#101B35] mb-3">Smart Learning</h3>
+                <div className="mb-3 tabular-nums">
+                  <div className="text-4xl font-bold tracking-tight text-[#101B35]">
+                    <AnimatedPrice value={currentProgram.smartFee} />
+                  </div>
+                  <span className="text-xs text-[#0F6E4E] font-semibold block mt-1">
+                    EMI available
+                  </span>
+                </div>
+                <p className="body-4 text-[#596579]">
+                  All {SMART_PLAN_BENEFITS.length} Smart Plan benefits included:
+                </p>
               </div>
-              <p className="body-4 text-[#596579]">
-                Mentored cohort sessions, 1 year LMS revision access, 3 verified certificates, and career readiness preparation.
-              </p>
+
+              <ul className="space-y-2.5 pt-3 border-t border-[#E6EAF1] text-left">
+                {SMART_PLAN_BENEFITS.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5 text-sm text-[#101B35]">
+                    <CheckCircle size={17} weight="fill" className="text-[#0F6E4E] shrink-0 mt-0.5" />
+                    <span className="leading-snug">{benefit}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <Link
@@ -137,27 +149,38 @@ export default function PlansPage() {
           </div>
 
           <div className="rounded-2xl bg-white border-2 border-[#2855C5] shadow-[0_12px_30px_-12px_rgba(40,85,197,0.2)] p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2855C5]">
-                  Format 02
-                </span>
-                <span className="px-3 py-1 rounded-md bg-[#EEF2FA] text-[#2855C5] font-semibold text-[11px]">
-                  Placement Recommended
-                </span>
-              </div>
-              <h3 className="title-2 text-[#101B35] mb-3">Advance Learning</h3>
-              <div className="mb-4 tabular-nums">
-                <div className="text-4xl font-bold tracking-tight text-[#2855C5]">
-                  <AnimatedPrice value={currentProgram.advanceFee} />
+            <div className="space-y-5">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2855C5]">
+                    Format 02
+                  </span>
+                  <span className="px-3 py-1 rounded-md bg-[#EEF2FA] text-[#2855C5] font-semibold text-[11px]">
+                    Placement Recommended
+                  </span>
                 </div>
-                <span className="text-xs text-[#0F6E4E] font-semibold block mt-1">
-                  EMI available · 3 Guaranteed Interviews
-                </span>
+                <h3 className="title-2 text-[#101B35] mb-3">Advance Learning</h3>
+                <div className="mb-3 tabular-nums">
+                  <div className="text-4xl font-bold tracking-tight text-[#2855C5]">
+                    <AnimatedPrice value={currentProgram.advanceFee} />
+                  </div>
+                  <span className="text-xs text-[#0F6E4E] font-semibold block mt-1">
+                    EMI available · 3 Guaranteed Interviews
+                  </span>
+                </div>
+                <p className="body-4 text-[#596579]">
+                  All {ADVANCED_PLAN_BENEFITS.length} Advanced Plan benefits included:
+                </p>
               </div>
-              <p className="body-4 text-[#596579]">
-                Everything in Smart plus interactive live doubt rooms, class notes, lifetime community, and 3 guaranteed interview opportunities.
-              </p>
+
+              <ul className="space-y-2.5 pt-3 border-t border-[#E6EAF1] text-left">
+                {ADVANCED_PLAN_BENEFITS.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5 text-sm text-[#101B35]">
+                    <CheckCircle size={17} weight="fill" className="text-[#2855C5] shrink-0 mt-0.5" />
+                    <span className="leading-snug">{benefit}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <Link

@@ -11,6 +11,7 @@ import {
   Briefcase,
 } from "@phosphor-icons/react";
 import { Program, trackBadgeColors } from "@/lib/programs";
+import { SMART_PLAN_BENEFITS, ADVANCED_PLAN_BENEFITS } from "@/lib/benefits";
 import { CourseDetailContent } from "@/content/programs/types";
 import ProgramEnquiryForm from "@/components/forms/ProgramEnquiryForm";
 import MobileStickyBar from "@/components/MobileStickyBar";
@@ -479,7 +480,7 @@ export default function CourseDetailView({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <div className="editorial-card p-7 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <span className="text-xs uppercase font-semibold text-[#596579] block">Smart Learning</span>
@@ -487,23 +488,13 @@ export default function CourseDetailView({
                 <span className="text-3xl font-bold tabular-nums text-[#101B35]">{program.smartFee}</span>
                 <span className="text-xs text-[#0F6E4E] font-semibold block mt-1">EMI available</span>
               </div>
-              <ul className="space-y-2.5 text-xs text-[#101B35]">
-                <li className="flex items-center gap-2">
-                  <CheckCircle size={15} weight="fill" className="text-[#0F6E4E] shrink-0" />
-                  <span>Live mentor led cohort sessions</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle size={15} weight="fill" className="text-[#0F6E4E] shrink-0" />
-                  <span>1 year LMS revision video access</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle size={15} weight="fill" className="text-[#0F6E4E] shrink-0" />
-                  <span>3 industry verified certificates</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle size={15} weight="fill" className="text-[#0F6E4E] shrink-0" />
-                  <span>Mock technical interviews &amp; ATS resume prep</span>
-                </li>
+              <ul className="space-y-2.5 text-sm text-[#101B35] text-left pt-3 border-t border-[#E6EAF1]">
+                {SMART_PLAN_BENEFITS.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5">
+                    <CheckCircle size={17} weight="fill" className="text-[#0F6E4E] shrink-0 mt-0.5" />
+                    <span className="leading-snug">{benefit}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -524,23 +515,13 @@ export default function CourseDetailView({
                 <span className="text-3xl font-bold tabular-nums text-[#2855C5]">{program.advanceFee}</span>
                 <span className="text-xs text-[#0F6E4E] font-semibold block mt-1">EMI available</span>
               </div>
-              <ul className="space-y-2.5 text-xs text-[#101B35]">
-                <li className="flex items-center gap-2 font-semibold">
-                  <CheckCircle size={15} weight="fill" className="text-[#2855C5] shrink-0" />
-                  <span>Everything in Smart Learning included</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle size={15} weight="fill" className="text-[#2855C5] shrink-0" />
-                  <span>Live interactive doubt rooms &amp; session downloads</span>
-                </li>
-                <li className="flex items-center gap-2 font-semibold">
-                  <CheckCircle size={15} weight="fill" className="text-[#2855C5] shrink-0" />
-                  <span>100% placement support with 3 guaranteed interviews</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle size={15} weight="fill" className="text-[#2855C5] shrink-0" />
-                  <span>Lifetime alumni network &amp; master classes</span>
-                </li>
+              <ul className="space-y-2.5 text-sm text-[#101B35] text-left pt-3 border-t border-[#E6EAF1]">
+                {ADVANCED_PLAN_BENEFITS.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5">
+                    <CheckCircle size={17} weight="fill" className="text-[#2855C5] shrink-0 mt-0.5" />
+                    <span className="leading-snug">{benefit}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
