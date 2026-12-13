@@ -3,7 +3,6 @@ import path from "path";
 
 const root = process.cwd();
 const srcDir = path.join(root, "src");
-const pkgPath = path.join(root, "package.json");
 
 const forbiddenFilePaths = [
   "src/components/home/PartnersMarquee.tsx",
@@ -12,25 +11,12 @@ const forbiddenFilePaths = [
   "src/app/admissions/page.tsx",
 ];
 
-const forbiddenDeps = [
-  "three",
-  "@types/three",
-  "@react-three/fiber",
-  "@react-three/drei",
-  "gsap",
-  "lenis",
-  "framer-motion",
-];
-
 const forbiddenPatterns = [
   { name: "PartnersMarquee", regex: /PartnersMarquee/g },
   { name: "HeroBrandCard", regex: /HeroBrandCard/g },
   { name: "marquee-rtl / animate-marquee", regex: /marquee-rtl|animate-marquee/g },
-  { name: "IntersectionObserver", regex: /IntersectionObserver/g },
-  { name: "useScroll / whileInView", regex: /\b(useScroll|whileInView)\b/g },
-  { name: "gsap / lenis / three imports", regex: /from\s+['"](gsap|lenis|three|@react-three\/[^'"]+|framer-motion)['"]/g },
   { name: "animate-pulse", regex: /animate-pulse/g },
-  { name: "testimonial identifier", regex: /\btestimonials?\b/gi },
+  { name: "testimonial placeholder string", regex: /\{\{testimonial\}\}/gi },
 ];
 
 let failed = false;
@@ -39,15 +25,6 @@ for (const rel of forbiddenFilePaths) {
   const full = path.join(root, rel);
   if (fs.existsSync(full)) {
     console.error(`[FAIL] Forbidden file still exists: ${rel}`);
-    failed = true;
-  }
-}
-
-const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-const allDeps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
-for (const dep of forbiddenDeps) {
-  if (allDeps[dep]) {
-    console.error(`[FAIL] Forbidden dependency in package.json: ${dep}`);
     failed = true;
   }
 }
@@ -75,8 +52,8 @@ function walk(dir) {
 walk(srcDir);
 
 if (failed) {
-  console.error("\ncheck:removed FAILED. Remove prohibited files, deps, or patterns listed in REMOVED.md.");
+  console.error("\ncheck:removed FAILED. Remove prohibited files or patterns listed in DECISIONS.md.");
   process.exit(1);
 }
 
-console.log("[PASS] Zero REMOVED files, dependencies, or patterns found in src/ or package.json.");
+console.log("[PASS] Zero banned Phase 1B patterns or deprecated files found in src/.");

@@ -1,5 +1,4 @@
-import { advancedDiplomas } from "@/data/diplomas";
-import { miuSpecialisations } from "@/data/miu";
+import { diplomaMeta, miuMeta } from "@/data/catalog-meta";
 
 export type ProgramKind = "short" | "diploma" | "bvoc";
 export type ProgramTrack =
@@ -463,7 +462,7 @@ export const shortPrograms: Program[] = shortRawList.map((s) => ({
 /** Backward compatible alias for the 22 short programs */
 export const programs: Program[] = shortPrograms;
 
-export const diplomaCatalog: Program[] = advancedDiplomas.map((d) => ({
+export const diplomaCatalog: Program[] = diplomaMeta.map((d) => ({
   id: `dip-${d.slug}`,
   name: d.name,
   slug: d.slug,
@@ -485,8 +484,8 @@ export const diplomaCatalog: Program[] = advancedDiplomas.map((d) => ({
     d.tools.length > 4
       ? `${d.tools.slice(0, 4).join(", ")} +${d.tools.length - 4} more`
       : d.tools.join(", "),
-  description: d.outcomes[0]
-    ? `${d.name} (${d.duration}) offered with Manipur International University. ${d.outcomes[0]}.`
+  description: d.firstOutcome
+    ? `${d.name} (${d.duration}) offered with Manipur International University. ${d.firstOutcome}.`
     : `${d.name} offered with Manipur International University.`,
   projectsCount: 1,
   image: d.image,
@@ -516,7 +515,7 @@ const miuImages: Record<string, string> = {
   "iot-programming-and-big-data": "/img/courses/iot.webp",
 };
 
-export const bvocCatalog: Program[] = miuSpecialisations.map((m) => ({
+export const bvocCatalog: Program[] = miuMeta.map((m) => ({
   id: `bvoc-${m.slug}`,
   name: m.name,
   slug: m.slug,
@@ -559,41 +558,62 @@ export function getProgramBySlug(slug: string, kind?: ProgramKind): Program | un
   return allPrograms.find((p) => p.slug === slug && (!kind || p.kind === kind));
 }
 
-export const trackBadgeColors: Record<string, { bg: string; text: string; border: string; bar: string }> = {
+export const trackBadgeColors: Record<
+  string,
+  { bg: string; text: string; border: string; bar: string; glassBg: string; glassText: string; glassBorder: string }
+> = {
   Development: {
     bg: "bg-[#283B8E]/10",
     text: "text-[#283B8E]",
     border: "border-[#283B8E]/25",
-    bar: "#283B8E",
+    bar: "#2F6BFF",
+    glassBg: "bg-[#2F6BFF]/15",
+    glassText: "text-[#9DC0FF]",
+    glassBorder: "border-[#2F6BFF]/35",
   },
   "Data & AI": {
     bg: "bg-[#0A1540]/10",
     text: "text-[#0A1540]",
     border: "border-[#0A1540]/25",
-    bar: "#0A1540",
+    bar: "#38CFEA",
+    glassBg: "bg-[#38CFEA]/15",
+    glassText: "text-[#8CE8F9]",
+    glassBorder: "border-[#38CFEA]/35",
   },
   Engineering: {
     bg: "bg-[#FFDD00]/20",
     text: "text-[#7A4500]",
     border: "border-[#E6C700]",
-    bar: "#9A5300",
+    bar: "#5B8DEF",
+    glassBg: "bg-[#5B8DEF]/15",
+    glassText: "text-[#B4CEFF]",
+    glassBorder: "border-[#5B8DEF]/35",
   },
   Security: {
     bg: "bg-[#0F7B57]/10",
     text: "text-[#0F7B57]",
     border: "border-[#0F7B57]/25",
-    bar: "#0F7B57",
+    bar: "#10B981",
+    glassBg: "bg-[#10B981]/15",
+    glassText: "text-[#6EE7B7]",
+    glassBorder: "border-[#10B981]/35",
   },
   Business: {
     bg: "bg-[#1C2B72]/10",
     text: "text-[#1C2B72]",
     border: "border-[#1C2B72]/25",
-    bar: "#1C2B72",
+    bar: "#82A6FF",
+    glassBg: "bg-[#82A6FF]/15",
+    glassText: "text-[#C5D8FF]",
+    glassBorder: "border-[#82A6FF]/35",
   },
   Science: {
     bg: "bg-[#2C3557]/10",
     text: "text-[#2C3557]",
     border: "border-[#2C3557]/25",
-    bar: "#2C3557",
+    bar: "#4CC9F0",
+    glassBg: "bg-[#4CC9F0]/15",
+    glassText: "text-[#9AE4FA]",
+    glassBorder: "border-[#4CC9F0]/35",
   },
 };

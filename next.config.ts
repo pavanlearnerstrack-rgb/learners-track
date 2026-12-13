@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
+  experimental: {
+    optimizePackageImports: ["@phosphor-icons/react", "lucide-react"],
+  },
   async redirects() {
     return [
       {

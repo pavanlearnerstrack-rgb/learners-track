@@ -68,6 +68,7 @@ async function main() {
     "/",
     "/courses",
     "/advanced-diploma",
+    "/bvoc",
     "/miu",
     "/plans",
     "/collaborations",
