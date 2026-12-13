@@ -141,21 +141,32 @@ export default async function MiuSpecialisationDetailPage({ params }: Props) {
               </div>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="rounded-2xl bg-white text-[#101B35] p-6 text-center space-y-4 shadow-lg">
+            <div className="lg:col-span-4 space-y-4">
+              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#162344] shadow-lg">
+                <Image
+                  src={`/img/bvoc/${spec.slug}.webp`}
+                  alt={`B.Voc in ${spec.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 380px"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="rounded-2xl bg-white text-[#101B35] p-5 flex items-center gap-3.5 shadow-lg">
                 <Image
                   src="/brand/miu-seal.png"
                   alt="Manipur International University seal"
-                  width={72}
-                  height={72}
-                  className="w-16 h-16 object-contain mx-auto"
+                  width={56}
+                  height={56}
+                  className="w-12 h-12 object-contain shrink-0"
                 />
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2855C5] block">
                     Awarding University
                   </span>
-                  <h2 className="title-4 text-[#101B35] mt-0.5">Manipur International University</h2>
-                  <p className="text-xs text-[#596579] mt-1">Manipur Act No. 8 of 2018 &amp; UGC Act 1956</p>
+                  <h2 className="title-4 text-[#101B35] leading-snug">Manipur International University</h2>
+                  <p className="text-[11px] text-[#596579] mt-0.5">Manipur Act No. 8 of 2018 &amp; UGC Act 1956</p>
                 </div>
               </div>
             </div>
