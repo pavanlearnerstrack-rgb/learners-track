@@ -15,7 +15,7 @@ const pathways = [
       "Focused skill cohorts in Full Stack, Data Science, Generative AI, Cloud, Cyber Security, and Core Engineering.",
     href: "/courses?type=short",
     cta: "View Programs",
-    image: "/img/courses/fullstackdev-course.webp",
+    image: "/img/site/hero-classroom.webp",
     icon: Code,
   },
   {

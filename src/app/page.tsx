@@ -5,6 +5,8 @@ import Hero from "@/components/Hero";
 import StatsBandSection from "@/components/home/StatsBandSection";
 import ThreePathsSection from "@/components/home/ThreePathsSection";
 import FeaturedProgramsSection from "@/components/home/FeaturedProgramsSection";
+import AlumniWorkAtSection from "@/components/home/AlumniWorkAtSection";
+import PartnersWeWorkWithSection from "@/components/home/PartnersWeWorkWithSection";
 import UniversityPartnershipSection from "@/components/home/UniversityPartnershipSection";
 import LearningExperienceSection from "@/components/home/LearningExperienceSection";
 import FinalCTA from "@/components/home/FinalCTA";
@@ -42,13 +44,19 @@ export default function HomePage() {
         {/* 4. Featured Programs (4 Flagship Cards + Explore All Programs) */}
         <FeaturedProgramsSection />
 
-        {/* 5. MIU University Partnership */}
+        {/* 5. Our Alumni Work At */}
+        <AlumniWorkAtSection />
+
+        {/* 6. Partners We Work With */}
+        <PartnersWeWorkWithSection />
+
+        {/* 7. MIU University Partnership */}
         <UniversityPartnershipSection />
 
-        {/* 6. Learning Experience */}
+        {/* 8. Learning Experience */}
         <LearningExperienceSection />
 
-        {/* 7. Student Testimonials (rendered only when genuine testimonials exist) */}
+        {/* 9. Student Testimonials (rendered only when genuine testimonials exist) */}
         {realTestimonials.length > 0 && (
           <section
             aria-label="Student testimonials"
@@ -70,11 +78,11 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* 8. Final CTA */}
+        {/* 10. Final CTA */}
         <FinalCTA />
       </main>
 
-      {/* 9. Footer */}
+      {/* 11. Footer */}
       <Footer />
     </div>
   );

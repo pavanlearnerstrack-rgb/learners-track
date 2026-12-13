@@ -3,19 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   LazyMotion,
+  domAnimation,
   m,
   AnimatePresence,
   useReducedMotion,
   useInView,
 } from "motion/react";
 
-const loadFeatures = () =>
-  import("@/components/motion/motionFeatures").then((mod) => mod.default);
-
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function MotionRoot({ children }: { children: React.ReactNode }) {
-  return <LazyMotion features={loadFeatures}>{children}</LazyMotion>;
+  return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
 }
 
 export function Reveal({
