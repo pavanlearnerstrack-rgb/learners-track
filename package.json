@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "check:removed": "node tooling/check_removed.mjs",
+    "check:text": "node tooling/check_text.mjs",
     "verify:inventory": "node tooling/verify_inventory.mjs",
     "build": "node tooling/check_removed.mjs && next build",
     "start": "next start",
