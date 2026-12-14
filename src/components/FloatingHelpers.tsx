@@ -2,31 +2,23 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import {
-  GraduationCap,
-  X,
-  Minus,
-  ArrowRight,
-  WhatsappLogo,
-  EnvelopeSimple,
-  ChatText,
-} from "@phosphor-icons/react";
-import { allPrograms, shortPrograms, diplomaCatalog, bvocCatalog } from "@/lib/programs";
+import { GraduationCap, X, Minus, ChatText, WhatsappLogo, EnvelopeSimple } from "@phosphor-icons/react";
+import { allPrograms } from "@/lib/programs";
 import { submitLead, getLeadLinks } from "@/lib/submitLead";
+import ProgramCombobox from "@/components/forms/ProgramCombobox";
 
-const SESSION_KEY = "lt_enquiry_widget_minimised";
+const SESSION_KEY = "lt_enquiry_widget_open";
 
 export default function FloatingHelpers() {
-  const [minimised, setMinimised] = useState(false);
+  const [open, setOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [program, setProgram] = useState("guidance");
-  const [consent, setConsent] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [confirmationText, setConfirmationText] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
 
   const panelRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -34,19 +26,25 @@ export default function FloatingHelpers() {
   useEffect(() => {
     try {
       const saved = window.sessionStorage.getItem(SESSION_KEY);
-      if (saved === "1") {
-        setMinimised(true);
-      } else if (saved === null && window.innerWidth < 640) {
-        setMinimised(true);
-      }
+      if (saved === "1") setOpen(true);
     } catch {
       // ignore storage errors
     }
+
+    const onOpenAdvisor = () => {
+      setOpen(true);
+      setFormOpen(true);
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {}
+    };
+    window.addEventListener("lt:open-advisor", onOpenAdvisor);
+    return () => window.removeEventListener("lt:open-advisor", onOpenAdvisor);
   }, []);
 
-  const persistMinimised = (next: boolean) => {
-    setMinimised(next);
-    if (next) setFormOpen(false);
+  const persistOpen = (next: boolean) => {
+    setOpen(next);
+    if (!next) setFormOpen(false);
     try {
       window.sessionStorage.setItem(SESSION_KEY, next ? "1" : "0");
     } catch {
@@ -55,15 +53,15 @@ export default function FloatingHelpers() {
   };
 
   useEffect(() => {
-    if (!formOpen) return;
-    nameInputRef.current?.focus();
+    if (!open) return;
+    if (formOpen) nameInputRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setFormOpen(false);
+        persistOpen(false);
       } else if (e.key === "Tab" && panelRef.current) {
         const focusables = panelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
         if (focusables.length === 0) return;
         const first = focusables[0];
@@ -80,7 +78,7 @@ export default function FloatingHelpers() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [formOpen]);
+  }, [open, formOpen]);
 
   const selectedProgramObj = allPrograms.find((p) => p.slug === program);
 
@@ -99,17 +97,14 @@ export default function FloatingHelpers() {
     e.preventDefault();
     const errs: Record<string, string> = {};
     if (!name.trim() || name.trim().length < 2) {
-      errs.name = "Please enter your full name";
+      errs.name = "Enter your full name.";
     }
     const digits = phone.replace(/\D/g, "").replace(/^91/, "");
     if (!/^[6-9]\d{9}$/.test(digits)) {
-      errs.phone = "Enter a valid 10 digit WhatsApp number";
+      errs.phone = "Enter a valid 10 digit WhatsApp number.";
     }
-    if (!email.trim() || !email.includes("@")) {
-      errs.email = "Enter a valid email address";
-    }
-    if (!consent) {
-      errs.consent = "Please accept the privacy notice to continue";
+    if (email.trim() && !email.includes("@")) {
+      errs.email = "Enter a valid email address.";
     }
 
     if (Object.keys(errs).length > 0) {
@@ -119,24 +114,22 @@ export default function FloatingHelpers() {
 
     setErrors({});
     submitLead(buildPayload());
-    setConfirmationText("Continue on WhatsApp to send your enquiry");
+    setStatusMessage("WhatsApp opened with your enquiry details.");
   };
 
   const mailtoHref = getLeadLinks(buildPayload()).mailtoUrl;
 
-  if (minimised) {
+  if (!open) {
     return (
-      <div className="fixed bottom-[4.75rem] md:bottom-5 right-4 sm:right-5 z-40">
+      <div className="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-40">
         <button
           type="button"
-          onClick={() => persistMinimised(false)}
-          aria-label="Open admissions enquiry assistant"
-          className="min-h-[44px] px-4 py-2.5 rounded-full bg-white text-[#101B35] border border-[#E6EAF1] shadow-[0_8px_24px_-6px_rgba(16,27,53,0.16)] hover:border-[#2855C5] inline-flex items-center gap-2 text-xs font-semibold transition-colors"
+          onClick={() => persistOpen(true)}
+          aria-label="Need help choosing?"
+          className="h-12 w-12 sm:w-auto sm:h-11 sm:px-4 rounded-full bg-white text-[#101B35] border border-[#E5E9F0] shadow-lg hover:border-[#2855C5] inline-flex items-center justify-center gap-2 text-xs font-semibold transition-colors"
         >
-          <span className="w-6 h-6 rounded-full bg-[#EEF2FA] text-[#2855C5] inline-flex items-center justify-center shrink-0">
-            <GraduationCap size={14} weight="bold" />
-          </span>
-          <span>Admissions Enquiry</span>
+          <GraduationCap size={18} weight="bold" className="text-[#2855C5] shrink-0" />
+          <span className="hidden sm:inline">Need help choosing?</span>
         </button>
       </div>
     );
@@ -145,212 +138,149 @@ export default function FloatingHelpers() {
   return (
     <aside
       ref={panelRef}
-      role="region"
-      aria-label="Admissions enquiry assistant"
-      className="fixed bottom-[4.75rem] md:bottom-5 right-4 sm:right-5 z-40 w-[calc(100vw-2rem)] max-w-[356px] bg-white text-[#101B35] border border-[#E6EAF1] rounded-2xl shadow-[0_14px_38px_-10px_rgba(16,27,53,0.18)] overflow-hidden"
+      role="dialog"
+      aria-label="Program guidance and enquiry"
+      className="fixed bottom-0 sm:bottom-5 right-0 sm:right-5 z-50 w-full sm:w-[320px] bg-white text-[#101B35] border border-[#E5E9F0] rounded-t-2xl sm:rounded-xl shadow-2xl overflow-hidden motion-safe:animate-in fade-in slide-in-from-bottom-2 duration-200"
     >
-      {/* Top Bar */}
-      <div className="px-4 py-3 border-b border-[#E6EAF1] bg-[#F6F8FC] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-[#EEF2FA] border border-[#DCE4F5] text-[#2855C5] flex items-center justify-center shrink-0">
-            <GraduationCap size={17} weight="bold" />
-          </div>
-          <div className="min-w-0">
-            <span className="text-xs font-semibold text-[#101B35] block truncate">
-              Admissions Desk
-            </span>
-            <span className="text-[11px] text-[#596579] block truncate">
-              Learners Track Guidance
-            </span>
-          </div>
+      <div className="px-4 py-3 border-b border-[#E5E9F0] bg-[#F5F7FB] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <GraduationCap size={17} weight="bold" className="text-[#2855C5] shrink-0" />
+          <span className="text-xs font-semibold text-[#101B35] truncate">Admissions Guidance</span>
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
-            onClick={() => persistMinimised(true)}
-            aria-label="Minimise admissions enquiry widget"
-            className="w-8 h-8 rounded-lg text-[#596579] hover:text-[#101B35] hover:bg-white inline-flex items-center justify-center transition-colors"
+            onClick={() => persistOpen(false)}
+            aria-label="Minimise widget"
+            className="w-8 h-8 rounded-lg text-[#687386] hover:text-[#101B35] hover:bg-white inline-flex items-center justify-center"
           >
-            <Minus size={15} weight="bold" />
+            <Minus size={14} weight="bold" />
           </button>
           <button
             type="button"
-            onClick={() => {
-              if (formOpen) {
-                setFormOpen(false);
-              } else {
-                persistMinimised(true);
-              }
-            }}
-            aria-label={formOpen ? "Close enquiry form" : "Close admissions enquiry widget"}
-            className="w-8 h-8 rounded-lg text-[#596579] hover:text-[#101B35] hover:bg-white inline-flex items-center justify-center transition-colors"
+            onClick={() => persistOpen(false)}
+            aria-label="Close widget"
+            className="w-8 h-8 rounded-lg text-[#687386] hover:text-[#101B35] hover:bg-white inline-flex items-center justify-center"
           >
-            <X size={15} weight="bold" />
+            <X size={14} weight="bold" />
           </button>
         </div>
       </div>
 
-      {/* Body */}
       {!formOpen ? (
-        <div className="p-4 sm:p-5 space-y-4">
-          <div className="space-y-1.5">
-            <h2 className="text-sm font-semibold text-[#101B35] leading-snug">
-              Not sure which program is right for you?
+        <div className="p-4 space-y-3.5">
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold text-[#101B35]">
+              Need help choosing your program?
             </h2>
-            <p className="text-xs text-[#596579] leading-relaxed">
-              Explore our learning pathways and find the right program for your career goals.
+            <p className="text-xs text-[#687386]">
+              Our admissions team will guide you.
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <Link
               href="/courses"
-              className="btn-secondary min-h-[42px] px-3 py-2 text-xs inline-flex items-center justify-center gap-1 text-center"
+              onClick={() => persistOpen(false)}
+              className="btn-secondary min-h-[42px] px-3 py-2 text-xs inline-flex items-center justify-center text-center"
             >
-              <span>Explore Programs</span>
+              Explore Programs
             </Link>
             <button
               type="button"
               onClick={() => {
-                setConfirmationText("");
+                setStatusMessage("");
                 setFormOpen(true);
               }}
               className="btn-primary min-h-[42px] px-3 py-2 text-xs inline-flex items-center justify-center gap-1.5"
             >
               <ChatText size={14} weight="bold" />
-              <span>Send an Enquiry</span>
+              <span>Send Enquiry</span>
             </button>
           </div>
         </div>
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="p-4 sm:p-5 space-y-3 max-h-[75dvh] overflow-y-auto"
-        >
+        <form onSubmit={handleSubmit} noValidate className="p-4 space-y-3 max-h-[75dvh] overflow-y-auto">
           <div className="space-y-1">
-            <label htmlFor="widget-name" className="text-xs font-semibold text-[#101B35] block">
-              Full Name
+            <label htmlFor="lt-widget-name" className="text-xs font-medium text-[#101B35] block">
+              Full name *
             </label>
             <input
               ref={nameInputRef}
-              id="widget-name"
+              id="lt-widget-name"
               type="text"
-              autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your full name"
-              className="w-full h-10 px-3 rounded-lg bg-white border border-[#D8DFEC] text-base sm:text-xs text-[#101B35] placeholder:text-[#7A869B] focus:outline-none focus:border-[#2855C5]"
+              className="w-full min-h-[42px] px-3 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-xs text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
             />
-            {errors.name && <p className="text-[11px] text-red-600 font-medium">{errors.name}</p>}
+            {errors.name && <p className="text-[11px] text-[#DC2626]">{errors.name}</p>}
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="widget-phone" className="text-xs font-semibold text-[#101B35] block">
-              WhatsApp Number
+            <label htmlFor="lt-widget-phone" className="text-xs font-medium text-[#101B35] block">
+              WhatsApp number *
             </label>
             <input
-              id="widget-phone"
+              id="lt-widget-phone"
               type="tel"
-              autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="10 digit mobile number"
-              className="w-full h-10 px-3 rounded-lg bg-white border border-[#D8DFEC] text-base sm:text-xs text-[#101B35] placeholder:text-[#7A869B] focus:outline-none focus:border-[#2855C5] tabular-nums"
+              className="w-full min-h-[42px] px-3 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-xs text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
             />
-            {errors.phone && <p className="text-[11px] text-red-600 font-medium">{errors.phone}</p>}
+            {errors.phone && <p className="text-[11px] text-[#DC2626]">{errors.phone}</p>}
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="widget-email" className="text-xs font-semibold text-[#101B35] block">
-              Email Address
+            <label htmlFor="lt-widget-program" className="text-xs font-medium text-[#101B35] block">
+              Program of interest
+            </label>
+            <ProgramCombobox
+              id="lt-widget-program"
+              value={program}
+              onChange={setProgram}
+              includeGuidanceOption
+              compact
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="lt-widget-email" className="text-xs font-medium text-[#101B35] block">
+              Email (optional)
             </label>
             <input
-              id="widget-email"
+              id="lt-widget-email"
               type="email"
-              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full h-10 px-3 rounded-lg bg-white border border-[#D8DFEC] text-base sm:text-xs text-[#101B35] placeholder:text-[#7A869B] focus:outline-none focus:border-[#2855C5]"
+              className="w-full min-h-[42px] px-3 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-xs text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
             />
-            {errors.email && <p className="text-[11px] text-red-600 font-medium">{errors.email}</p>}
+            {errors.email && <p className="text-[11px] text-[#DC2626]">{errors.email}</p>}
           </div>
 
-          <div className="space-y-1">
-            <label htmlFor="widget-program" className="text-xs font-semibold text-[#101B35] block">
-              Program of Interest
-            </label>
-            <select
-              id="widget-program"
-              value={program}
-              onChange={(e) => setProgram(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg bg-white border border-[#D8DFEC] text-base sm:text-xs text-[#101B35] focus:outline-none focus:border-[#2855C5]"
-            >
-              <option value="guidance">I need guidance choosing</option>
-              <optgroup label="Short Programs (22)">
-                {shortPrograms.map((p) => (
-                  <option key={p.id} value={p.slug}>
-                    {p.name} ({p.smartFee})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="Advanced Diplomas (13)">
-                {diplomaCatalog.map((d) => (
-                  <option key={d.id} value={d.slug}>
-                    {d.name} ({d.smartFee})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="B.Voc Degrees (12)">
-                {bvocCatalog.map((b) => (
-                  <option key={b.id} value={b.slug}>
-                    {b.name}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
-          </div>
-
-          <label className="flex items-start gap-2 text-[11px] text-[#596579] cursor-pointer pt-0.5">
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 w-4 h-4 accent-[#2855C5] rounded"
-            />
-            <span>
-              I agree to share my details under the{" "}
-              <Link href="/privacy-policy" className="text-[#2855C5] font-semibold underline">
-                Privacy policy
-              </Link>
-              .
-            </span>
-          </label>
-          {errors.consent && <p className="text-[11px] text-red-600 font-medium">{errors.consent}</p>}
-
-          <button
-            type="submit"
-            className="btn-primary min-h-[44px] w-full px-4 text-xs inline-flex items-center justify-center gap-2"
-          >
-            <WhatsappLogo size={16} weight="fill" />
-            <span>Submit Enquiry</span>
-            <ArrowRight size={13} weight="bold" />
-          </button>
-
-          {confirmationText && (
-            <div className="p-3 rounded-xl bg-[#EEF2FA] border border-[#DCE4F5] space-y-1.5 text-center">
-              <p className="text-xs font-semibold text-[#101B35]">{confirmationText}</p>
+          {statusMessage && (
+            <div className="p-2.5 rounded-lg bg-[#EEF2FA] border border-[#D4E0F7] text-[11px] text-[#101B35] space-y-1">
+              <p className="font-medium">{statusMessage}</p>
               <a
                 href={mailtoHref}
-                className="text-[11px] font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1"
+                className="inline-flex items-center gap-1 text-[#2855C5] font-semibold hover:underline"
               >
-                <EnvelopeSimple size={13} weight="bold" />
-                <span>Or send via email</span>
+                <EnvelopeSimple size={12} weight="bold" />
+                <span>Or send by email</span>
               </a>
             </div>
           )}
+
+          <button
+            type="submit"
+            className="btn-primary min-h-[44px] w-full text-xs inline-flex items-center justify-center gap-1.5"
+          >
+            <WhatsappLogo size={15} weight="fill" />
+            <span>Submit Enquiry</span>
+          </button>
         </form>
       )}
     </aside>

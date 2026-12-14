@@ -377,7 +377,7 @@ function CoursesCatalogContent() {
                               </span>
                             </div>
 
-                            <h3 className="title-3 text-[#101B35] leading-snug">
+                            <h3 className="title-3 text-[#101B35] leading-snug" data-program-name>
                               <Link href={p.href} className="hover:text-[#2855C5] transition-colors">
                                 {p.name}
                               </Link>

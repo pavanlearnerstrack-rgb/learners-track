@@ -1,97 +1,101 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "@phosphor-icons/react";
-import { programs } from "@/lib/programs";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
-import SpotlightCard from "@/components/SpotlightCard";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { allPrograms, shortPrograms, diplomaCatalog, bvocCatalog } from "@/lib/programs";
 
-const featuredSlugs = [
+const FEATURED_SLUGS = [
   "full-stack-web-development",
   "data-science",
   "generative-ai",
   "cyber-security-and-ethical-hacking",
+  "aws",
+  "power-bi",
 ];
 
 export default function FeaturedProgramsSection() {
-  const featured = featuredSlugs
-    .map((s) => programs.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const featured = FEATURED_SLUGS.map((slug) =>
+    shortPrograms.find((p) => p.slug === slug)
+  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const totalCount = shortPrograms.length + diplomaCatalog.length + bvocCatalog.length || allPrograms.length;
 
   return (
     <section
       aria-label="Featured programs"
-      className="py-20 sm:py-28 px-4 sm:px-6 bg-[#070D24] border-b border-white/10"
+      className="py-16 sm:py-20 px-4 sm:px-6 bg-[#F5F7FB] border-y border-[#E5E9F0] text-[#101B35]"
     >
-      <div className="max-w-[1200px] mx-auto space-y-12">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38CFEA] block">
-              Featured Programs
-            </span>
-            <h2 className="heading-1 text-white">
-              Flagship industry-aligned cohorts
-            </h2>
-            <p className="body-2 text-[#9AA8C4]">
-              A curated preview of our most requested technical cohorts. Explore the complete 47-program catalogue for full syllabi and fees.
+      <div className="max-w-[1200px] mx-auto space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <h2 className="heading-2 text-[#101B35]">Featured programs</h2>
+            <p className="body-4 text-[#687386]">
+              Cohort-based technical tracks with verified projects.
             </p>
           </div>
-
           <Link
             href="/courses"
-            className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#2F6BFF] hover:bg-[#4178FF] text-white font-semibold text-xs inline-flex items-center gap-2 self-start sm:self-auto transition-colors shrink-0 shadow-[0_8px_24px_-8px_rgba(47,107,255,0.65)]"
+            className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1 shrink-0"
           >
-            <span>Explore All Programs</span>
-            <ArrowRight size={14} weight="bold" />
+            <span>All {totalCount} programs</span>
+            <ArrowRight size={13} weight="bold" />
           </Link>
-        </Reveal>
+        </div>
 
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featured.map((course) => (
-            <StaggerItem key={course.slug} className="h-full">
-              <SpotlightCard
-                theme="dark"
-                spotlightColor="#2F6BFF"
-                intensity={0.14}
-                borderGlow={0.15}
-                className="luxury-card overflow-hidden flex flex-col justify-between group h-full"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] w-full bg-[#040816] border-b border-white/10 overflow-hidden">
-                    <Image
-                      src={course.image}
-                      alt={course.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
-                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-                    />
-                  </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map((program) => (
+            <div
+              key={program.slug}
+              className="rounded-xl border border-[#E5E9F0] bg-white overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                <div className="relative aspect-[16/10] w-full bg-[#F5F7FB]">
+                  <Image
+                    src={program.image}
+                    alt={program.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 380px"
+                    className="object-cover"
+                  />
+                </div>
 
-                  <div className="p-5 space-y-2.5">
-                    <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#38CFEA]">
-                      {course.track}
+                <div className="p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[#687386] tabular-nums">
+                    <span>{program.duration}</span>
+                    <span className="font-semibold text-[#101B35]">
+                      {program.smartFee || "Counselling fee"}
                     </span>
-                    <h3 className="title-3 text-white group-hover:text-[#93B8FF] transition-colors leading-snug">
-                      <Link href={`/courses/${course.slug}`}>{course.name}</Link>
-                    </h3>
+                  </div>
+
+                  <h3 className="title-4 text-[#101B35]" data-program-name>
+                    {program.name}
+                  </h3>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {program.tools.slice(0, 3).map((tool) => (
+                      <span
+                        key={tool}
+                        className="px-2 py-0.5 rounded-md bg-[#F5F7FB] border border-[#E5E9F0] text-[11px] font-medium text-[#596579]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                <div className="px-5 pb-5 pt-2">
-                  <Link
-                    href={`/courses/${course.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C6D2E8] group-hover:text-white transition-colors"
-                  >
-                    <span>View Program</span>
-                    <ArrowRight size={13} weight="bold" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </StaggerItem>
+              <div className="px-5 pb-5 pt-2">
+                <Link
+                  href={`/courses/${program.slug}`}
+                  className="btn-secondary min-h-[40px] w-full px-3 text-xs inline-flex items-center justify-center gap-1.5"
+                >
+                  <span>View</span>
+                  <ArrowRight size={13} weight="bold" />
+                </Link>
+              </div>
+            </div>
           ))}
-        </StaggerGroup>
+        </div>
       </div>
     </section>
   );

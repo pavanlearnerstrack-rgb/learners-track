@@ -1,14 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import FloatingHelpers from "@/components/FloatingHelpers";
 import { MotionRoot } from "@/components/motion/MotionPrimitives";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -59,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN" className={GeistSans.variable}>
       <body className="font-sans antialiased bg-[#FFFFFF] text-[#101B35] selection:bg-[#2855C5] selection:text-white">
         <a
           href="#main-content"

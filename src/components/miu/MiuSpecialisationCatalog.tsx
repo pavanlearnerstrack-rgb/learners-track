@@ -128,18 +128,11 @@ export default function MiuSpecialisationCatalog({ specialisations }: Props) {
                     </span>
                   </div>
 
-                  <h3 className="title-3 font-semibold text-[#101B35] group-hover:text-[#2855C5] transition-colors leading-snug">
+                  <h3 className="title-3 font-semibold text-[#101B35] group-hover:text-[#2855C5] transition-colors leading-snug" data-program-name>
                     <Link href={`/miu/${spec.slug}`}>{spec.name}</Link>
                   </h3>
 
-                  <p className="text-xs text-[#596579] line-clamp-2 leading-relaxed">
-                    {spec.summary}
-                  </p>
-
                   <div className="pt-1">
-                    <span className="text-[10px] uppercase font-semibold text-[#596579] block mb-1.5">
-                      Target Roles
-                    </span>
                     <div className="flex flex-wrap gap-1.5">
                       {spec.careerRoles.slice(0, 3).map((role) => (
                         <span

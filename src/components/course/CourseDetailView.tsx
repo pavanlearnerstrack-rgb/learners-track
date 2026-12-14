@@ -237,7 +237,7 @@ export default function CourseDetailView({
         <div className="max-w-[1200px] mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <EyebrowTag>Structured Syllabus</EyebrowTag>
+              <EyebrowTag>Curriculum</EyebrowTag>
               <h2 className="heading-2 text-[#101B35]">Program curriculum ({modules.length} modules)</h2>
               <p className="text-xs sm:text-sm text-[#596579]">
                 Select any module to inspect syllabus topics, tool stacks, and practical deliverables.
@@ -419,8 +419,8 @@ export default function CourseDetailView({
       {detail.toolsDetailed && detail.toolsDetailed.length > 0 && (
         <section aria-label="Tool stacks covered" className="py-16 px-4 sm:px-6 max-w-[1200px] mx-auto space-y-8">
           <div className="space-y-2">
-            <EyebrowTag>Production Stack</EyebrowTag>
-            <h2 className="heading-3 text-[#101B35]">Tools and environments mastered</h2>
+            <EyebrowTag>Tools</EyebrowTag>
+            <h2 className="heading-3 text-[#101B35]">Tools covered</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -443,8 +443,8 @@ export default function CourseDetailView({
         <section aria-label="Practical capstone projects" className="py-16 px-4 sm:px-6 bg-[#F6F8FC] border-y border-[#E6EAF1]">
           <div className="max-w-[1200px] mx-auto space-y-8">
             <div className="space-y-2">
-              <EyebrowTag>Portfolio Engineering</EyebrowTag>
-              <h2 className="heading-3 text-[#101B35]">Production capstone projects</h2>
+              <EyebrowTag>Projects</EyebrowTag>
+              <h2 className="heading-3 text-[#101B35]">Capstone projects</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -474,8 +474,8 @@ export default function CourseDetailView({
       {/* 6. Tuition Format Choice */}
       <section aria-label="Tuition plans for this program" className="py-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-10">
         <div className="text-center space-y-2">
-          <EyebrowTag>Tuition Investment</EyebrowTag>
-          <h2 className="heading-2 text-[#101B35]">Choose your format</h2>
+          <EyebrowTag>Fees</EyebrowTag>
+          <h2 className="heading-2 text-[#101B35]">Smart vs Advance fees</h2>
           <p className="text-xs sm:text-sm text-[#596579]">
             Transparent one time pricing for {program.name} with EMI available.
           </p>

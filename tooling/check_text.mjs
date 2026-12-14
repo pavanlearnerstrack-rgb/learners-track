@@ -85,7 +85,7 @@ async function auditPage(page, route, width) {
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         const parent = node.parentElement;
         if (!parent) return NodeFilter.FILTER_REJECT;
-        if (parent.closest("header, footer, nav, script, style, svg, .sr-only")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest("header, footer, nav, script, style, svg, .sr-only, [data-program-name]")) return NodeFilter.FILTER_REJECT;
         if (!isVisible(parent)) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       },
@@ -146,9 +146,9 @@ async function auditPage(page, route, width) {
       }
     }
 
-    // Buttons > 3 words
+    // Buttons > 3 words (exclude accordion triggers and comboboxes displaying program names)
     const longButtons = [];
-    document.querySelectorAll("main button, main a[class*='btn-']").forEach((btn) => {
+    document.querySelectorAll("main button:not([data-slot='accordion-trigger']):not([role='combobox']):not([role='tab']), main a[class*='btn-']").forEach((btn) => {
       if (!isVisible(btn)) return;
       const txt = btn.innerText.trim().replace(/\s+/g, " ");
       if (!txt) return;

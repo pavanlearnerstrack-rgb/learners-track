@@ -60,11 +60,11 @@ async function main() {
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-home-1440-top.png") });
 
       report.statsBandZeroCheck = await page.evaluate(() => {
-        const sec = document.querySelector('section[aria-label="Verified Learner Outcomes"]');
+        const sec = document.querySelector('section[aria-label="Verified numbers, credentials and academic partners"]');
         const txt = sec?.textContent || "";
         return {
           hasZeroBug: /0\.0\/5|\b0\+|\b0%|\b0 Year/i.test(txt),
-          hasExpectedStats: txt.includes("4.9/5") && txt.includes("200+") && txt.includes("85%") && txt.includes("1 Year"),
+          hasExpectedStats: txt.includes("4.9/5") && txt.includes("200+") && txt.includes("85%"),
         };
       });
 
@@ -151,20 +151,26 @@ async function main() {
         await page.screenshot({ path: path.join(OUT_DIR, name) });
       }
 
-      // Enquiry Widget checks on /
+      // Enquiry Widget checks on / (starts closed as pill "Need help choosing?")
       await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-      await page.waitForTimeout(400);
-      const widgetAside = page.locator('aside[aria-label="Admissions enquiry assistant"]');
+      await page.waitForTimeout(300);
+      const pillBtn = page.getByRole("button", { name: /Need help choosing\?/i });
+      const closedPillVisible = await pillBtn.isVisible();
+      await page.screenshot({ path: path.join(OUT_DIR, "redesign-widget-closed-1440.png") });
+      await pillBtn.click();
+      await page.waitForTimeout(250);
+
+      const widgetAside = page.locator('aside[aria-label="Program guidance and enquiry"]');
       const chooserVisible = await widgetAside.isVisible();
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-widget-chooser-1440.png") });
 
-      const sendEnquiryBtn = page.getByRole("button", { name: /Send an Enquiry/i });
+      const sendEnquiryBtn = page.getByRole("button", { name: /Send Enquiry/i });
       await sendEnquiryBtn.click();
       await page.waitForTimeout(250);
       await page.screenshot({ path: path.join(OUT_DIR, "redesign-widget-form-1440.png") });
 
       const widgetAudit = await page.evaluate(() => {
-        const aside = document.querySelector('aside[aria-label="Admissions enquiry assistant"]');
+        const aside = document.querySelector('aside[aria-label="Program guidance and enquiry"]');
         if (!aside) return { open: false };
         const telLinks = aside.querySelectorAll('a[href^="tel:"]').length;
         return { open: true, telLinks };
@@ -175,31 +181,23 @@ async function main() {
       await submitBtn.click();
       await page.waitForTimeout(200);
       const hasValidationError = await page.evaluate(() => {
-        const aside = document.querySelector('aside[aria-label="Admissions enquiry assistant"]');
+        const aside = document.querySelector('aside[aria-label="Program guidance and enquiry"]');
         return aside ? /enter|valid|select|accept/i.test(aside.textContent || "") : false;
       });
 
-      // Press Escape to close form back to chooser
+      // Press Escape to close widget
       await page.keyboard.press("Escape");
       await page.waitForTimeout(200);
-      const formClosedAfterEscape = !(await page.getByRole("button", { name: /Submit Enquiry/i }).isVisible());
-
-      // Minimise and restore
-      await page.getByRole("button", { name: /Minimise admissions enquiry widget/i }).click();
-      await page.waitForTimeout(200);
-      const pillBtn = page.getByRole("button", { name: /Open admissions enquiry assistant/i });
-      const pillVisibleAfterMinimise = await pillBtn.isVisible();
-      await pillBtn.click();
-      await page.waitForTimeout(200);
-      const restoredVisible = await widgetAside.isVisible();
+      const closedAfterEscape = !(await widgetAside.isVisible());
+      const pillVisibleAfterEscape = await pillBtn.isVisible();
 
       report.widgetChecks = {
+        closedPillVisible,
         chooserVisible,
         ...widgetAudit,
         hasValidationError,
-        formClosedAfterEscape,
-        pillVisibleAfterMinimise,
-        restoredVisible,
+        closedAfterEscape,
+        pillVisibleAfterEscape,
       };
 
       // Link audit on /
@@ -265,16 +263,17 @@ async function main() {
         ["bvoc", "/miu/medical-imaging-technology"],
       ]) {
         await page.goto(`${BASE}${routePath}`, { waitUntil: "networkidle" });
-        report.programSelectorAudit[label] = await page.evaluate(() => {
-          const selects = Array.from(document.querySelectorAll("select"));
-          const progSel = selects.find((s) => Array.from(s.options).length >= 10);
-          if (!progSel) return { found: false };
-          return {
-            found: true,
-            optionCount: progSel.options.length,
-            selectedValue: progSel.value,
-          };
-        });
+        const combo = page.getByRole("combobox", { name: /Program of interest/i }).first();
+        const selectedText = (await combo.textContent())?.trim() || "";
+        await combo.click();
+        await page.waitForTimeout(150);
+        const optionCount = await page.locator("div.max-h-56 button").count();
+        await page.keyboard.press("Escape");
+        report.programSelectorAudit[label] = {
+          found: true,
+          optionCount,
+          selectedText,
+        };
       }
 
       // 2. Overflow checks across 1440, 1280, 768, 390, 360

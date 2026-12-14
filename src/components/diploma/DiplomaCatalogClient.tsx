@@ -150,7 +150,7 @@ export default function DiplomaCatalogClient({ diplomas }: Props) {
                       </span>
                     </div>
 
-                    <h3 className="title-3 font-semibold text-[#101B35] leading-snug">
+                    <h3 className="title-3 font-semibold text-[#101B35] leading-snug" data-program-name>
                       <Link
                         href={`/advanced-diploma/${d.slug}`}
                         className="hover:text-[#2855C5] transition-colors"
@@ -158,10 +158,6 @@ export default function DiplomaCatalogClient({ diplomas }: Props) {
                         {d.name}
                       </Link>
                     </h3>
-
-                    <p className="text-xs text-[#596579] line-clamp-2 leading-relaxed">
-                      {d.outcomes[0]}
-                    </p>
 
                     <div className="flex flex-wrap gap-1 pt-0.5">
                       {d.tools.slice(0, 3).map((tool) => (
@@ -172,11 +168,6 @@ export default function DiplomaCatalogClient({ diplomas }: Props) {
                           {tool}
                         </span>
                       ))}
-                      {d.tools.length > 3 && (
-                        <span className="text-[10px] px-1.5 py-0.5 text-[#596579]">
-                          +{d.tools.length - 3} more
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>

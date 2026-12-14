@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { WhatsappLogo, EnvelopeSimple, Clock } from "@phosphor-icons/react";
-import { shortPrograms, diplomaCatalog, bvocCatalog } from "@/lib/programs";
+import { WhatsappLogo, EnvelopeSimple, CaretDown } from "@phosphor-icons/react";
+import { allPrograms } from "@/lib/programs";
 import { getLeadLinks, LeadPayload } from "@/lib/submitLead";
+import ProgramCombobox, { type ProgramFilter } from "@/components/forms/ProgramCombobox";
 import { cn } from "@/lib/utils";
 
 const qualificationOptions = [
@@ -45,7 +46,7 @@ const startOptions = [
 
 interface ProgramEnquiryFormProps {
   defaultProgramSlug?: string;
-  programFilter?: "all" | "short" | "diploma" | "bvoc";
+  programFilter?: ProgramFilter;
   source?: LeadPayload["source"];
   heading?: string;
   subheading?: string;
@@ -57,333 +58,243 @@ export default function ProgramEnquiryForm({
   defaultProgramSlug = "full-stack-web-development",
   programFilter = "all",
   source = "course-enquiry",
-  heading = "Speak With Our Admissions Team",
-  subheading = "Get information about the course, eligibility, fees and upcoming batches.",
-  compact = false,
-  variant = "paper",
+  heading = "Speak with Admissions",
+  subheading = "Share your details to confirm eligibility, fees, and batch dates.",
 }: ProgramEnquiryFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [programSlug, setProgramSlug] = useState(defaultProgramSlug);
+  const [moreOpen, setMoreOpen] = useState(false);
+
   const [email, setEmail] = useState("");
-  const [program, setProgram] = useState(defaultProgramSlug);
   const [qualification, setQualification] = useState("B.Tech / B.E.");
   const [city, setCity] = useState("Hyderabad");
-  const [startTiming, setStartTiming] = useState("Immediately");
+  const [startWhen, setStartWhen] = useState("Immediately");
   const [consent, setConsent] = useState(true);
+
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [notice, setNotice] = useState("");
 
-  const isGlass = variant === "glass";
-  const optionCls = "bg-white text-[#101B35]";
-
-  const validate = () => {
-    const next: Record<string, string> = {};
-    if (name.trim().length < 2) next.name = "Please enter your full name.";
-    const digits = phone.replace(/\D/g, "").replace(/^91/, "");
-    if (!/^[6-9]\d{9}$/.test(digits)) {
-      next.phone = "Enter a valid 10 digit Indian mobile number.";
-    }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = "Enter a valid email address.";
-    }
-    if (!consent) next.consent = "Please accept the privacy notice to continue.";
-    return next;
-  };
+  const selectedProgram = allPrograms.find((p) => p.slug === programSlug);
 
   const buildPayload = (): LeadPayload => ({
     source,
-    name,
-    phone,
-    email,
-    program,
-    qualification,
-    city,
-    startTiming,
+    name: name.trim(),
+    phone: phone.replace(/\D/g, "").replace(/^91/, ""),
+    email: email.trim() || undefined,
+    program: selectedProgram?.name || programSlug,
+    qualification: moreOpen ? qualification : undefined,
+    city: moreOpen ? city : undefined,
+    startTiming: moreOpen ? startWhen : undefined,
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    const errs: Record<string, string> = {};
+    if (!name.trim() || name.trim().length < 2) {
+      errs.name = "Enter your full name.";
+    }
+    const digits = phone.replace(/\D/g, "").replace(/^91/, "");
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      errs.phone = "Enter a valid 10 digit WhatsApp number.";
+    }
+    if (email.trim() && !email.includes("@")) {
+      errs.email = "Enter a valid email address.";
+    }
+    if (!consent) {
+      errs.consent = "Please accept the privacy policy.";
+    }
 
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+
+    setErrors({});
     const { whatsappUrl } = getLeadLinks(buildPayload());
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setNotice("WhatsApp opened with your enquiry details.");
   };
 
-  const { mailtoUrl } = getLeadLinks(buildPayload());
-
-  const inputCls = isGlass
-    ? "w-full min-h-[44px] bg-white/[0.06] border border-white/15 rounded-xl px-3.5 text-base sm:text-sm text-white placeholder-[#8D9DB8] focus:outline-none focus:border-[#38CFEA]"
-    : "w-full min-h-[44px] bg-[#F5F7FB] border border-[#D8DFEC] rounded-xl px-3.5 text-base sm:text-sm text-[#101B35] placeholder-[#7A869B] focus:outline-none focus:border-[#2855C5]";
-
-  const labelCls = isGlass
-    ? "text-xs font-semibold text-[#D6E1F5] block"
-    : "text-xs font-semibold text-[#101B35] block";
-
-  const programLabel =
-    programFilter === "short"
-      ? "Technical Program (22)"
-      : programFilter === "diploma"
-        ? "Advanced Diploma (13)"
-        : programFilter === "bvoc"
-          ? "B.Voc Specialisation (12)"
-          : "Program of interest (47 total)";
+  const mailtoUrl = getLeadLinks(buildPayload()).mailtoUrl;
 
   return (
-    <div
-      className={cn(
-        "rounded-2xl p-6 sm:p-8",
-        isGlass
-          ? "bg-[#070D24] border border-white/15 text-white"
-          : "bg-white border border-[#E5E9F0] text-[#101B35] shadow-xs"
-      )}
-    >
-      <div className={cn("grid grid-cols-1 gap-8 items-start", !compact && "lg:grid-cols-12")}>
-        {/* Left: Compact Admissions Info */}
-        <div className={cn("space-y-5 text-left", !compact && "lg:col-span-5")}>
-          <div className="space-y-2">
-            <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2855C5] block">
-              Admissions &amp; Counselling Desk
-            </span>
-            <h3 className={cn("heading-3", isGlass ? "text-white" : "text-[#101B35]")}>
-              {heading}
-            </h3>
-            <p className={cn("body-4", isGlass ? "text-[#9AA8C4]" : "text-[#596579]")}>
-              {subheading}
-            </p>
-          </div>
-
-          <div
-            className={cn(
-              "rounded-xl p-4 space-y-3 text-xs border",
-              isGlass ? "bg-white/[0.04] border-white/10 text-[#CBD7F2]" : "bg-[#F5F7FB] border-[#E5E9F0] text-[#596579]"
-            )}
-          >
-            <div className="flex items-start gap-2.5">
-              <WhatsappLogo size={16} weight="fill" className="text-[#0F6E4E] shrink-0 mt-0.5" />
-              <div>
-                <span className={cn("font-semibold block", isGlass ? "text-white" : "text-[#101B35]")}>
-                  WhatsApp Admissions Desk
-                </span>
-                <span className="tabular-nums">+91 9646362327</span>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <EnvelopeSimple size={16} weight="bold" className="text-[#2855C5] shrink-0 mt-0.5" />
-              <div>
-                <span className={cn("font-semibold block", isGlass ? "text-white" : "text-[#101B35]")}>
-                  Email Support
-                </span>
-                <a href="mailto:support@learnerstrack.com" className="hover:underline">
-                  support@learnerstrack.com
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <Clock size={16} weight="bold" className="text-[#2855C5] shrink-0 mt-0.5" />
-              <span>Academic team response within one working day.</span>
-            </div>
+    <div className="rounded-xl border border-[#E5E9F0] bg-white p-6 sm:p-8 shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-5 space-y-3">
+          <h2 className="heading-3 text-[#101B35]">{heading}</h2>
+          <p className="body-4 text-[#687386]">{subheading}</p>
+          <div className="pt-2 space-y-1.5 text-xs text-[#596579]">
+            <p>WhatsApp desk: <strong className="text-[#101B35]">Direct academic guidance</strong></p>
+            <p>Email: <a href="mailto:support@learnerstrack.com" className="text-[#2855C5] hover:underline font-medium">support@learnerstrack.com</a></p>
           </div>
         </div>
 
-        {/* Right: Compact Form */}
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className={cn("space-y-4", !compact && "lg:col-span-7")}
-        >
+        <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor={`enq-name-${source}`} className={labelCls}>
+              <label htmlFor="enq-name" className="text-xs font-semibold text-[#101B35] block">
                 Full name *
               </label>
               <input
-                id={`enq-name-${source}`}
+                id="enq-name"
                 type="text"
-                autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className={inputCls}
+                className="w-full min-h-[48px] px-3.5 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-sm text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
               />
-              {errors.name && <p className="text-xs text-red-500">{errors.name}</p>}
+              {errors.name && <p className="text-xs text-[#DC2626]">{errors.name}</p>}
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor={`enq-phone-${source}`} className={labelCls}>
+              <label htmlFor="enq-phone" className="text-xs font-semibold text-[#101B35] block">
                 WhatsApp number *
               </label>
               <input
-                id={`enq-phone-${source}`}
+                id="enq-phone"
                 type="tel"
-                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="10 digit mobile number"
-                className={inputCls}
+                className="w-full min-h-[48px] px-3.5 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-sm text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
               />
-              {errors.phone && <p className="text-xs text-red-500">{errors.phone}</p>}
+              {errors.phone && <p className="text-xs text-[#DC2626]">{errors.phone}</p>}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label htmlFor={`enq-email-${source}`} className={labelCls}>
-                Email address
-              </label>
-              <input
-                id={`enq-email-${source}`}
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className={inputCls}
-              />
-              {errors.email && <p className="text-xs text-red-500">{errors.email}</p>}
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor={`enq-program-${source}`} className={labelCls}>
-                {programLabel}
-              </label>
-              <select
-                id={`enq-program-${source}`}
-                value={program}
-                onChange={(e) => setProgram(e.target.value)}
-                className={inputCls}
-              >
-                <option value="guidance" className={optionCls}>
-                  I need guidance choosing
-                </option>
-                {(programFilter === "all" || programFilter === "short") && (
-                  <optgroup label="Short Programs (22)" className={optionCls}>
-                    {shortPrograms.map((p) => (
-                      <option key={p.id} value={p.slug}>
-                        {p.name} ({p.smartFee})
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-                {(programFilter === "all" || programFilter === "diploma") && (
-                  <optgroup label="Advanced Diplomas (13)" className={optionCls}>
-                    {diplomaCatalog.map((d) => (
-                      <option key={d.id} value={d.slug}>
-                        {d.name} ({d.smartFee})
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-                {(programFilter === "all" || programFilter === "bvoc") && (
-                  <optgroup label="B.Voc Degrees (12)" className={optionCls}>
-                    {bvocCatalog.map((b) => (
-                      <option key={b.id} value={b.slug}>
-                        {b.name} (B.Voc · ₹1,80,000)
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-              </select>
-            </div>
+          <div className="space-y-1.5">
+            <label htmlFor="enq-program" className="text-xs font-semibold text-[#101B35] block">
+              Program of interest *
+            </label>
+            <ProgramCombobox
+              id="enq-program"
+              value={programSlug}
+              onChange={setProgramSlug}
+              programFilter={programFilter}
+            />
           </div>
 
-          {!compact && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="space-y-1.5">
-                <label htmlFor={`enq-qual-${source}`} className={labelCls}>
-                  Qualification
-                </label>
-                <select
-                  id={`enq-qual-${source}`}
-                  value={qualification}
-                  onChange={(e) => setQualification(e.target.value)}
-                  className={inputCls}
-                >
-                  {qualificationOptions.map((q) => (
-                    <option key={q} value={q} className={optionCls}>
-                      {q}
-                    </option>
-                  ))}
-                </select>
-              </div>
+          <div>
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              className="text-xs font-semibold text-[#2855C5] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Add more details</span>
+              <CaretDown
+                size={13}
+                weight="bold"
+                className={cn("transition-transform", moreOpen && "rotate-180")}
+              />
+            </button>
 
-              <div className="space-y-1.5">
-                <label htmlFor={`enq-city-${source}`} className={labelCls}>
-                  City
-                </label>
-                <select
-                  id={`enq-city-${source}`}
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  className={inputCls}
-                >
-                  {cityOptions.map((c) => (
-                    <option key={c} value={c} className={optionCls}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            {moreOpen && (
+              <div className="mt-3 pt-3 border-t border-[#E5E9F0] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="space-y-1">
+                  <label htmlFor="enq-email" className="text-xs font-medium text-[#101B35] block">
+                    Email address
+                  </label>
+                  <input
+                    id="enq-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full min-h-[48px] px-3.5 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-sm text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
+                  />
+                  {errors.email && <p className="text-xs text-[#DC2626]">{errors.email}</p>}
+                </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor={`enq-start-${source}`} className={labelCls}>
-                  Preferred start date
-                </label>
-                <select
-                  id={`enq-start-${source}`}
-                  value={startTiming}
-                  onChange={(e) => setStartTiming(e.target.value)}
-                  className={inputCls}
-                >
-                  {startOptions.map((s) => (
-                    <option key={s} value={s} className={optionCls}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          )}
+                <div className="space-y-1">
+                  <label htmlFor="enq-qual" className="text-xs font-medium text-[#101B35] block">
+                    Qualification
+                  </label>
+                  <select
+                    id="enq-qual"
+                    value={qualification}
+                    onChange={(e) => setQualification(e.target.value)}
+                    className="w-full min-h-[48px] px-3 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-sm text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
+                  >
+                    {qualificationOptions.map((q) => (
+                      <option key={q} value={q}>{q}</option>
+                    ))}
+                  </select>
+                </div>
 
-          <label className="flex items-start gap-2.5 text-xs cursor-pointer select-none pt-1">
+                <div className="space-y-1">
+                  <label htmlFor="enq-city" className="text-xs font-medium text-[#101B35] block">
+                    City
+                  </label>
+                  <select
+                    id="enq-city"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    className="w-full min-h-[48px] px-3 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-sm text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
+                  >
+                    {cityOptions.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="enq-start" className="text-xs font-medium text-[#101B35] block">
+                    Start timeline
+                  </label>
+                  <select
+                    id="enq-start"
+                    value={startWhen}
+                    onChange={(e) => setStartWhen(e.target.value)}
+                    className="w-full min-h-[48px] px-3 rounded-lg border border-[#E5E9F0] bg-[#F5F7FB] text-sm text-[#101B35] focus:border-[#2855C5] focus:bg-white focus:outline-none"
+                  >
+                    {startOptions.map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <label className="flex items-start gap-2.5 text-xs text-[#596579] cursor-pointer">
             <input
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 w-4 h-4 accent-[#2855C5] rounded"
+              className="mt-0.5 accent-[#2855C5]"
             />
-            <span className={isGlass ? "text-[#B8C5DF]" : "text-[#596579]"}>
-              I agree to share my enquiry details with Learners Track under our{" "}
-              <Link href="/privacy-policy" className="text-[#2855C5] font-semibold underline">
+            <span>
+              I agree to share my enquiry under the{" "}
+              <Link href="/privacy-policy" className="text-[#2855C5] hover:underline">
                 Privacy policy
               </Link>
               .
             </span>
           </label>
-          {errors.consent && <p className="text-xs text-red-500">{errors.consent}</p>}
+          {errors.consent && <p className="text-xs text-[#DC2626]">{errors.consent}</p>}
+
+          {notice && (
+            <div className="p-3 rounded-lg bg-[#EEF2FA] border border-[#D4E0F7] text-xs text-[#101B35]">
+              {notice}
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="submit"
-              className="btn-primary min-h-[48px] flex-1 px-5 text-sm inline-flex items-center justify-center gap-2"
+              className="btn-primary min-h-[48px] px-5 py-2.5 text-sm inline-flex items-center justify-center gap-2"
             >
-              <WhatsappLogo size={18} weight="fill" />
-              <span>Send Enquiry on WhatsApp</span>
+              <WhatsappLogo size={17} weight="fill" />
+              <span>Send on WhatsApp</span>
             </button>
-
             <a
               href={mailtoUrl}
-              className={cn(
-                "min-h-[48px] px-5 rounded-xl border text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors",
-                isGlass
-                  ? "border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1]"
-                  : "border-[#D8DFEC] bg-white text-[#101B35] hover:bg-[#F5F7FB]"
-              )}
+              className="btn-secondary min-h-[48px] px-5 py-2.5 text-sm inline-flex items-center justify-center gap-2"
             >
-              <EnvelopeSimple size={17} weight="bold" />
-              <span>Email Support</span>
+              <EnvelopeSimple size={16} weight="bold" />
+              <span>Email support</span>
             </a>
           </div>
         </form>
